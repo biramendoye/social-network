@@ -1,14 +1,13 @@
 package session
 
 import (
-	"crypto/rand"
-	"encoding/base64"
 	"errors"
-	"io"
 	"net/http"
 	"net/url"
 	"sync"
 	"time"
+
+	"github.com/gofrs/uuid"
 )
 
 var (
@@ -35,11 +34,8 @@ func NewManager(cookieName string, maxlifetime int64) *Manager {
 }
 
 func (manager *Manager) generateSessionId() string {
-	b := make([]byte, 32)
-	if _, err := io.ReadFull(rand.Reader, b); err != nil {
-		return ""
-	}
-	return base64.URLEncoding.EncodeToString(b)
+	uuid, _ := uuid.NewV7()
+	return uuid.String()
 }
 
 // *-*-*-*-*-*-*-*-*-*- SESSIONS *-*-*-*-*-*-*-*-*-*-

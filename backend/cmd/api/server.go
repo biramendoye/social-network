@@ -17,6 +17,7 @@ func (app application) serve() error {
 	srv := &http.Server{
 		Addr:         ":" + strconv.Itoa(app.config.port),
 		Handler:      app.routes(),
+		ErrorLog:     slog.NewLogLogger(app.logger.Handler(), slog.LevelWarn),
 		IdleTimeout:  time.Minute,
 		ReadTimeout:  5 * time.Second,
 		WriteTimeout: 10 * time.Second,
