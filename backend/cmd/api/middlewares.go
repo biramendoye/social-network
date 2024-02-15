@@ -13,7 +13,7 @@ func (app *application) Method(m string) Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
 			if r.Method != m {
-				http.Error(w, http.StatusText(http.StatusBadRequest), http.StatusBadRequest)
+				app.methodNotAllowedResponse(w, r)
 				return
 			}
 			next(w, r)
