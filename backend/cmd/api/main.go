@@ -11,10 +11,9 @@ import (
 const version = "1.0.0"
 
 type config struct {
-	port int
-	db   struct {
-		dbDSN string
-	}
+	port            int
+	dbName          string
+	sessionLifetime int64
 }
 
 // Define a new application
@@ -32,7 +31,8 @@ func main() {
 	)
 
 	flag.IntVar(&cfg.port, "port", 11111, "Web server port")
-	flag.StringVar(&cfg.db.dbDSN, "db-dsn", "socialnetwork.db", "Sqlite3 database dsn")
+	flag.StringVar(&cfg.dbName, "db-dsn", "socialnetwork.db", "Sqlite3 database dsn")
+	flag.Int64Var(&cfg.sessionLifetime, "session-lifetime", 3600, "Session lifetime")
 	flag.Parse()
 
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
@@ -40,10 +40,10 @@ func main() {
 	app := application{
 		config:   cfg,
 		logger:   logger,
-		sessions: session.NewManager("authenticatedUserID", 3600),
+		sessions: session.NewManager("authenticatedUserID", cfg.sessionLifetime),
 	}
 
-	db, err := data.OpenDB(cfg.db.dbDSN)
+	db, err := data.OpenDB(cfg.dbName)
 	if err != nil {
 		logger.Error("error when opening db", slog.String("error", err.Error()))
 		panic(err)
