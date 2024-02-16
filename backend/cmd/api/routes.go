@@ -15,6 +15,6 @@ func (app *application) routes() http.Handler {
 	// TOKENS
 	router.HandleFunc("/tokens/authentication", Chain(app.createAuthTokenHandler, app.Method(http.MethodPost)))
 
-	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.Logging())
+	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.Logging(), app.Authenticate())
 
 }

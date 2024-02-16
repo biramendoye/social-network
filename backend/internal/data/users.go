@@ -2,6 +2,7 @@ package data
 
 import (
 	"context"
+	"crypto/sha256"
 	"database/sql"
 	"errors"
 	"social-network/internal/validator"
@@ -19,6 +20,12 @@ type User struct {
 	Nickname    string
 	Bio         string
 	CreatedAt   time.Time
+}
+
+var AnonymousUser = &User{}
+
+func (u *User) IsAnonymous() bool {
+	return u == AnonymousUser
 }
 
 type UserModel struct {
@@ -94,6 +101,46 @@ func (u UserModel) GetUserByEmail(email string) (*User, error) {
 		}
 	}
 
+	return &user, nil
+}
+
+// retrieve the details of the user associated with a particular activation token
+func (m UserModel) GetForToken(tokenPlaintext string) (*User, error) {
+	// Calculate the SHA-256 hash of the plaintext token provided by the client.
+	// Remember that this returns a byte *array* with length 32, not a slice.
+	tokenHash := sha256.Sum256([]byte(tokenPlaintext))
+
+	// Set up the SQL query.
+	query := `
+SELECT users.id, users.created_at, users.nickname, users.email, users.password_hash 
+FROM users
+INNER JOIN tokens
+ON users.id = tokens.user_id
+WHERE tokens.hash = ?
+AND tokens.expiry > ?`
+
+	args := []interface{}{tokenHash[:], time.Now()}
+
+	var user User
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+
+	err := m.DB.QueryRowContext(ctx, query, args...).Scan(
+		&user.ID,
+		&user.CreatedAt,
+		&user.Nickname,
+		&user.Email,
+		&user.Password,
+	)
+	if err != nil {
+		switch {
+		case errors.Is(err, sql.ErrNoRows):
+			return nil, ErrRecordNotFound
+		default:
+			return nil, err
+		}
+	}
+	// Return the matching user.
 	return &user, nil
 }
 

@@ -1,9 +1,13 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
+	"social-network/internal/data"
+	"social-network/internal/validator"
+	"strings"
 )
 
 type Middleware func(http.HandlerFunc) http.HandlerFunc
@@ -55,4 +59,50 @@ func Chain(handler http.HandlerFunc, middlewares ...Middleware) http.HandlerFunc
 		handler = m(handler)
 	}
 	return handler
+}
+
+func (app *application) Authenticate() Middleware {
+	return func(next http.HandlerFunc) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Add("Vary", "Authorization")
+
+			authorizationHeader := r.Header.Get("Authorization")
+
+			if authorizationHeader == "" {
+				r = app.contextSetUser(r, data.AnonymousUser)
+				next.ServeHTTP(w, r)
+				return
+			}
+
+			headerParts := strings.Split(authorizationHeader, " ")
+			if len(headerParts) != 2 || headerParts[0] != "Bearer" {
+				app.invalidAuthenticationTokenResponse(w, r)
+				return
+			}
+
+			token := headerParts[1]
+
+			v := validator.New()
+
+			if data.ValidateTokenPlaintext(v, token); !v.Valid() {
+				app.invalidAuthenticationTokenResponse(w, r)
+				return
+			}
+
+			user, err := app.models.Users.GetForToken(token)
+			if err != nil {
+				switch {
+				case errors.Is(err, data.ErrRecordNotFound):
+					app.invalidAuthenticationTokenResponse(w, r)
+				default:
+					app.serverErrorResponse(w, r, err)
+				}
+				return
+			}
+
+			r = app.contextSetUser(r, user)
+
+			next.ServeHTTP(w, r)
+		}
+	}
 }
