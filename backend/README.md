@@ -244,3 +244,26 @@ The `Makefile` in the project root contains commands to easily run common admin 
 | `$ make run` | Build and then run a binary for the `cmd/api` application. |
 
 ## Running background tasks
+
+curl -i -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "example@example.com",
+    "password": "secretpassword",
+    "firstname": "John",
+    "lastname": "Doe",
+    "date_of_birth": "1990-01-01T00:00:00Z",
+    "avatar": "http://example.com/avatar.jpg",
+    "nickname": "johndoe",
+    "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+  }' \
+  localhost:11111/users/register
+
+
+curl -i -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "example@example.com",
+    "password": "secretpassword"
+  }' \
+  localhost:11111/tokens/authentication

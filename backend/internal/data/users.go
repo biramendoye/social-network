@@ -10,16 +10,16 @@ import (
 )
 
 type User struct {
-	ID          int64
-	Email       string
-	Password    string
-	FirstName   string
-	LastName    string
-	DateOfBirth time.Time
-	Avatar      string
-	Nickname    string
-	Bio         string
-	CreatedAt   time.Time
+	ID          int64     `json:"id"`
+	Email       string    `json:"email"`
+	Password    string    `json:"-"`
+	FirstName   string    `json:"first_name"`
+	LastName    string    `json:"last_name"`
+	DateOfBirth time.Time `json:"date_of_birth"`
+	Avatar      string    `json:"avatar"`
+	Nickname    string    `json:"nickname"`
+	Bio         string    `json:"bio"`
+	CreatedAt   time.Time `json:"created_at"`
 }
 
 var AnonymousUser = &User{}
@@ -77,7 +77,10 @@ func (u UserModel) GetUserByEmail(email string) (*User, error) {
 
 	var user User
 
-	query := `SELECT * FROM users WHERE email = $1`
+	query := `
+	SELECT id,email,password_hash,firstname,lastname,date_of_birth,avatar,nickname,bio,created_at 
+	FROM users 
+	WHERE email = ?`
 
 	err := u.DB.QueryRowContext(ctx, query, email).Scan(
 		&user.ID,
@@ -104,28 +107,24 @@ func (u UserModel) GetUserByEmail(email string) (*User, error) {
 	return &user, nil
 }
 
-// retrieve the details of the user associated with a particular activation token
-func (m UserModel) GetForToken(tokenPlaintext string) (*User, error) {
-	// Calculate the SHA-256 hash of the plaintext token provided by the client.
-	// Remember that this returns a byte *array* with length 32, not a slice.
+// GetForToken retrieve the details of the user associated with a particular activation token
+func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 	tokenHash := sha256.Sum256([]byte(tokenPlaintext))
 
-	// Set up the SQL query.
 	query := `
-SELECT users.id, users.created_at, users.nickname, users.email, users.password_hash 
-FROM users
-INNER JOIN tokens
-ON users.id = tokens.user_id
-WHERE tokens.hash = ?
-AND tokens.expiry > ?`
+	SELECT users.id, users.created_at, users.nickname, users.email, users.password_hash 
+	FROM users 
+	INNER JOIN tokens 
+	ON users.id = tokens.user_id 
+	WHERE tokens.token_hash = ? AND tokens.expiry > ?`
 
-	args := []interface{}{tokenHash[:], time.Now()}
+	args := []interface{}{string(tokenHash[:]), time.Now()}
 
 	var user User
-	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	err := m.DB.QueryRowContext(ctx, query, args...).Scan(
+	err := u.DB.QueryRowContext(ctx, query, args...).Scan(
 		&user.ID,
 		&user.CreatedAt,
 		&user.Nickname,
@@ -140,7 +139,7 @@ AND tokens.expiry > ?`
 			return nil, err
 		}
 	}
-	// Return the matching user.
+
 	return &user, nil
 }
 
@@ -149,7 +148,10 @@ func ValidateUser(v *validator.Validator, user *User) {
 
 	v.Check(user.LastName != "", "lastname", "must be provided")
 
-	v.Check(user.DateOfBirth.IsZero(), "date of birth", "must be provided")
+	year := user.DateOfBirth.Year()
+	v.Check(year != 1, "date of birth", "must be provided")
+	v.Check(year >= 1960, "date of birth", "must born after 1960")
+	v.Check(year <= time.Now().Year()-18, "date of birth", "you must have 18 years old")
 
 	v.Check(user.Email != "", "email", "must be provided")
 	v.Check(validator.Matches(user.Email, validator.EmailRX), "email", "must be a valid email address")

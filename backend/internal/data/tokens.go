@@ -2,20 +2,18 @@ package data
 
 import (
 	"context"
-	"crypto/rand"
 	"crypto/sha256"
 	"database/sql"
-	"encoding/base32"
 	"social-network/internal/validator"
 	"time"
+
+	"github.com/gofrs/uuid"
 )
 
-// Define a Token struct to hold the data for an individual token. This includes the
-// plaintext and hashed versions of the token, associated user ID, expiry time and
-// scope.
+// Token define a struct to hold the data for an individual token
 type Token struct {
 	Plaintext string    `json:"token"`
-	Hash      []byte    `json:"-"`
+	Hash      string    `json:"-"`
 	UserID    int64     `json:"-"`
 	Expiry    time.Time `json:"expiry"`
 }
@@ -26,21 +24,20 @@ func generateToken(userID int64, ttl time.Duration) (*Token, error) {
 		Expiry: time.Now().Add(ttl),
 	}
 
-	randomBytes := make([]byte, 16)
-	_, err := rand.Read(randomBytes)
+	uuid, err := uuid.NewV7()
 	if err != nil {
 		return nil, err
 	}
 
-	token.Plaintext = base32.StdEncoding.WithPadding(base32.NoPadding).EncodeToString(randomBytes)
+	token.Plaintext = uuid.String()
 	hash := sha256.Sum256([]byte(token.Plaintext))
-	token.Hash = hash[:]
+	token.Hash = string(hash[:])
 	return token, nil
 }
 
 func ValidateTokenPlaintext(v *validator.Validator, tokenPlaintext string) {
 	v.Check(tokenPlaintext != "", "token", "must be provided")
-	v.Check(len(tokenPlaintext) == 26, "token", "must be 26 bytes long")
+	v.Check(len(tokenPlaintext) == 36, "token", "must be 36 bytes long")
 }
 
 type TokenModel struct {
@@ -57,9 +54,7 @@ func (m TokenModel) New(userID int64, ttl time.Duration) (*Token, error) {
 }
 
 func (m TokenModel) Insert(token *Token) error {
-	query := `
-	INSERT INTO tokens (hash, user_id, expiry)
-	VALUES (?,?,?)`
+	query := `INSERT INTO tokens (token_hash, user_id, expiry) VALUES (?,?,?)`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
@@ -70,8 +65,7 @@ func (m TokenModel) Insert(token *Token) error {
 }
 
 func (m TokenModel) DeleteAllForUser(scope string, userID int64) error {
-	query := `
-	DELETE FROM tokens WHERE user_id = ?`
+	query := `DELETE FROM tokens WHERE user_id = ?`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()

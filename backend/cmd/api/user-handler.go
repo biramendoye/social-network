@@ -15,6 +15,9 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		FirstName   string    `json:"firstname"`
 		LastName    string    `json:"lastname"`
 		DateOfBirth time.Time `json:"date_of_birth"`
+		Avatar      string    `json:"avatar"`
+		Nickname    string    `json:"nickname"`
+		Bio         string    `json:"bio"`
 	}
 
 	err := app.readJSON(w, r, &input)
@@ -29,6 +32,9 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		FirstName:   input.FirstName,
 		LastName:    input.LastName,
 		DateOfBirth: input.DateOfBirth,
+		Avatar:      input.Avatar,
+		Nickname:    input.Nickname,
+		Bio:         input.Bio,
 	}
 
 	v := validator.New()
@@ -43,6 +49,9 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		switch {
 		case errors.Is(err, data.ErrDuplicateEmail):
 			v.AddError("email", "a user with this email already exists")
+			app.failedValidationResponse(w, r, v.Errors)
+		case errors.Is(err, data.ErrDuplicateUsername):
+			v.AddError("nickname", "a user with the same nickname already exists")
 			app.failedValidationResponse(w, r, v.Errors)
 		default:
 			app.serverErrorResponse(w, r, err)

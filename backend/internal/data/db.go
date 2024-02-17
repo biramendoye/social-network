@@ -21,10 +21,15 @@ func OpenDB(dsn string) (*sql.DB, error) {
 	db.SetConnMaxIdleTime(5 * time.Minute)
 	db.SetConnMaxLifetime(2 * time.Hour)
 
-	ctx, cancel := context.WithTimeout(context.Background(),defaultTimeout)
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
 	err = db.PingContext(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	_, err = db.Exec("PRAGMA foreign_keys = ON;")
 	if err != nil {
 		return nil, err
 	}
