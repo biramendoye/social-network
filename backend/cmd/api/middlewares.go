@@ -106,3 +106,27 @@ func (app *application) Authenticate() Middleware {
 		}
 	}
 }
+
+// MustAuth determines whether  the request should continue or not
+func (app *application) MustAuth() Middleware {
+	return func(next http.HandlerFunc) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			user := app.contextGetUser(r)
+
+			if user.IsAnonymous() {
+				app.authenticationRequiredResponse(w, r)
+				return
+			}
+			next(w, r)
+		}
+	}
+}
+
+func (app *application) EnableCORS() Middleware {
+	return func(next http.HandlerFunc) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+			next(w, r)
+		}
+	}
+}

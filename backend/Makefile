@@ -43,21 +43,15 @@ audit:
 test:
 	go test -v -race -buildvcs ./...
 
-## test/cover: run all tests and display coverage
-.PHONY: test/cover
-test/cover:
-	go test -v -race -buildvcs -coverprofile=/tmp/coverage.out ./...
-	go tool cover -html=/tmp/coverage.out
-
 ## build: build the cmd/api application
 .PHONY: build
 build:
-	go build -o=/tmp/bin/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
+	GOOS=linux GOARCH=amd64 go build  -ldflags='-s' -o=/tmp/bin/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
 	
 ## run: run the cmd/api application
 .PHONY: run
-run: build
-	/tmp/bin/${BINARY_NAME}
+run:
+	go run ${MAIN_PACKAGE_PATH}
 
 
 # ==================================================================================== #
