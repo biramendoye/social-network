@@ -9,16 +9,18 @@ import (
 )
 
 type User struct {
-	ID          int64     `json:"id"`
-	Email       string    `json:"email"`
-	Password    string    `json:"-"`
-	FirstName   string    `json:"first_name"`
-	LastName    string    `json:"last_name"`
-	DateOfBirth time.Time `json:"date_of_birth"`
-	Avatar      string    `json:"avatar"`
-	Nickname    string    `json:"nickname"`
-	Bio         string    `json:"bio"`
-	CreatedAt   time.Time `json:"created_at"`
+	ID            int64     `json:"id"`
+	Email         string    `json:"email"`
+	Password      string    `json:"-"`
+	FirstName     string    `json:"firstname"`
+	LastName      string    `json:"lastname"`
+	DateOfBirth   time.Time `json:"dob"`
+	Avatar        string    `json:"avatar"`
+	Nickname      string    `json:"nickname"`
+	Bio           string    `json:"bio"`
+	ProfileStatus string    `json:"status"`
+	OnlineStatus  int       `json:"isonline"`
+	CreatedAt     time.Time `json:"createdat"`
 }
 
 var AnonymousUser = &User{}
@@ -77,7 +79,19 @@ func (u UserModel) GetUserByEmail(email string) (*User, error) {
 	var user User
 
 	query := `
-	SELECT id,email,password_hash,firstname,lastname,date_of_birth,avatar,nickname,bio,created_at 
+	SELECT 
+		id,
+		email,
+		password_hash,
+		firstname,
+		lastname,
+		date_of_birth,
+		avatar,
+		nickname,
+		bio,
+		profile_status,
+		isonline,
+		created_at 
 	FROM users 
 	WHERE email = ?`
 
@@ -91,6 +105,8 @@ func (u UserModel) GetUserByEmail(email string) (*User, error) {
 		&user.Avatar,
 		&user.Nickname,
 		&user.Bio,
+		&user.ProfileStatus,
+		&user.OnlineStatus,
 		&user.CreatedAt,
 	)
 
@@ -114,7 +130,19 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 	}
 
 	query := `
-	SELECT users.id, users.created_at, users.nickname, users.email, users.password_hash 
+	SELECT 
+		users.id,
+		users.email,
+		users.password_hash,
+		users.firstname,
+		users.lastname,
+		users.date_of_birth,
+		users.avatar,
+		users.nickname,
+		users.bio,
+		users.profile_status,
+		users.isonline,
+		users.created_at 
 	FROM users 
 	INNER JOIN tokens 
 	ON users.id = tokens.user_id 
@@ -128,10 +156,17 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 
 	err = u.DB.QueryRowContext(ctx, query, args...).Scan(
 		&user.ID,
-		&user.CreatedAt,
-		&user.Nickname,
 		&user.Email,
 		&user.Password,
+		&user.FirstName,
+		&user.LastName,
+		&user.DateOfBirth,
+		&user.Avatar,
+		&user.Nickname,
+		&user.Bio,
+		&user.ProfileStatus,
+		&user.OnlineStatus,
+		&user.CreatedAt,
 	)
 	if err != nil {
 		switch {

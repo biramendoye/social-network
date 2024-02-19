@@ -14,7 +14,7 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		Password    string    `json:"password"`
 		FirstName   string    `json:"firstname"`
 		LastName    string    `json:"lastname"`
-		DateOfBirth time.Time `json:"date_of_birth"`
+		DateOfBirth time.Time `json:"dob"`
 		Avatar      string    `json:"avatar"`
 		Nickname    string    `json:"nickname"`
 		Bio         string    `json:"bio"`

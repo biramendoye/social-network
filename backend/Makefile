@@ -73,3 +73,7 @@ migrations/up:
 migrations/down:
 	go run -tags 'sqlite3' github.com/golang-migrate/migrate/v4/cmd/migrate@latest -path=${MIGRATION_FILES_PATH} -database="${DATABASE_PATH}" down
 
+## migrations/goto version=$1: migrate to a specific version number
+.PHONY: migrations/goto
+migrations/goto:
+	go run -tags 'sqlite3' github.com/golang-migrate/migrate/v4/cmd/migrate@latest -path=${MIGRATION_FILES_PATH} -database="${DATABASE_PATH}" goto ${version}
