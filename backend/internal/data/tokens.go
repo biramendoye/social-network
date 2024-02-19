@@ -2,7 +2,6 @@ package data
 
 import (
 	"context"
-	"crypto/sha256"
 	"database/sql"
 	"social-network/internal/validator"
 	"time"
@@ -30,8 +29,12 @@ func generateToken(userID int64, ttl time.Duration) (*Token, error) {
 	}
 
 	token.Plaintext = uuid.String()
-	hash := sha256.Sum256([]byte(token.Plaintext))
-	token.Hash = string(hash[:])
+
+	token.Hash, err = HashPassword(token.Plaintext)
+	if err != nil {
+		return nil, err
+	}
+
 	return token, nil
 }
 

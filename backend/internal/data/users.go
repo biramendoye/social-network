@@ -2,7 +2,6 @@ package data
 
 import (
 	"context"
-	"crypto/sha256"
 	"database/sql"
 	"errors"
 	"social-network/internal/validator"
@@ -33,7 +32,7 @@ type UserModel struct {
 }
 
 func (u UserModel) Insert(user *User) error {
-	pwdHash, err := hashPassword(user.Password)
+	pwdHash, err := HashPassword(user.Password)
 	if err != nil {
 		return err
 	}
@@ -109,7 +108,10 @@ func (u UserModel) GetUserByEmail(email string) (*User, error) {
 
 // GetForToken retrieve the details of the user associated with a particular activation token
 func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
-	tokenHash := sha256.Sum256([]byte(tokenPlaintext))
+	tokenHash, err := HashPassword(tokenPlaintext)
+	if err != nil {
+		return nil, err
+	}
 
 	query := `
 	SELECT users.id, users.created_at, users.nickname, users.email, users.password_hash 
@@ -118,13 +120,13 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 	ON users.id = tokens.user_id 
 	WHERE tokens.token_hash = ? AND tokens.expiry > ?`
 
-	args := []interface{}{string(tokenHash[:]), time.Now()}
+	args := []interface{}{tokenHash, time.Now()}
 
 	var user User
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	err := u.DB.QueryRowContext(ctx, query, args...).Scan(
+	err = u.DB.QueryRowContext(ctx, query, args...).Scan(
 		&user.ID,
 		&user.CreatedAt,
 		&user.Nickname,
