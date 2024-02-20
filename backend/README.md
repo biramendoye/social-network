@@ -2,9 +2,9 @@
 
 ## Project structure
 
-|                           |                                                                                                                                                                                        |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`cmd/api`**             | Your application-specific code (handlers, routing, middleware, helpers) for dealing with HTTP requests and responses.                                                                                                      |
+|               |                                                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **`cmd/api`** | Your application-specific code (handlers, routing, middleware, helpers) for dealing with HTTP requests and responses. |
 
 |                      |                                                                                          |
 | -------------------- | ---------------------------------------------------------------------------------------- |
@@ -39,8 +39,10 @@ The `Makefile` in the project root contains commands to easily run common admin 
 | `$ make build` | Build a binary for the `cmd/api` application and store it in the `/tmp/bin` folder.       |
 | `$ make run`   | Build and then run a binary for the `cmd/api` application.                                |
 
-## Example of api  requests
-```js
+## Example of api requests
+
+```bash
+# register
 curl -i -X POST \
  -H "Content-Type: application/json" \
  -d '{
@@ -48,20 +50,19 @@ curl -i -X POST \
 "password": "secretpassword",
 "firstname": "John",
 "lastname": "Doe",
-"date_of_birth": "1990-01-01T00:00:00Z",
+"dob": "1990-01-01T00:00:00Z",
 "avatar": "http://example.com/avatar.jpg",
 "nickname": "johndoe",
 "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 }' \
  localhost:11111/users/register
 
+# login
 curl -i -X POST \
  -H "Content-Type: application/json" \
  -d '{
 "email": "example@example.com",
 "password": "secretpassword"
 }' \
- localhost:11111/tokens/authentication
+ localhost:11111/users/login
 ```
-
-
