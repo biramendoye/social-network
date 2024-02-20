@@ -26,3 +26,7 @@ will be a `REST-API` in go
     * Nommer les handlers comme indiqué ci dessous
     * Les noms  des tables de la BD sont en minuscules et au pluriel
     * Mettre les mots clés SQL en majuscule
+
+## Contrinutions
+
+Please feal free to create your branch with your username

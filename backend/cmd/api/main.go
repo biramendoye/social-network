@@ -1,0 +1,54 @@
+package main
+
+import (
+	"flag"
+	"log/slog"
+	"os"
+	"social-network/internal/data"
+)
+
+type config struct {
+	port   int
+	dbName string
+}
+
+// Define a new application
+type application struct {
+	config config
+	logger *slog.Logger
+	models data.Models
+}
+
+func main() {
+	var (
+		cfg config
+		err error
+	)
+
+	flag.IntVar(&cfg.port, "port", 11111, "Web server port")
+	flag.StringVar(&cfg.dbName, "db-dsn", "socialnetwork.db", "Sqlite3 database dsn")
+	flag.Parse()
+
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+
+	app := application{
+		config: cfg,
+		logger: logger,
+	}
+
+	db, err := data.OpenDB(cfg.dbName)
+	if err != nil {
+		logger.Error("error when opening db", slog.String("error", err.Error()))
+		panic(err)
+	}
+	defer db.Close()
+	logger.Info("database connection pool established")
+
+	app.models = data.NewModels(db)
+
+	err = app.serve()
+	if err != nil {
+		logger.Error(err.Error())
+		panic(err)
+	}
+}

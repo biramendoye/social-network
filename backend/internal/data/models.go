@@ -1,0 +1,26 @@
+package data
+
+import (
+	"database/sql"
+	"errors"
+)
+
+var (
+	ErrEditConflict       = errors.New("edit conflict")
+	ErrInvalidCredentials = errors.New("invalid credentials")
+	ErrRecordNotFound     = errors.New("no matching record found")
+	ErrDuplicateEmail     = errors.New("duplicate email")
+	ErrDuplicateUsername  = errors.New("duplicate username")
+)
+
+type Models struct {
+	Users  UserModel
+	Tokens TokenModel
+}
+
+func NewModels(db *sql.DB) Models {
+	return Models{
+		Users:  UserModel{DB: db},
+		Tokens: TokenModel{DB: db},
+	}
+}
