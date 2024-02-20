@@ -40,7 +40,7 @@ The `Makefile` in the project root contains commands to easily run common admin 
 | `$ make run`   | Build and then run a binary for the `cmd/api` application.                                |
 
 ## Example of api  requests
-
+```js
 curl -i -X POST \
  -H "Content-Type: application/json" \
  -d '{
@@ -62,3 +62,6 @@ curl -i -X POST \
 "password": "secretpassword"
 }' \
  localhost:11111/tokens/authentication
+```
+
+

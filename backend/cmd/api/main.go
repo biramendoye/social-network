@@ -7,8 +7,6 @@ import (
 	"social-network/internal/data"
 )
 
-const version = "1.0.0"
-
 type config struct {
 	port   int
 	dbName string
