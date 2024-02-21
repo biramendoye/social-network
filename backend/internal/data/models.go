@@ -16,6 +16,7 @@ var (
 type Models struct {
 	Users  UserModel
 	Tokens TokenModel
+	Posts PostModel
 }
 
 func NewModels(db *sql.DB) Models {
