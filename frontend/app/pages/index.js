@@ -1,10 +1,10 @@
 import Head from "next/head";
-import Header from './Header'
+import IndexHtml from './IndexHtml'
 
 export default function Home() {
   return (
     <>
-      <Header/>
+      <IndexHtml/>
     </>
   );
 }
