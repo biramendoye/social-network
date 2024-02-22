@@ -353,7 +353,7 @@ export default function MainContentStart(){
             </div>
         </div>{/*DIV DE TROP*/}
 
-            <div className="post-single-box p-3 p-sm-5">
+                <div className="post-single-box p-3 p-sm-5">
                     <div className="top-area pb-5">
                         <div className="profile-area d-center justify-content-between">
                             <div className="avatar-item d-flex gap-3 align-items-center">
@@ -444,9 +444,9 @@ export default function MainContentStart(){
                             Share
                         </button>
                     </div>
-                </div>
+                </div>{/*DIV DE TROP*/}
 
-                <div>
+                <div>{/*DIV DE TROP*/}
                     <form action="#">
                         <div className="d-flex mt-5 gap-3">
                             <div className="profile-box d-none d-xxl-block">
@@ -536,11 +536,11 @@ export default function MainContentStart(){
                                     </form>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
+                        </div>{/*DIV DE TROP*/}
+                    </div>{/*DIV DE TROP*/}
+                </div>{/*DIV DE TROP*/}
 
-                <div>
+                <div>{/*DIV DE TROP*/}
                     <div className="single-comment-area comment-item-nested mt-4 mt-sm-7 ms-13 ms-sm-15">
                         <div className="d-flex gap-2 gap-sm-4 align-items-baseline">
                             <div className="avatar-item">
@@ -594,6 +594,9 @@ export default function MainContentStart(){
                             </div>
                         </div>
                     </div>
+                {/* </div> DIV DE MOINS
+            </div> DIV DE MOINS
+        </div>  DIV DE MOINS */}
                     <div className="post-single-box p-3 p-sm-5">
                         <div className="top-area pb-5">
                             <div className="profile-area d-center justify-content-between">
@@ -648,8 +651,8 @@ export default function MainContentStart(){
                                 <p className="description">Nam ornare a nibh id sagittis. Vestibulum nec molestie urna, eget convallis mi. Vestibulum rhoncus ligula eget sem sollicitudin interdum. Aliquam massa lectus, fringilla non diam ut, laoreet convallis risus. Curabitur at metus imperdiet, pellentesque ligula vel,</p>
                             </div>
                         </div>
-                    </div>
-                </div>
+                    </div> {/*DIV DE TROP*/}
+                </div> {/*DIV DE TROP*/}
 
                 <div className="total-react-share pb-4 d-center gap-2 flex-wrap justify-content-between">
                         <div className="friends-list d-flex gap-3 align-items-center text-center">
@@ -824,7 +827,7 @@ export default function MainContentStart(){
                                     </form>
                                 </div>
                             </div>
-                        </div>
+                        </div>{/*DIV DE TROP*/}
                         {/* Ajout des deux commentaires supplémentaires */}
                         <div className="sibling-comment comment-item-nested single-comment-area mt-7 ms-13 ms-sm-15">
                             <div className="d-flex gap-2 gap-sm-4 align-items-baseline">
