@@ -994,6 +994,7 @@ export default function MainContentStart(){
                             </div>
                         </div>
                     </div>
+                    {/* </div> DIV DE MOINS */}
                     <div className="post-single-box p-3 p-sm-5">
                         <div className="top-area pb-5">
                             <div className="profile-area d-center justify-content-between">
@@ -1044,8 +1045,8 @@ export default function MainContentStart(){
                                     </ul>
                                 </div>
                             </div>
-                        </div>
-                    </div>
+                        </div> {/*DIV DE TROP*/}
+                    </div> {/*DIV DE TROP*/}
 
                     <div className="py-4">
                         <p className="description">My Travel Video</p>
@@ -1173,8 +1174,8 @@ export default function MainContentStart(){
                                     </ul>
                                 </div>
                             </div>
-                        </div>
-                    </div>
+                        </div>{/*DIV DE TROP*/}
+                    </div>{/*DIV DE TROP*/}
 
                     <div className="py-4">
                         <p className="description">I created Roughly plugin to sketch crafted hand-drawn elements which can be used to any usage (diagrams/flows/decoration/etc)</p>
@@ -1246,7 +1247,9 @@ export default function MainContentStart(){
                             </div>
                         </div>
                     </form>
-
+                {/* </div>
+            </div>
+        </div> DIV DE MOINS*/}
                     <div className="col-xxl-3 col-xl-3 col-lg-4 col-6 mt-5 mt-xl-0">
                     <div className="cus-scrollbar cus-overflow contact-sidebar-head">
                         <div className="d-flex justify-content-end mb-4">
@@ -1365,11 +1368,11 @@ export default function MainContentStart(){
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                                    </div> {/*DIV DE TROP*/}
+                                </div>{/*DIV DE TROP*/}
+                            </div>{/*DIV DE TROP*/}
+                        </div>{/*DIV DE TROP*/}
+                    </div>{/*DIV DE TROP*/}
 
                     <div className="col-xxl-3 col-xl-3 col-lg-4 col-6 mt-5 mt-xl-0">
                     <div className="cus-scrollbar cus-overflow contact-sidebar-head">
