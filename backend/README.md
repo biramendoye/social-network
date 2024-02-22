@@ -65,4 +65,14 @@ curl -i -X POST \
 "password": "secretpassword"
 }' \
  localhost:11111/users/login
+
+# new post
+curl -i -X POST \
+ -H "Content-Type: application/json" \
+ -d '{
+"content": "Ceci est un test",
+"image": "image.jpg",
+"status": "private"
+}' \
+ localhost:11111/posts/create
 ```
