@@ -123,7 +123,7 @@ export default function MainContentStart(){
                     href="public-profile-post.html"
                     className="d-flex align-items-center gap-3"
                   >
-                    <img src="../assets/images/shortcuts-1.png" alt="icon" />
+                    <Image src={image1} alt="icon" />
                     <span>Game Community</span>
                   </a>
                 </li>
@@ -132,7 +132,7 @@ export default function MainContentStart(){
                     href="public-profile-post.html"
                     className="d-flex align-items-center gap-3"
                   >
-                    <img src="../assets/images/shortcuts-2.png" alt="icon" />
+                    <Image src={image1} alt="icon" />
                     <span>Pixel Think (Member)</span>
                   </a>
                 </li>
@@ -141,7 +141,7 @@ export default function MainContentStart(){
                     href="public-profile-post.html"
                     className="d-flex align-items-center gap-3"
                   >
-                    <img src="../assets/images/shortcuts-3.png" alt="icon" />
+                    <Image src={image1} alt="icon" />
                     <span>8 Ball Pool</span>
                   </a>
                 </li>
@@ -150,7 +150,7 @@ export default function MainContentStart(){
                     href="public-profile-post.html"
                     className="d-flex align-items-center gap-3"
                   >
-                    <img src="../assets/images/shortcuts-4.png" alt="icon" />
+                    <Image src={image1} alt="icon" />
                     <span>Gembio</span>
                   </a>
                 </li>
@@ -163,9 +163,9 @@ export default function MainContentStart(){
             <div className="single-item">
               <div className="single-slide">
                 <a href="#" className="position-relative d-center">
-                  <img
+                  <Image
                     className="bg-img"
-                    src="../assets/images/story-slider-owner.png"
+                    src={image1}
                     alt="icon"
                   />
                   <div className="abs-area d-grid p-3 position-absolute bottom-0">
@@ -183,13 +183,13 @@ export default function MainContentStart(){
             <div className="single-item">
               <div className="single-slide">
                 <a href="#" className="position-relative d-flex">
-                  <img
+                  <Image
                     className="bg-img"
-                    src="../assets/images/story-slider-1.png"
+                    src={image1}
                     alt="image"
                   />
                   <div className="abs-area p-3 position-absolute bottom-0">
-                    <img src="../assets/images/avatar-1.png" alt="image" />
+                    <Image src={image1} alt="image" />
                     <span className="mdtxt">Alen Lio</span>
                   </div>
                 </a>
@@ -198,13 +198,13 @@ export default function MainContentStart(){
             <div className="single-item">
               <div className="single-slide">
                 <a href="#" className="position-relative d-flex">
-                  <img
+                  <Image
                     className="bg-img"
-                    src="../assets/images/story-slider-2.png"
+                    src={image1}
                     alt="image"
                   />
                   <div className="abs-area p-3 position-absolute bottom-0">
-                    <img src="../assets/images/avatar-2.png" alt="image" />
+                    <Image src={image1} alt="image" />
                     <span className="mdtxt">Josep</span>
                   </div>
                 </a>
@@ -213,13 +213,13 @@ export default function MainContentStart(){
             <div className="single-item">
               <div className="single-slide">
                 <a href="#" className="position-relative d-flex">
-                  <img
+                  <Image
                     className="bg-img"
-                    src="../assets/images/story-slider-3.png"
+                    src={image1}
                     alt="image"
                   />
                   <div className="abs-area p-3 position-absolute bottom-0">
-                    <img src="../assets/images/avatar-3.png" alt="image" />
+                    <Image src={image1} alt="image" />
                     <span className="mdtxt">Jessica</span>
                   </div>
                 </a>
@@ -228,13 +228,13 @@ export default function MainContentStart(){
             <div className="single-item">
               <div className="single-slide">
                 <a href="#" className="position-relative d-flex">
-                  <img
+                  <Image
                     className="bg-img"
-                    src="../assets/images/story-slider-4.png"
+                    src={image1}
                     alt="image"
                   />
                   <div className="abs-area p-3 position-absolute bottom-0">
-                    <img src="../assets/images/avatar-4.png" alt="image" />
+                    <Image src={image1} alt="image" />
                     <span className="mdtxt">Alen</span>
                   </div>
                 </a>
@@ -243,13 +243,13 @@ export default function MainContentStart(){
             <div className="single-item">
               <div className="single-slide">
                 <a href="#" className="position-relative d-flex">
-                  <img
+                  <Image
                     className="bg-img"
-                    src="../assets/images/story-slider-4.png"
+                    src={image1}
                     alt="image"
                   />
                   <div className="abs-area p-3 position-absolute bottom-0">
-                    <img src="../assets/images/avatar-5.png" alt="image" />
+                    <Image src={image1} alt="image" />
                     <span className="mdtxt">Jacob Jones</span>
                   </div>
                 </a>
@@ -259,8 +259,8 @@ export default function MainContentStart(){
           <div className="share-post d-flex gap-3 gap-sm-5 p-3 p-sm-5">
             <div className="profile-box">
               <a href="#">
-                <img
-                  src="../assets/images/add-post-avatar.png"
+                <Image
+                  src={image1}
                   className="max-un"
                   alt="icon"
                 />
@@ -285,8 +285,8 @@ export default function MainContentStart(){
                   data-bs-toggle="modal"
                   data-bs-target="#goLiveMod"
                 >
-                  <img
-                    src="../assets/images/icon/live-video.png"
+                  <Image
+                    src={image1}
                     className="max-un"
                     alt="icon"
                   />
@@ -297,8 +297,8 @@ export default function MainContentStart(){
                   data-bs-toggle="modal"
                   data-bs-target="#photoVideoMod"
                 >
-                  <img
-                    src="../assets/images/icon/vgallery.png"
+                  <Image
+                    src={image1}
                     className="max-un"
                     alt="icon"
                   />
@@ -309,8 +309,8 @@ export default function MainContentStart(){
                   data-bs-toggle="modal"
                   data-bs-target="#activityMod"
                 >
-                  <img
-                    src="../assets/images/icon/emoji-laughing.png"
+                  <Image
+                    src={image1}
                     className="max-un"
                     alt="icon"
                   />
@@ -325,9 +325,9 @@ export default function MainContentStart(){
                 <div className="profile-area d-center justify-content-between">
                   <div className="avatar-item d-flex gap-3 align-items-center">
                     <div className="avatar position-relative">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="../assets/images/avatar-1.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -422,8 +422,8 @@ export default function MainContentStart(){
                   </p>
                 </div>
                 <div className="post-img">
-                  <img
-                    src="../assets/images/post-img-1.png"
+                  <Image
+                    src={image1}
                     className="w-100"
                     alt="image"
                   />
@@ -433,13 +433,13 @@ export default function MainContentStart(){
                 <div className="friends-list d-flex gap-3 align-items-center text-center">
                   <ul className="d-flex align-items-center justify-content-center">
                     <li>
-                      <img src="../assets/images/avatar-2.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-3.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-4.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
                       <span className="mdtxt d-center">8+</span>
@@ -472,8 +472,8 @@ export default function MainContentStart(){
                 <div className="d-flex mt-5 gap-3">
                   <div className="profile-box d-none d-xxl-block">
                     <a href="#">
-                      <img
-                        src="../assets/images/add-post-avatar.png"
+                      <Image
+                        src={image1}
                         className="max-un"
                         alt="icon"
                       />
@@ -528,9 +528,9 @@ export default function MainContentStart(){
                 <div className="profile-area d-center justify-content-between">
                   <div className="avatar-item d-flex gap-3 align-items-center">
                     <div className="avatar position-relative">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="../assets/images/avatar-1.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -626,11 +626,11 @@ export default function MainContentStart(){
                 </div>
                 <div className="post-img d-flex justify-content-between flex-wrap gap-2 gap-lg-3">
                   <div className="single">
-                    <img src="../assets/images/post-img-2.png" alt="image" />
+                    <Image src={image1} alt="image" />
                   </div>
                   <div className="single d-grid gap-3">
-                    <img src="../assets/images/post-img-3.png" alt="image" />
-                    <img src="../assets/images/post-img-4.png" alt="image" />
+                    <Image src={image1} alt="image" />
+                    <Image src={image1} alt="image" />
                   </div>
                 </div>
               </div>
@@ -638,13 +638,13 @@ export default function MainContentStart(){
                 <div className="friends-list d-flex gap-3 align-items-center text-center">
                   <ul className="d-flex align-items-center justify-content-center">
                     <li>
-                      <img src="../assets/images/avatar-2.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-3.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-4.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
                       <span className="mdtxt d-center">8+</span>
@@ -677,8 +677,8 @@ export default function MainContentStart(){
                 <div className="d-flex mt-5 gap-3">
                   <div className="profile-box d-none d-xxl-block">
                     <a href="#">
-                      <img
-                        src="../assets/images/add-post-avatar.png"
+                      <Image
+                        src={image1}
                         className="max-un"
                         alt="icon"
                       />
@@ -731,9 +731,9 @@ export default function MainContentStart(){
                 <div className="single-comment-area ms-1 ms-xxl-15">
                   <div className="parent-comment d-flex gap-2 gap-sm-4">
                     <div className="avatar-item d-center align-items-baseline">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="../assets/images/avatar-3.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -818,9 +818,9 @@ export default function MainContentStart(){
                   <div className="single-comment-area comment-item-nested mt-4 mt-sm-7 ms-13 ms-sm-15">
                     <div className="d-flex gap-2 gap-sm-4 align-items-baseline">
                       <div className="avatar-item">
-                        <img
+                        <Image
                           className="avatar-img max-un"
-                          src="../assets/images/avatar-4.png"
+                          src={image1}
                           alt="avatar"
                         />
                       </div>
@@ -908,9 +908,9 @@ export default function MainContentStart(){
                 <div className="profile-area d-center justify-content-between">
                   <div className="avatar-item d-flex gap-3 align-items-center">
                     <div className="avatar-item">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="../assets/images/avatar-5.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -1011,13 +1011,13 @@ export default function MainContentStart(){
                 <div className="friends-list d-flex gap-3 align-items-center text-center">
                   <ul className="d-flex align-items-center justify-content-center">
                     <li>
-                      <img src="../assets/images/avatar-2.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-3.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-4.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
                       <span className="mdtxt d-center">8+</span>
@@ -1050,8 +1050,8 @@ export default function MainContentStart(){
                 <div className="d-flex mt-5 gap-3">
                   <div className="profile-box d-none d-xxl-block">
                     <a href="#">
-                      <img
-                        src="../assets/images/add-post-avatar.png"
+                      <Image
+                        src={image1}
                         className="max-un"
                         alt="icon"
                       />
@@ -1104,9 +1104,9 @@ export default function MainContentStart(){
                 <div className="single-comment-area ms-1 ms-xxl-15">
                   <div className="parent-comment d-flex gap-2 gap-sm-4">
                     <div className="avatar-item d-center align-items-baseline">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="../assets/images/avatar-3.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -1191,9 +1191,9 @@ export default function MainContentStart(){
                   <div className="sibling-comment comment-item-nested single-comment-area mt-7 ms-13 ms-sm-15">
                     <div className="d-flex gap-2 gap-sm-4 align-items-baseline">
                       <div className="avatar-item">
-                        <img
+                        <Image
                           className="avatar-img max-un"
-                          src="../assets/images/avatar-4.png"
+                          src={image1}
                           alt="avatar"
                         />
                       </div>
@@ -1276,9 +1276,9 @@ export default function MainContentStart(){
                   <div className="single-comment-area comment-item-nested mt-7 ms-13 ms-sm-15">
                     <div className="d-flex gap-2 gap-sm-4 align-items-baseline">
                       <div className="avatar-item">
-                        <img
+                        <Image
                           className="avatar-img max-un"
-                          src="../assets/images/avatar-7.png"
+                          src={image1}
                           alt="avatar"
                         />
                       </div>
@@ -1364,9 +1364,9 @@ export default function MainContentStart(){
                 <div className="single-comment-area ms-1 ms-xxl-15">
                   <div className="d-flex gap-4">
                     <div className="avatar-item d-center align-items-baseline">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="../assets/images/avatar-3.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -1377,8 +1377,8 @@ export default function MainContentStart(){
                             <a href="public-profile-post.html">Marlio</a>
                           </h6>
                           <div className="post-img">
-                            <img
-                              src="../assets/images/icon/emoji-love-2.png"
+                            <Image
+                              src={image1}
                               alt="icon"
                             />
                           </div>
@@ -1458,9 +1458,9 @@ export default function MainContentStart(){
                 <div className="profile-area d-center justify-content-between">
                   <div className="avatar-item d-flex gap-3 align-items-center">
                     <div className="avatar position-relative">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="../assets/images/avatar-1.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -1564,13 +1564,13 @@ export default function MainContentStart(){
                 <div className="friends-list d-flex gap-3 align-items-center text-center">
                   <ul className="d-flex align-items-center justify-content-center">
                     <li>
-                      <img src="../assets/images/avatar-2.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-3.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-4.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
                       <span className="mdtxt d-center">8+</span>
@@ -1603,8 +1603,8 @@ export default function MainContentStart(){
                 <div className="d-flex mt-5 gap-3">
                   <div className="profile-box d-none d-xxl-block">
                     <a href="#">
-                      <img
-                        src="../assets/images/add-post-avatar.png"
+                      <Image
+                        src={image1}
                         className="max-un"
                         alt="icon"
                       />
@@ -1659,9 +1659,9 @@ export default function MainContentStart(){
                 <div className="profile-area d-center justify-content-between">
                   <div className="avatar-item d-flex gap-3 align-items-center">
                     <div className="avatar position-relative">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="../assets/images/avatar-1.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -1756,8 +1756,8 @@ export default function MainContentStart(){
                   </p>
                 </div>
                 <div className="post-img">
-                  <img
-                    src="../assets/images/post-img-1.png"
+                  <Image
+                    src={image1}
                     className="w-100"
                     alt="image"
                   />
@@ -1767,13 +1767,13 @@ export default function MainContentStart(){
                 <div className="friends-list d-flex gap-3 align-items-center text-center">
                   <ul className="d-flex align-items-center justify-content-center">
                     <li>
-                      <img src="../assets/images/avatar-2.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-3.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
-                      <img src="../assets/images/avatar-4.png" alt="image" />
+                      <Image src={image1} alt="image" />
                     </li>
                     <li>
                       <span className="mdtxt d-center">8+</span>
@@ -1806,8 +1806,8 @@ export default function MainContentStart(){
                 <div className="d-flex mt-5 gap-3">
                   <div className="profile-box d-none d-xxl-block">
                     <a href="#">
-                      <img
-                        src="../assets/images/add-post-avatar.png"
+                      <Image
+                        src={image1}
                         className="max-un"
                         alt="icon"
                       />
@@ -1885,9 +1885,9 @@ export default function MainContentStart(){
                     <div className="profile-area d-center position-relative align-items-center justify-content-between">
                       <div className="avatar-item d-flex gap-3 align-items-center">
                         <div className="avatar-item">
-                          <img
+                          <Image
                             className="avatar-img max-un"
-                            src="../assets/images/avatar-6.png"
+                            src={image1}
                             alt="avatar"
                           />
                         </div>
@@ -1909,9 +1909,9 @@ export default function MainContentStart(){
                     <div className="profile-area d-center justify-content-between">
                       <div className="avatar-item d-flex gap-3 align-items-center">
                         <div className="avatar-item">
-                          <img
+                          <Image
                             className="avatar-img max-un"
-                            src="../assets/images/avatar-7.png"
+                            src={image1}
                             alt="avatar"
                           />
                         </div>
@@ -1969,9 +1969,9 @@ export default function MainContentStart(){
                     <div className="profile-area d-center justify-content-between">
                       <div className="avatar-item d-flex gap-3 align-items-center">
                         <div className="avatar-item">
-                          <img
+                          <Image
                             className="avatar-img max-un"
-                            src="../assets/images/avatar-8.png"
+                            src={image1}
                             alt="avatar"
                           />
                         </div>
@@ -2029,9 +2029,9 @@ export default function MainContentStart(){
                     <div className="profile-area d-center justify-content-between">
                       <div className="avatar-item d-flex gap-3 align-items-center">
                         <div className="avatar-item">
-                          <img
+                          <Image
                             className="avatar-img max-un"
-                            src="../assets/images/avatar-2.png"
+                            src={image1}
                             alt="avatar"
                           />
                         </div>
@@ -2089,9 +2089,9 @@ export default function MainContentStart(){
                     <div className="profile-area d-center justify-content-between">
                       <div className="avatar-item d-flex gap-3 align-items-center">
                         <div className="avatar-item">
-                          <img
+                          <Image
                             className="avatar-img max-un"
-                            src="../assets/images/avatar-3.png"
+                            src={image1}
                             alt="avatar"
                           />
                         </div>
@@ -2149,9 +2149,9 @@ export default function MainContentStart(){
                     <div className="profile-area d-center justify-content-between">
                       <div className="avatar-item d-flex gap-3 align-items-center">
                         <div className="avatar-item">
-                          <img
+                          <Image
                             className="avatar-img max-un"
-                            src="../assets/images/avatar-4.png"
+                            src={image1}
                             alt="avatar"
                           />
                         </div>
@@ -2209,9 +2209,9 @@ export default function MainContentStart(){
                     <div className="profile-area d-center justify-content-between">
                       <div className="avatar-item d-flex gap-3 align-items-center">
                         <div className="avatar-item">
-                          <img
+                          <Image
                             className="avatar-img max-un"
-                            src="../assets/images/avatar-9.png"
+                            src={image1}
                             alt="avatar"
                           />
                         </div>
@@ -2269,9 +2269,9 @@ export default function MainContentStart(){
                     <div className="profile-area d-center justify-content-between">
                       <div className="avatar-item d-flex gap-3 align-items-center">
                         <div className="avatar-item">
-                          <img
+                          <Image
                             className="avatar-img max-un"
-                            src="../assets/images/avatar-10.png"
+                            src={image1}
                             alt="avatar"
                           />
                         </div>
@@ -2329,9 +2329,9 @@ export default function MainContentStart(){
                     <div className="profile-area d-center justify-content-between">
                       <div className="avatar-item d-flex gap-3 align-items-center">
                         <div className="avatar-item">
-                          <img
+                          <Image
                             className="avatar-img max-un"
-                            src="../assets/images/avatar-11.png"
+                            src={image1}
                             alt="avatar"
                           />
                         </div>
