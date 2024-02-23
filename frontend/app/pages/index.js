@@ -1,9 +1,9 @@
 import Head from "next/head";
-import BottomMenu from './BottomMenu'
-import Header from "./Header";
-import MainContentStart from "./MainContentStart";
-import GoLivePopup from "./GoLivePopup";
-import VideoPopup from "./VideoPopup";
+import BottomMenu from '../components/BottomMenu'
+import Header from "../components/Header";
+import MainContentStart from "../components/MainContentStart";
+import GoLivePopup from "../components/GoLivePopup";
+import VideoPopup from "../components/VideoPopup";
 
 export default function Home() {
   return (
