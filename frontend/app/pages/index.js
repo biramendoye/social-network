@@ -9,16 +9,16 @@ import ScrollToTop from "@/components/ScrollToTop";
 import GoLivePopup2 from "@/components/GoLivePopup2";
 
 export default function Home() {
+  <StartPreloader/>
   return (
     <>
-    {/* <StartPreloader/> */}
       <ScrollToTop/>
       <Header/>
       <BottomMenu/>
       <MainContentStart/>
       <GoLivePopup/>
-      <VideoPopup/>
       <GoLivePopup2/>
+      <VideoPopup/>
     </>
   );
 }

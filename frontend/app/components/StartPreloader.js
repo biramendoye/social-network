@@ -4,7 +4,7 @@ export default function StartPreloader(){
             <>
             {/* start preloader */}
             <div className="preloader align-items-center justify-content-center">
-                <span className="loader" />
+                <span className="loader" /> 
             </div>
             {/* end preloader */}
             </>
