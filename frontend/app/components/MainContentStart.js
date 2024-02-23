@@ -1,19 +1,11 @@
 import { useState } from 'react';
 
 export default function MainContentStart(){
-    const [text, setText] = useState('');
-    const [comment, setComment] = useState('');
 
-    const handleTextChange = (event) => {
-        setText(event.target.value);
-    };
-
-    const handleCommentChange = (event) => {
-        setComment(event.target.value);
-    };
 
     return (
-        <>
+      <>
+  {/* Main Content start */}
   <main className="main-content sidebar-content">
     <div className="container-fluid">
       <div className="row justify-content-between">

@@ -1,7 +1,6 @@
 export default function GoLivePopup2(){
     return(
-        <>
-        <>
+<>
   {/* Go Live Popup start */}
   <div className="go-live-popup">
     <div className="container">
@@ -139,6 +138,5 @@ export default function GoLivePopup2(){
   {/* Go Live Popup end */}
 </>
 
-        </>
     )
 }
