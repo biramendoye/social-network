@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import Image from "next/image";
 
 export default function MainContentStart(){
 
@@ -27,9 +27,11 @@ export default function MainContentStart(){
             </div>
             <div className="profile-pic d-flex gap-2 align-items-center">
               <div className="avatar position-relative">
-                <img
+                <Image
                   className="avatar-img max-un"
                   src="/assets/images/avatar-1.png"
+                  width={500}
+                  height={500}
                   alt="avatar"
                 />
               </div>
@@ -122,7 +124,7 @@ export default function MainContentStart(){
                     href="public-profile-post.html"
                     className="d-flex align-items-center gap-3"
                   >
-                    <img src="/assets/images/shortcuts-1.png" alt="icon" />
+                    <img src="../assets/images/shortcuts-1.png" alt="icon" />
                     <span>Game Community</span>
                   </a>
                 </li>
@@ -1886,7 +1888,7 @@ export default function MainContentStart(){
                         <div className="avatar-item">
                           <img
                             className="avatar-img max-un"
-                            src="/assets/images/avatar-6.png"
+                            src="../assets/images/avatar-6.png"
                             alt="avatar"
                           />
                         </div>
