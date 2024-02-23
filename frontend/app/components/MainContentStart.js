@@ -1,4 +1,5 @@
 import Image from "next/image";
+import image1 from "../assets/images/avatar-1.png"
 
 export default function MainContentStart(){
 
@@ -27,9 +28,9 @@ export default function MainContentStart(){
             </div>
             <div className="profile-pic d-flex gap-2 align-items-center">
               <div className="avatar position-relative">
-                <img
+                <Image
                   className="avatar-img max-un"
-                  src="../assets/images/avatar-1.png"
+                  src={image1}
                   alt="avatar"
                 />
               </div>
