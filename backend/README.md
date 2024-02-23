@@ -67,12 +67,6 @@ curl -i -X POST \
  localhost:11111/users/login
 
 # new post
-curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"content": "Ceci est un test",
-"image": "image.jpg",
-"status": "private"
-}' \
- localhost:11111/posts/create
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer RWRDRDTJM7DQYV54RPYQL75X5I" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
+
 ```

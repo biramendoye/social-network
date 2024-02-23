@@ -3,6 +3,7 @@ package main
 import (
 	"net/http"
 	"social-network/internal/data"
+	"social-network/internal/validator"
 )
 
 func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request) {
@@ -18,10 +19,26 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 
+	user := app.contextGetUser(r)
+
 	post := &data.Post{
-		Content:  input.Content,
-		ImageURL: input.ImageURL,
-		Status:   input.Status,
+		Content:    input.Content,
+		ImageURL:   input.ImageURL,
+		Status:     input.Status,
+		AuthorID:   user.ID,
+		AuthorName: user.FirstName + user.LastName,
+	}
+
+	v := validator.New()
+	if data.ValidatePost(v, post); !v.Valid() {
+		app.failedValidationResponse(w, r, v.Errors)
+		return
+	}
+
+	err = app.models.Posts.Insert(post)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
 	}
 
 	err = app.writeJSON(w, http.StatusCreated, envelope{"post": post}, nil)

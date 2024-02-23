@@ -3,6 +3,7 @@ package data
 import (
 	"context"
 	"database/sql"
+	"social-network/internal/validator"
 	"time"
 )
 
@@ -32,7 +33,6 @@ func (p PostModel) Insert(post *Post) error {
 	defer cancel()
 
 	return p.DB.QueryRowContext(ctx, query, args...).Scan(&post.ID, &post.CreatedAt)
-
 }
 
 func (p PostModel) GetAll() {}
@@ -40,3 +40,7 @@ func (p PostModel) GetAll() {}
 // func (p PostModel) GetPostByID() {}
 
 func (p PostModel) GetUserPosts() {}
+
+func ValidatePost(v *validator.Validator, post *Post) {
+	v.Check(post.Content != "", "content", "must be provided")
+}

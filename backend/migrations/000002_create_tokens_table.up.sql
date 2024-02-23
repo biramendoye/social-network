@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS tokens(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    token_hash TEXT NOT NULL,
+    hash BLOB,
     user_id INTEGER NOT NULL,
     expiry DATETIME NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE

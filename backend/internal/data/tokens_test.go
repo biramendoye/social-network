@@ -18,11 +18,11 @@ func Test_generateToken(t *testing.T) {
 		t.Errorf("Expected UserID %v, got %v", userID, got.UserID)
 	}
 
-	if got.Plaintext == "" || got.Hash == "" {
+	if got.Plaintext == "" || got.Hash == nil {
 		t.Error("Expected Plaintext | Hash to be non-empty")
 	}
 
-	if len(got.Plaintext) != 36 {
-		t.Errorf("Expected Plaintext length to be 36 : [got : %v]", len(got.Plaintext))
+	if len(got.Plaintext) != 26 {
+		t.Errorf("Expected Plaintext length to be 26 : [got : %v]", len(got.Plaintext))
 	}
 }
