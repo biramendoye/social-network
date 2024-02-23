@@ -887,7 +887,7 @@ li {
 .checkbox-single .checkmark::after {
   width: 16px;
   height: 11px;
-  /* background-image: url(../assets/images/icon/check.png); */
+  background-image: url(/assets/images/icon/check.png);
   background-repeat: no-repeat;
 }
 .checkbox-single input:checked ~ .checkmark:after {
