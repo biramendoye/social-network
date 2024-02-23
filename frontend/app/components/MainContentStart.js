@@ -1,6 +1,6 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
-
+import shortcuts from "../assets/images/shortcuts-1.png"
 export default function MainContentStart(){
 
 
