@@ -29,7 +29,7 @@ export default function MainContentStart(){
               <div className="avatar position-relative">
                 <img
                   className="avatar-img max-un"
-                  src="assets/images/avatar-1.png"
+                  src="../assets/images/avatar-1.png"
                   alt="avatar"
                 />
               </div>
