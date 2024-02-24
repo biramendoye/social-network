@@ -65,4 +65,8 @@ curl -i -X POST \
 "password": "secretpassword"
 }' \
  localhost:11111/users/login
+
+# new post
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer RWRDRDTJM7DQYV54RPYQL75X5I" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
+
 ```
