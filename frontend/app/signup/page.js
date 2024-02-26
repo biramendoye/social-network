@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FaRegEnvelope } from 'react-icons/fa';
 import {MdLockOutline} from 'react-icons/md'
-import { IoPersonSharp } from "react-icons/io5";
+import { IoPersonSharp ,IoDocumentTextSharp} from "react-icons/io5";
 import { CgCalendarDates } from "react-icons/cg";
 import Link from 'next/link';
 
@@ -88,6 +88,18 @@ export default function SignUp() {
                   <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
                     <MdLockOutline className="text-gray-400 m-2"/>
                     <input type="password" name="repeatpassword" id="repeatpassword" placeholder="Repeat password" className="bg-gray-100 outline-none text-sm flex-1"/>
+                  </div>
+                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                    <IoPersonSharp className="text-gray-400 m-2"/>
+                    <input type="text" name="nickname" id="nickname" placeholder="Nickname" className="bg-gray-100 outline-none text-sm flex-1"/>
+                  </div>
+                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                    
+                    <input type="file" name="avatar" id="avatar"  className="bg-gray-100 outline-none text-sm flex-1"/>
+                  </div>
+                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                    <IoDocumentTextSharp className="text-gray-400 m-2"/>
+                    <textarea type="text" name="aboutMe" id="aboutMe" placeholder="About me" className="bg-gray-100 outline-none text-sm flex-1"/>
                   </div>
                   <span></span>
                   <button className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign Up</button>
