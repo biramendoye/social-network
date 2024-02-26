@@ -1,4 +1,3 @@
-import Head from "next/head";
 import BottomMenu from "@/components/BottomMenu";
 import Header from "@/components/Header";
 import MainContent from "@/components/MainContent";
