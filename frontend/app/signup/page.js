@@ -1,10 +1,55 @@
+'use client';
+
 import Image from "next/image";
 import { FaRegEnvelope } from 'react-icons/fa';
 import {MdLockOutline} from 'react-icons/md'
 import { IoPersonSharp } from "react-icons/io5";
 import { CgCalendarDates } from "react-icons/cg";
 import Link from 'next/link';
+
+
+
+
+
 export default function SignUp() {
+
+  async function registerSubmit(event) {
+    event.preventDefault()
+ 
+    const formData = new FormData(event.currentTarget)
+
+    const data = {
+      email: formData.get("email"),
+      firstname : formData.get("firstname"),
+      lastname : formData.get("lastname"),
+      password: formData.get("password"),
+      repeatpassword: formData.get("repeatpassword"),
+    }
+
+    console.log(data);
+    try {
+        const response = await fetch('http://localhost:11111/users/register', {
+          method: 'POST',
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        })
+
+        if (response.ok) {
+         let token = response.json()
+          console.error('Registed:', token);
+
+        } else {
+          console.error('Register failed');
+        }
+      } catch (error) {
+            console.error('Error during login:', error);
+          }
+          
+  }
+
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
       <main className="flex flex-col items-center justify-center w-full flex-1 px-20 text-center">
@@ -16,36 +61,37 @@ export default function SignUp() {
           <div className="py-10">
             <h2 className="text-3xl font-bold text-gray-500 mb-2">SIGN UP FOR A NEW ACCOUNT</h2>
             <div className="border-2 w-10 border-gray-500 inline-block mb-2"></div>
-            <form onSubmit="">
-            <div className="flex flex-col items-center">
-              <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                <FaRegEnvelope className="text-gray-400 m-2"/>
-                <input type="email" name="email" id="email" placeholder="Email" className="bg-gray-100 outline-none text-sm flex-1"/>
-              </div>
-              <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                <IoPersonSharp className="text-gray-400 m-2"/>
-                <input type="text" name="firstname" id="firstname" placeholder="First Name" className="bg-gray-100 outline-none text-sm flex-1"/>
-              </div>
-              <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                <IoPersonSharp className="text-gray-400 m-2"/>
-                <input type="text" name="lastname" id="lastname" placeholder="Last Name" className="bg-gray-100 outline-none text-sm flex-1"/>
-              </div>
-              <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                <CgCalendarDates className="text-gray-400 m-2"/>
-                <input type="date" name="date" id="date"  className="bg-gray-100 outline-none text-sm flex-1"/>
-              </div>
 
-              <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                <MdLockOutline className="text-gray-400 m-2"/>
-                <input type="password" name="password" id="password" placeholder="Password" className="bg-gray-100 outline-none text-sm flex-1"/>
-              </div>
-              <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                <MdLockOutline className="text-gray-400 m-2"/>
-                <input type="password" name="password" id="password" placeholder="Repeat password" className="bg-gray-100 outline-none text-sm flex-1"/>
-              </div>
-              <span></span>
-              <button className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign Up</button>
-            </div>
+            <form onSubmit={registerSubmit}>
+                <div className="flex flex-col items-center">
+                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                    <FaRegEnvelope className="text-gray-400 m-2"/>
+                    <input type="email" name="email" id="email" placeholder="Email" className="bg-gray-100 outline-none text-sm flex-1"/>
+                  </div>
+                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                    <IoPersonSharp className="text-gray-400 m-2"/>
+                    <input type="text" name="firstname" id="firstname" placeholder="First Name" className="bg-gray-100 outline-none text-sm flex-1"/>
+                  </div>
+                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                    <IoPersonSharp className="text-gray-400 m-2"/>
+                    <input type="text" name="lastname" id="lastname" placeholder="Last Name" className="bg-gray-100 outline-none text-sm flex-1"/>
+                  </div>
+                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                    <CgCalendarDates className="text-gray-400 m-2"/>
+                    <input type="date" name="date" id="date"  className="bg-gray-100 outline-none text-sm flex-1"/>
+                  </div>
+
+                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                    <MdLockOutline className="text-gray-400 m-2"/>
+                    <input type="password" name="password" id="password" placeholder="Password" className="bg-gray-100 outline-none text-sm flex-1"/>
+                  </div>
+                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                    <MdLockOutline className="text-gray-400 m-2"/>
+                    <input type="password" name="repeatpassword" id="repeatpassword" placeholder="Repeat password" className="bg-gray-100 outline-none text-sm flex-1"/>
+                  </div>
+                  <span></span>
+                  <button className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign Up</button>
+                </div>
             </form>
           </div>
         </div>
