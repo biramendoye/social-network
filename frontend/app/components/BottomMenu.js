@@ -1,4 +1,5 @@
-
+import Image from "next/image";
+import image1 from "../assets/images/avatar-1.png"
 
 export default function BottomMenu() {
     return (
@@ -21,9 +22,9 @@ export default function BottomMenu() {
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
-                <img
+                <Image
                   className="avatar-img max-un"
-                  src="assets/images/avatar-7.png"
+                  src={image1}
                   alt="avatar"
                 />
               </div>
@@ -44,9 +45,9 @@ export default function BottomMenu() {
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
-                <img
+                <Image
                   className="avatar-img max-un"
-                  src="assets/images/avatar-1.png"
+                  src={image1}
                   alt="avatar"
                 />
               </div>
@@ -62,9 +63,9 @@ export default function BottomMenu() {
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
-                <img
+                <Image
                   className="avatar-img max-un"
-                  src="assets/images/avatar-2.png"
+                  src={image1}
                   alt="avatar"
                 />
               </div>
@@ -80,9 +81,9 @@ export default function BottomMenu() {
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
-                <img
+                <Image
                   className="avatar-img max-un"
-                  src="assets/images/avatar-3.png"
+                  src={image1}
                   alt="avatar"
                 />
               </div>
@@ -98,9 +99,9 @@ export default function BottomMenu() {
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
-                <img
+                <Image
                   className="avatar-img max-un"
-                  src="assets/images/avatar-4.png"
+                  src={image1}
                   alt="avatar"
                 />
               </div>
@@ -116,9 +117,9 @@ export default function BottomMenu() {
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
-                <img
+                <Image
                   className="avatar-img max-un"
-                  src="assets/images/avatar-5.png"
+                  src={image1}
                   alt="avatar"
                 />
               </div>
@@ -134,7 +135,7 @@ export default function BottomMenu() {
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
-                <img
+                <image1
                   className="avatar-img max-un"
                   src="assets/images/avatar-6.png"
                   alt="avatar"
@@ -167,14 +168,14 @@ export default function BottomMenu() {
             >
               <div className="left-item position-relative d-inline-flex gap-3">
                 <div className="avatar position-relative d-inline-flex">
-                  <img
+                  <Image
                     className="avatar-img max-un"
-                    src="assets/images/avatar-1.png"
+                    src={image1}
                     alt="avatar"
                   />
-                  <img
+                  <image1
                     className="abs-item position-absolute max-un"
-                    src="assets/images/icon/speech-bubble.png"
+                    src={image1}
                     alt="icon"
                   />
                 </div>
@@ -195,14 +196,14 @@ export default function BottomMenu() {
             >
               <div className="left-item position-relative d-inline-flex gap-3">
                 <div className="avatar position-relative d-inline-flex">
-                  <img
+                  <Image
                     className="avatar-img max-un"
-                    src="assets/images/avatar-2.png"
+                    src={image1}
                     alt="avatar"
                   />
-                  <img
+                  <Image
                     className="abs-item position-absolute max-un"
-                    src="assets/images/icon/emoji-love.png"
+                    src={image1}
                     alt="icon"
                   />
                 </div>
@@ -223,14 +224,14 @@ export default function BottomMenu() {
             >
               <div className="left-item position-relative d-inline-flex gap-3">
                 <div className="avatar position-relative d-inline-flex">
-                  <img
+                  <Image
                     className="avatar-img max-un"
-                    src="assets/images/avatar-3.png"
+                    src={image1}
                     alt="avatar"
                   />
-                  <img
+                  <Image
                     className="abs-item position-absolute max-un"
-                    src="assets/images/icon/emoji-love.png"
+                    src={image1}
                     alt="icon"
                   />
                 </div>
@@ -255,14 +256,14 @@ export default function BottomMenu() {
             >
               <div className="left-item position-relative d-inline-flex gap-3">
                 <div className="avatar position-relative d-inline-flex">
-                  <img
+                  <Image
                     className="avatar-img max-un"
-                    src="assets/images/avatar-4.png"
+                    src={image1}
                     alt="avatar"
                   />
-                  <img
+                  <Image
                     className="abs-item position-absolute max-un"
-                    src="assets/images/icon/emoji-love.png"
+                    src={image1}
                     alt="icon"
                   />
                 </div>
@@ -284,9 +285,9 @@ export default function BottomMenu() {
       <div className="single-item profile-area position-relative">
         <div className="profile-pic d-flex align-items-center">
           <span className="avatar cmn-head active-status">
-            <img
+            <Image
               className="avatar-img max-un"
-              src="assets/images/avatar-1.png"
+              src={image1}
               alt="avatar"
             />
           </span>
@@ -295,9 +296,9 @@ export default function BottomMenu() {
           <div className="head-area">
             <div className="d-flex gap-3 align-items-center">
               <div className="avatar-item">
-                <img
+                <Image
                   className="avatar-img max-un"
-                  src="assets/images/avatar-1.png"
+                  src={image1}
                   alt="avatar"
                 />
               </div>
@@ -339,7 +340,7 @@ export default function BottomMenu() {
             </i>
             <label className="switch">
               <input type="checkbox" className="checkbox" />
-              <span className="slider" />
+              <span className="slider"></span>
             </label>
             <i className="mat-icon material-symbols-outlined moon icon">
               {" "}

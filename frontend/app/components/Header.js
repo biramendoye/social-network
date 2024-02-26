@@ -400,7 +400,7 @@ export default function Header(){
                   </i>
                   <label className="switch">
                     <input type="checkbox" className="checkbox" />
-                    <span className="slider" />
+                    <span className="slider"></span>
                   </label>
                   <i className="mat-icon material-symbols-outlined moon icon">
                     {" "}
