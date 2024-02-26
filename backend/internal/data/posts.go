@@ -3,7 +3,6 @@ package data
 import (
 	"context"
 	"database/sql"
-	"fmt"
 	"social-network/internal/validator"
 	"time"
 )
@@ -39,14 +38,14 @@ func (p PostModel) Insert(post *Post) error {
 func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
 	query := `
 		SELECT 
-			COUNT(*) OVER,
+			(SELECT COUNT(*) FROM posts) AS  total_posts,
 			posts.id,
 			posts.content,
 			posts.status,
 			posts.image_url,
 			posts.created_at,
 			posts.user_id,
-			CONCAT(users.firstname, ' ', users.lastname) AS full_name 
+			users.firstname || ' ' || users.lastname AS full_name 
 		FROM posts 
 		JOIN users 
 		ON posts.user_id = users.id 
@@ -86,8 +85,6 @@ func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
 		posts = append(posts, &post)
 	}
 
-	fmt.Println(len(posts), "\n\n", filters.limit(), filters.offset())
-
 	if err = rows.Err(); err != nil {
 		return nil, Metadata{}, err
 	}
@@ -99,7 +96,65 @@ func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
 
 // func (p PostModel) GetPostByID() {}
 
-func (p PostModel) GetUserPosts() {}
+func (p PostModel) GetUserPosts(userID int, filters Filters) ([]*Post, Metadata, error) {
+	query := `
+		SELECT 
+			(SELECT COUNT(*) FROM posts WHERE posts.user_id = ?) AS  total_posts,
+			posts.id,
+			posts.content,
+			posts.status,
+			posts.image_url,
+			posts.created_at,
+			posts.user_id,
+			users.firstname || ' ' || users.lastname AS full_name 
+		FROM posts 
+		JOIN users 
+		ON posts.user_id = users.id 
+		WHERE users.id = ? 
+		ORDER BY posts.id ASC 
+		LIMIT ? OFFSET ?`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	args := []interface{}{userID, userID, filters.limit(), filters.offset()}
+
+	rows, err := p.DB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, Metadata{}, err
+	}
+	defer rows.Close()
+
+	totalRecords := 0
+	posts := []*Post{}
+
+	for rows.Next() {
+		var post Post
+		err := rows.Scan(
+			&totalRecords,
+			&post.ID,
+			&post.Content,
+			&post.Status,
+			&post.ImageURL,
+			&post.CreatedAt,
+			&post.AuthorID,
+			&post.AuthorName,
+		)
+		if err != nil {
+			return nil, Metadata{}, err
+		}
+
+		posts = append(posts, &post)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, Metadata{}, err
+	}
+
+	metadata := calculateMetadata(totalRecords, filters.Page, filters.PageSize)
+
+	return posts, metadata, nil
+}
 
 func (p PostModel) Delete(id int) error {
 	query := `

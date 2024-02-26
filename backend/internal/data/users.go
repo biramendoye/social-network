@@ -178,6 +178,66 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 	return &user, nil
 }
 
+func (u UserModel) ListUsers() ([]*User, error) {
+	query := `
+		SELECT 
+			id,
+			email,
+			firstname,
+			lastname,
+			date_of_birth,
+			avatar,
+			nickname,
+			bio,
+			profile_status,
+			isonline,
+			created_at 
+		FROM users 
+		ORDER BY firstname, lastname`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	args := []interface{}{}
+
+	rows, err := u.DB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	users := []*User{}
+
+	for rows.Next() {
+		var user User
+		err := rows.Scan(
+			&user.ID,
+			&user.Email,
+			&user.Password,
+			&user.FirstName,
+			&user.LastName,
+			&user.DateOfBirth,
+			&user.Avatar,
+			&user.Nickname,
+			&user.Bio,
+			&user.ProfileStatus,
+			&user.OnlineStatus,
+			&user.CreatedAt,
+		)
+		if err != nil {
+			return nil, err
+		}
+
+		users = append(users, &user)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return users, nil
+}
+
 func ValidateUser(v *validator.Validator, user *User) {
 	v.Check(user.FirstName != "", "firstname", "must be provided")
 

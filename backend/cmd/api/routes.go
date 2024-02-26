@@ -9,6 +9,8 @@ func (app *application) routes() http.Handler {
 	// USERS
 	router.HandleFunc("/users/register", Chain(app.userRegisterHandler, app.Method(http.MethodPost)))
 	router.HandleFunc("/users/login", Chain(app.createAuthTokenHandler, app.Method(http.MethodPost)))
+	router.HandleFunc("/users/posts", Chain(app.getUserPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/users/list", Chain(app.listUsersHandlers, app.MustAuth(), app.Method(http.MethodGet)))
 
 	// POSTS
 	router.HandleFunc("/posts/create", Chain(app.createPostHandler, app.MustAuth(), app.Method(http.MethodPost)))

@@ -70,6 +70,9 @@ curl -i -X POST \
  curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer token_here" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
 
 # list all posts
-curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer TUBOMNRXA27DA7MXVTVIZZCNKM" 'localhost:11111/posts/list'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO3IDS5K66BXKAM" 'localhost:11111/posts/list?page=1&page_size=10'
+
+# list all posts created by a user
+curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO3IDS5K66BXKAM" 'localhost:11111/users/posts'
 
 ```
