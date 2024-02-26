@@ -1,4 +1,5 @@
-import Head from "next/head";
+import Image from "next/image";
+import image1 from "../assets/images/avatar-1.png"
 export default function Header(){
     return(
 <>
@@ -8,7 +9,7 @@ export default function Header(){
       <div className="container-fluid">
         <nav className="navbar w-100 navbar-expand-lg justify-content-betweenm">
           <a href="index.html" className="navbar-brand">
-            <img src="assets/images/logo.png" className="logo" alt="logo" />
+            <Image src={image1} className="logo" alt="logo" />
           </a>
           <button className="button search-active d-block d-md-none">
             <i className="d-center material-symbols-outlined fs-xxl mat-icon">
@@ -34,13 +35,13 @@ export default function Header(){
                 </i>
               </a>
             </li>
-            <li>
+            {/* <li>
               <a href="#news-feed" className="nav-icon feed">
                 <i className="mat-icon fs-xxl material-symbols-outlined mat-icon">
                   feed
                 </i>
               </a>
-            </li>
+            </li> */}
             <li>
               <a href="group.html" className="nav-icon">
                 <i className="mat-icon fs-xxl material-symbols-outlined mat-icon">
@@ -48,13 +49,13 @@ export default function Header(){
                 </i>
               </a>
             </li>
-            <li>
+            {/* <li>
               <a href="videos.html" className="nav-icon">
                 <i className="mat-icon fs-xxl material-symbols-outlined mat-icon">
                   smart_display
                 </i>
               </a>
-            </li>
+            </li> */}
           </ul>
           <div className="right-area position-relative d-flex gap-3 gap-xxl-6 align-items-center">
             <div className="single-item d-none d-lg-block messages-area">
@@ -74,9 +75,9 @@ export default function Header(){
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="assets/images/avatar-7.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -97,9 +98,9 @@ export default function Header(){
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="assets/images/avatar-1.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -115,9 +116,9 @@ export default function Header(){
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="assets/images/avatar-2.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -133,9 +134,9 @@ export default function Header(){
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="assets/images/avatar-3.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -151,9 +152,9 @@ export default function Header(){
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="assets/images/avatar-4.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -169,9 +170,9 @@ export default function Header(){
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="assets/images/avatar-5.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -187,9 +188,9 @@ export default function Header(){
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="assets/images/avatar-6.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>
@@ -224,14 +225,14 @@ export default function Header(){
                   >
                     <div className="left-item position-relative d-inline-flex gap-3">
                       <div className="avatar position-relative d-inline-flex">
-                        <img
+                        <Image
                           className="avatar-img max-un"
-                          src="assets/images/avatar-1.png"
+                          src={image1}
                           alt="avatar"
                         />
-                        <img
+                        <Image
                           className="abs-item position-absolute max-un"
-                          src="assets/images/icon/speech-bubble.png"
+                          src={image1}
                           alt="icon"
                         />
                       </div>
@@ -252,14 +253,14 @@ export default function Header(){
                   >
                     <div className="left-item position-relative d-inline-flex gap-3">
                       <div className="avatar position-relative d-inline-flex">
-                        <img
+                        <Image
                           className="avatar-img max-un"
-                          src="assets/images/avatar-2.png"
+                          src={image1}
                           alt="avatar"
                         />
-                        <img
+                        <Image
                           className="abs-item position-absolute max-un"
-                          src="assets/images/icon/emoji-love.png"
+                          src={image1}
                           alt="icon"
                         />
                       </div>
@@ -280,14 +281,14 @@ export default function Header(){
                   >
                     <div className="left-item position-relative d-inline-flex gap-3">
                       <div className="avatar position-relative d-inline-flex">
-                        <img
+                        <Image
                           className="avatar-img max-un"
-                          src="assets/images/avatar-3.png"
+                          src={image1}
                           alt="avatar"
                         />
-                        <img
+                        <Image
                           className="abs-item position-absolute max-un"
-                          src="assets/images/icon/emoji-love.png"
+                          src={image1}
                           alt="icon"
                         />
                       </div>
@@ -312,14 +313,14 @@ export default function Header(){
                   >
                     <div className="left-item position-relative d-inline-flex gap-3">
                       <div className="avatar position-relative d-inline-flex">
-                        <img
+                        <Image
                           className="avatar-img max-un"
-                          src="assets/images/avatar-4.png"
+                          src={image1}
                           alt="avatar"
                         />
-                        <img
+                        <Image
                           className="abs-item position-absolute max-un"
-                          src="assets/images/icon/emoji-love.png"
+                          src={image1}
                           alt="icon"
                         />
                       </div>
@@ -341,9 +342,9 @@ export default function Header(){
             <div className="single-item d-none d-lg-block profile-area position-relative">
               <div className="profile-pic d-flex align-items-center">
                 <span className="avatar cmn-head active-status">
-                  <img
+                  <Image
                     className="avatar-img max-un"
-                    src="assets/images/avatar-1.png"
+                    src={image1}
                     alt="avatar"
                   />
                 </span>
@@ -352,9 +353,9 @@ export default function Header(){
                 <div className="head-area">
                   <div className="d-flex gap-3 align-items-center">
                     <div className="avatar-item">
-                      <img
+                      <Image
                         className="avatar-img max-un"
-                        src="assets/images/avatar-1.png"
+                        src={image1}
                         alt="avatar"
                       />
                     </div>

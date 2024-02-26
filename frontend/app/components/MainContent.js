@@ -1,7 +1,7 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
 import shortcuts from "../assets/images/shortcuts-1.png"
-export default function MainContentStart(){
+export default function MainContent(){
 
 
     return (
@@ -159,7 +159,7 @@ export default function MainContentStart(){
           </div>
         </div>
         <div className="col-xxl-5 col-xl-6 col-lg-8 d-flex flex-column gap-7 mt-0 mt-lg-12 mt-xl-0">
-          <div className="story-carousel">
+          {/* <div className="story-carousel">
             <div className="single-item">
               <div className="single-slide">
                 <a href="#" className="position-relative d-center">
@@ -255,7 +255,7 @@ export default function MainContentStart(){
                 </a>
               </div>
             </div>
-          </div>
+          </div> */}
           <div className="share-post d-flex gap-3 gap-sm-5 p-3 p-sm-5">
             <div className="profile-box">
               <a href="#">
