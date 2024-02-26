@@ -16,5 +16,11 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/posts/create", Chain(app.createPostHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/posts/list", Chain(app.listPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
+	// FOLLOWERS
+	router.HandleFunc("/followers", Chain(app.RequestFriendshipHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/followers/status", Chain(app.UpdateFollowingStatusHandler, app.MustAuth(), app.Method(http.MethodPut)))
+	router.HandleFunc("/followers/list", Chain(app.ListFollowersHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/followees/list", Chain(app.ListFolloweesHandler, app.MustAuth(), app.Method(http.MethodGet)))
+
 	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.EnableCORS(), app.Authenticate())
 }
