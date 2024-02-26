@@ -54,7 +54,7 @@ export default function MainContent(){
                   <span>People</span>
                 </a>
               </li>
-              <li>
+              {/* <li>
                 <a href="event.html" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon">
                     {" "}
@@ -62,8 +62,8 @@ export default function MainContent(){
                   </i>
                   <span>Event</span>
                 </a>
-              </li>
-              <li>
+              </li> */}
+              {/* <li>
                 <a href="pages.html" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon">
                     {" "}
@@ -71,7 +71,7 @@ export default function MainContent(){
                   </i>
                   <span>Pages</span>
                 </a>
-              </li>
+              </li> */}
               <li>
                 <a href="group.html" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon">
@@ -81,13 +81,13 @@ export default function MainContent(){
                   <span>Group</span>
                 </a>
               </li>
-              <li>
+              {/* <li>
                 <a href="marketplace.html" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon"> store </i>
                   <span>Marketplace</span>
                 </a>
-              </li>
-              <li>
+              </li> */}
+              {/* <li>
                 <a href="saved-post.html" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon">
                     {" "}
@@ -95,8 +95,8 @@ export default function MainContent(){
                   </i>
                   <span>Saved</span>
                 </a>
-              </li>
-              <li>
+              </li> */}
+              {/* <li>
                 <a href="favorites.html" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon">
                     {" "}
@@ -104,8 +104,8 @@ export default function MainContent(){
                   </i>
                   <span>Favorites</span>
                 </a>
-              </li>
-              <li>
+              </li> */}
+              {/* <li>
                 <a href="setting.html" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon">
                     {" "}
@@ -113,9 +113,9 @@ export default function MainContent(){
                   </i>
                   <span>Settings</span>
                 </a>
-              </li>
+              </li> */}
             </ul>
-            <div className="your-shortcuts">
+            {/* <div className="your-shortcuts">
               <h6>Your shortcuts</h6>
               <ul>
                 <li>
@@ -155,7 +155,7 @@ export default function MainContent(){
                   </a>
                 </li>
               </ul>
-            </div>
+            </div> */}
           </div>
         </div>
         <div className="col-xxl-5 col-xl-6 col-lg-8 d-flex flex-column gap-7 mt-0 mt-lg-12 mt-xl-0">
