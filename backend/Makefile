@@ -77,3 +77,8 @@ migrations/down:
 .PHONY: migrations/goto
 migrations/goto:
 	go run -tags 'sqlite3' github.com/golang-migrate/migrate/v4/cmd/migrate@latest -path=${MIGRATION_FILES_PATH} -database="${DATABASE_PATH}" goto ${version}
+
+## db/migrations/force version=$1: force database migration version number
+.PHONY: db/migrations/force
+migrations/force:
+	go run -tags 'sqlite3' github.com/golang-migrate/migrate/v4/cmd/migrate@latest -path=${MIGRATION_FILES_PATH} -database="${DATABASE_PATH}" force ${version}
