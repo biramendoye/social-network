@@ -1,10 +1,46 @@
+'use client';
+
 import Image from "next/image";
 import { FaFacebook, FaGoogle, FaGithub, FaRegEnvelope } from 'react-icons/fa';
 import {MdLockOutline} from 'react-icons/md'
 import Link from 'next/link';
 
-
 export default function Home() {
+
+  async function loginSubmit(event) {
+    event.preventDefault()
+ 
+    const formData = new FormData(event.currentTarget)
+
+    const data = {
+      email: formData.get("email"),
+      password: formData.get("password")
+    }
+    console.log(data);
+    try {
+        const response = await fetch('http://localhost:11111/users/login', {
+          method: 'POST',
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        })
+
+        if (response.ok) {
+         let token = response.json()
+          console.error('connected:', token);
+
+        } else {
+          console.error('Login failed');
+          console.log("er",formData.email);
+        }
+      } catch (error) {
+            console.error('Error during login:', error);
+          }
+          
+  }
+
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
       <main className="flex flex-col items-center justify-center w-full flex-1 px-20 text-center">
@@ -29,7 +65,7 @@ export default function Home() {
               </a>
             </div>
             <p className="text-gray-400 my-3">or use your login identifiers</p>
-            <form onSubmit="">
+            <form onSubmit={loginSubmit}>
             <div className="flex flex-col items-center">
               <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
                 <FaRegEnvelope className="text-gray-400 m-2"/>
@@ -46,7 +82,7 @@ export default function Home() {
                 </label>
                 <a href="#" className="text-xs">Forgot password?</a>
               </div>
-              <button className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign In</button>
+              <button type="submit" className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign In</button>
             </div>
             </form>
           </div>

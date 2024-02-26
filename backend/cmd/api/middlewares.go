@@ -37,6 +37,32 @@ func (app *application) Logging() Middleware {
 		}
 	}
 }
+// Logs all requests with its path and the time it took to process
+func (app *application) CorsMiddleware() Middleware {
+	return func(next http.HandlerFunc) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			// Autoriser les requêtes depuis n'importe quelle origine
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+
+		// Autoriser les méthodes que votre application utilise (GET, POST, etc.)
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+
+		// Autoriser les en-têtes spécifiques dont votre application a besoin
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+
+		// Autoriser les cookies (si nécessaire)
+		w.Header().Set("Access-Control-Allow-Credentials", "true")
+
+		// Gérer la pré-requête CORS (OPTIONS)
+		if r.Method == "OPTIONS" {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+
+			next(w, r)
+		}
+	}
+}
 
 func (app *application) RecoverPanic() Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {

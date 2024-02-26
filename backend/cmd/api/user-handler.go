@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
@@ -70,8 +71,9 @@ func (app *application) createAuthTokenHandler(w http.ResponseWriter, r *http.Re
 		Email    string `json:"email"`
 		Password string `json:"password"`
 	}
-
 	err := app.readJSON(w, r, &input)
+	fmt.Println("input:", input)
+
 	if err != nil {
 		app.badRequestResponse(w, r, err)
 		return
