@@ -34,8 +34,13 @@ export default function Home() {
         } else {
            
         const errorResponse = await response.json();
-        console.error('Login failed:', errorResponse);
-        setError('Erreur de connexion');
+         let errorMessage =""
+        
+        for (const cle in errorResponse.error){
+          errorMessage += `${cle} ${errorResponse.error[cle]} `
+        }
+        console.error('Login failed:', errorResponse.error);
+        setError(errorMessage);
          
         }
       } catch (error) {

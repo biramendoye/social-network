@@ -16,6 +16,8 @@ export default function SignUp() {
   const [field4, setField4] = useState('');
   const [field5, setField5] = useState('');
   const [error, setError] = useState('');
+  const [backerror, setBackError] = useState('');
+
   async function registerSubmit(event) {
     event.preventDefault()
    
@@ -54,7 +56,16 @@ export default function SignUp() {
           console.error('Registed:', token);
 
         } else {
-          console.error('Register failed');
+             
+             const errorResponse = await response.json();
+          //   let errorMessage =""
+          
+          // for (const cle in errorResponse.error){
+          //   errorMessage += `${cle} ${errorResponse.error[cle]} `
+          // }
+          console.error('Register failed:', errorResponse);
+          console.error(errorResponse.error)
+          setBackError(errorResponse.error);
         }
       } catch (error) {
             console.error('Error during login:', error);
@@ -123,7 +134,7 @@ export default function SignUp() {
                     <IoDocumentTextSharp className="text-gray-400 m-2"/>
                     <textarea type="text" name="aboutMe" id="aboutMe" placeholder="About me" className="bg-gray-100 outline-none text-sm flex-1"/>
                   </div>
-                  <span></span>
+                  <span style={{ color: 'red' }}>{backerror}</span>
                   {error && <p style={{ color: 'red', position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', backgroundColor: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.2)' }}>{error}</p>}
                   <button className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign Up</button>
                 </div>
