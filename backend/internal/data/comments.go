@@ -7,7 +7,6 @@ import (
 	"social-network/internal/validator"
 	"time"
 )
-
 type Comment struct {
 	ID              int64     `json:"id"`
 	Content         string    `json:"content"`
@@ -17,13 +16,11 @@ type Comment struct {
 	AuthorFirstName string    `json:"author_first_name"`
 	AuthorLastName  string    `json:"author_last_name"`
 	PostID          int64     `json:"post_id"`
-	AuthorAvatar    string    `json:"image"`
+	AuthorAvatar    string    `json:"image_author"`
 }
-
 type CommentModel struct {
 	DB *sql.DB
 }
-
 func (p CommentModel) Insert(comment *Comment) error {
 	query := `
 		INSERT INTO comments (content,image_url,user_id, post_id) 
@@ -34,7 +31,6 @@ func (p CommentModel) Insert(comment *Comment) error {
 	defer cancel()
 	return p.DB.QueryRowContext(ctx, query, args...).Scan(&comment.ID, &comment.CreatedAt)
 	}
-
 func (c CommentModel) GetPostComments(idPost int) ([]Comment, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
@@ -76,7 +72,6 @@ func (c CommentModel) GetPostComments(idPost int) ([]Comment, error) {
 	}
 	return listComment, nil
 }
-
 func ValidateComment(v *validator.Validator, comment *Comment) {
 	v.Check(comment.Content != "", "content", "must be provided")
 }

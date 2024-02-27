@@ -4,31 +4,36 @@ import (
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
+	"strconv"
 )
 
-func (app *application) createCommentHandler(w http.ResponseWriter, r *http.Request) {
+func (app *application) AddCommentHandler(w http.ResponseWriter, r *http.Request) {
 	var input struct {
 		Content  string `json:"content"`
 		ImageURL string `json:"image"`
-		PostID int64 `json:"post-id"`
+		IdPost   int    `json:"post-id"`
 	}
-
 	err := app.readJSON(w, r, &input)
 	if err != nil {
 		app.badRequestResponse(w, r, err)
 		return
 	}
-
 	user := app.contextGetUser(r)
-
+	exist, err := app.models.Posts.Exist(input.IdPost)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	if !exist{
+		app.notFoundResponse(w, r)
+	}
 	comment := &data.Comment{
-		Content:    input.Content,
-		ImageURL:   input.ImageURL,
-		PostID:   input.PostID,
+		Content:         input.Content,
+		ImageURL:        input.ImageURL,
+		AuthorID:        user.ID,
 		AuthorFirstName: user.FirstName,
-		AuthorLastName: user.LastName,
-		AuthorID: user.ID,
-		AuthorAvatar: user.Avatar,
+		AuthorLastName:  user.LastName,
+		AuthorAvatar:    user.Avatar,
 	}
 
 	v := validator.New()
@@ -37,13 +42,38 @@ func (app *application) createCommentHandler(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	err = app.models.Comment.Insert(comment)
+	err = app.models.Comments.Insert(comment)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
 	err = app.writeJSON(w, http.StatusCreated, envelope{"comment": comment}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+func (app *application) ListCommentHandler(w http.ResponseWriter, r *http.Request) {
+	id_post, err := strconv.Atoi(r.URL.Query().Get("id-post"))
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+	exist, err := app.models.Posts.Exist(id_post)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	if !exist{
+		app.notFoundResponse(w, r)
+	}
+	comments, err := app.models.Comments.GetPostComments(id_post)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	err = app.writeJSON(w, http.StatusOK, envelope{"comments": comments}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}

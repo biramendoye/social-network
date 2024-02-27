@@ -9,7 +9,22 @@ func (app *application) routes() http.Handler {
 	// USERS
 	router.HandleFunc("/users/register", Chain(app.userRegisterHandler, app.Method(http.MethodPost)))
 	router.HandleFunc("/users/login", Chain(app.createAuthTokenHandler, app.Method(http.MethodPost)))
-	router.HandleFunc("/posts/create", Chain(app.createPostHandler, app.Method(http.MethodPost), app.MustAuth()))
-	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.Logging(), app.EnableCORS(), app.Authenticate())
+	router.HandleFunc("/users/posts", Chain(app.getUserPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/users/list", Chain(app.listUsersHandlers, app.MustAuth(), app.Method(http.MethodGet)))
 
+	// POSTS
+	router.HandleFunc("/posts/create", Chain(app.createPostHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/posts/list", Chain(app.listPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
+
+	// FOLLOWERS
+	router.HandleFunc("/followers", Chain(app.RequestFriendshipHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/followers/status", Chain(app.UpdateFollowingStatusHandler, app.MustAuth(), app.Method(http.MethodPut)))
+	router.HandleFunc("/followers/list", Chain(app.ListFollowersHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/followees/list", Chain(app.ListFolloweesHandler, app.MustAuth(), app.Method(http.MethodGet)))
+
+	//COMMENTS
+	router.HandleFunc("/comments/create", Chain(app.createPostHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/comments/list", Chain(app.listPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
+
+	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.EnableCORS(), app.Authenticate())
 }

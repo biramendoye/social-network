@@ -46,3 +46,59 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 		app.serverErrorResponse(w, r, err)
 	}
 }
+
+func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request) {
+	inputFilters := data.Filters{}
+
+	v := validator.New()
+
+	qs := r.URL.Query()
+
+	inputFilters.Page = app.readInt(qs, "page", 1, v)
+	inputFilters.PageSize = app.readInt(qs, "page_size", 10, v)
+
+	if data.ValidateFilters(v, inputFilters); !v.Valid() {
+		app.failedValidationResponse(w, r, v.Errors)
+		return
+	}
+
+	posts, metadata, err := app.models.Posts.GetAll(inputFilters)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+func (app *application) getUserPostsHandler(w http.ResponseWriter, r *http.Request) {
+	inputFilters := data.Filters{}
+
+	v := validator.New()
+
+	qs := r.URL.Query()
+
+	inputFilters.Page = app.readInt(qs, "page", 1, v)
+	inputFilters.PageSize = app.readInt(qs, "page_size", 10, v)
+
+	if data.ValidateFilters(v, inputFilters); !v.Valid() {
+		app.failedValidationResponse(w, r, v.Errors)
+		return
+	}
+
+	user := app.contextGetUser(r)
+
+	posts, metadata, err := app.models.Posts.GetUserPosts(int(user.ID), inputFilters)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
