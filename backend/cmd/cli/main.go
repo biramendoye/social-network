@@ -2,15 +2,12 @@ package main
 
 import (
 	"bytes"
-	"encoding/json"
 	"fmt"
 	"net/http"
-	"social-network/internal/data"
 	"time"
 )
 
 type Post struct {
-	ID         int64     `json:"id"`
 	Content    string    `json:"content"`
 	ImageURL   string    `json:"image"`
 	Status     string    `json:"status"`
@@ -20,93 +17,61 @@ type Post struct {
 }
 
 func main() {
-	insertTestUsers()
-
+	token := Authenticate("bindoye@test.com", "testinG321")
+	fmt.Println(token)
 }
 
-func insertTestUsers() {
-	users := []data.User{
-		{
-			Email:       "bindoye@test.com",
-			Password:    "testinG321",
-			FirstName:   "Birame",
-			LastName:    "NDOYE",
-			DateOfBirth: time.Now().AddDate(-20, 0, 0),
-			Avatar:      "https://avatar.iran.liara.run/public/boy?username=Bin",
-			Nickname:    "bindoye",
-			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
-		},
-		{
-			Email:       "amadoutidiallo@test.com",
-			Password:    "testinG321",
-			FirstName:   "Amadou Tidiane",
-			LastName:    "DIALLO",
-			DateOfBirth: time.Now().AddDate(-43, -1, 3),
-			Avatar:      "https://avatar.iran.liara.run/public/boy?username=ama ",
-			Nickname:    "amadoutidiallo",
-			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
-		},
-		{
-			Email:       "mouhameddiouf@test.com",
-			Password:    "testinG321",
-			FirstName:   "Mouhamed",
-			LastName:    "DIOUF",
-			DateOfBirth: time.Now().AddDate(-18, 9, 31),
-			Avatar:      "https://avatar.iran.liara.run/public/boy?username=mou",
-			Nickname:    "mouhameddiouf",
-			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
-		},
+// func SendPostRequest(model string, i int, url string, jsonData []byte, token string) {
+// 	req, err := http.NewRequest(http.MethodPost, url, bytes.NewBuffer(jsonData))
+// 	if err != nil {
+// 		panic(err)
+// 	}
+
+// 	req.Header.Set("Content-Type", "application/json")
+// 	if token != "" {
+// 		req.Header.Set("Authorization", "Bearer "+token)
+// 	}
+
+// 	// Send the request using the default HTTP client
+// 	client := &http.Client{}
+// 	res, err := client.Do(req)
+// 	if err != nil {
+// 		panic(err)
+// 	}
+// 	defer res.Body.Close()
+
+// 	if res.StatusCode == http.StatusCreated {
+// 		fmt.Printf("%v [%v] ✅\n", model, i)
+// 		return
+// 	}
+
+// 	fmt.Printf("%v [%v] ❌\n", model, i)
+// 	body, err := ioutil.ReadAll(res.Body)
+// 	if err != nil {
+// 		fmt.Println("Error reading response body:", err)
+// 		return
+// 	}
+// 	fmt.Println(string(body))
+// }
+
+func SendPostRequest(url, bearerToken string, jsonData []byte) (*http.Response, error) {
+	// Create a new request using http
+	req, err := http.NewRequest(http.MethodPost, url, bytes.NewBuffer(jsonData))
+	if err != nil {
+		return nil, err
+	}
+	// Set headers
+	if bearerToken != "" {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	req.Header.Set("Authorization", "Bearer "+bearerToken)
+
+	// Send the request using the default HTTP client
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, err
 	}
 
-	for _, user := range users {
-		jsonValue, _ := json.Marshal(user)
-		response, err := http.Post("http://localhost:11111/users/register", "application/json", bytes.NewBuffer(jsonValue))
-		if err != nil {
-			fmt.Println("Error:", err)
-			break
-		}
-		defer response.Body.Close()
-	}
-}
-
-func insertDummyPost() {
-	posts := []data.Post{
-		{
-			Content: `Nullam mattis pellentesque tempor. Donec interdum dignissim porta. Proin sit amet efficitur odio, sed interdum magna. 
-			Vestibulum semper tellus ut euismod eleifend. Duis fermentum sapien et scelerisque mollis. 
-			Quisque egestas massa augue, sed interdum metus volutpat ut. Sed porttitor tincidunt malesuada. 
-			Praesent bibendum varius enim sed sollicitudin. Mauris a placerat tellus. Etiam eu quam id nibh facilisis semper auctor a.`,
-			Status:   "public",
-			ImageURL: "http://example.com/image1.jpg",
-			AuthorID: 1,
-		},
-		{
-			Content: `
-			Ut varius eros ut dolor blandit, eget tristique mi scelerisque. Praesent ut enim a nisl accumsan ornare. Suspendisse rhoncus augue. `,
-			Status:   "public",
-			ImageURL: "http://example.com/image2.jpg",
-			AuthorID: 2,
-		},
-		{
-			Content: `Nullam mattis pellentesque tempor. Donec interdum dignissim porta. Proin sit amet efficitur odio, sed interdum magna. 
-			Vestibulum semper tellus ut euismod eleifend. Duis fermentum sapien et scelerisque mollis. 
-			Quisque egestas massa augue, sed interdum metus volutpat ut. Sed porttitor tincidunt malesuada. 
-			Praesent bibendum varius enim sed sollicitudin. Mauris a placerat tellus. Etiam eu quam id nibh facilisis semper auctor a.`,
-			Status:   "public",
-			ImageURL: "http://example.com/image3.jpg",
-			AuthorID: 3,
-		},
-	}
-
-	for _, post := range posts {
-		jsonValue, _ := json.Marshal(post)
-		response, err := http.Post("http://localhost:11111/posts/create", "application/json", bytes.NewBuffer(jsonValue))
-		if err != nil {
-			fmt.Println("Error:", err)
-			return
-		}
-		defer response.Body.Close()
-
-		fmt.Println("Status:", response.Status)
-	}
+	return resp, nil
 }

@@ -75,4 +75,7 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO
 # list all posts created by a user
 curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO3IDS5K66BXKAM" 'localhost:11111/users/posts'
 
+# list all user
+curl -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" 'localhost:11111/users/list'
+
 ```
