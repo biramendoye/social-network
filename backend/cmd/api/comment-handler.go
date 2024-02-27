@@ -7,7 +7,7 @@ import (
 	"strconv"
 )
 
-func (app *application) AddCommentHandler(w http.ResponseWriter, r *http.Request) {
+func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request) {
 	var input struct {
 		Content  string `json:"content"`
 		ImageURL string `json:"image"`
@@ -24,24 +24,23 @@ func (app *application) AddCommentHandler(w http.ResponseWriter, r *http.Request
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-	if !exist{
+	if !exist {
 		app.notFoundResponse(w, r)
 	}
 	comment := &data.Comment{
 		Content:         input.Content,
 		ImageURL:        input.ImageURL,
+		PostID: int64(input.IdPost),
 		AuthorID:        user.ID,
 		AuthorFirstName: user.FirstName,
 		AuthorLastName:  user.LastName,
 		AuthorAvatar:    user.Avatar,
 	}
-
 	v := validator.New()
 	if data.ValidateComment(v, comment); !v.Valid() {
 		app.failedValidationResponse(w, r, v.Errors)
 		return
 	}
-
 	err = app.models.Comments.Insert(comment)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -54,7 +53,7 @@ func (app *application) AddCommentHandler(w http.ResponseWriter, r *http.Request
 	}
 }
 
-func (app *application) ListCommentHandler(w http.ResponseWriter, r *http.Request) {
+func (app *application) listCommentHandler(w http.ResponseWriter, r *http.Request) {
 	id_post, err := strconv.Atoi(r.URL.Query().Get("id-post"))
 	if err != nil {
 		app.badRequestResponse(w, r, err)
@@ -65,7 +64,7 @@ func (app *application) ListCommentHandler(w http.ResponseWriter, r *http.Reques
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-	if !exist{
+	if !exist {
 		app.notFoundResponse(w, r)
 	}
 	comments, err := app.models.Comments.GetPostComments(id_post)

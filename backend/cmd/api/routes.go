@@ -23,8 +23,8 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/followees/list", Chain(app.ListFolloweesHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
 	//COMMENTS
-	router.HandleFunc("/comments/create", Chain(app.createPostHandler, app.MustAuth(), app.Method(http.MethodPost)))
-	router.HandleFunc("/comments/list", Chain(app.listPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/comments/create", Chain(app.addCommentHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/comments/list", Chain(app.listCommentHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
 	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.EnableCORS(), app.Authenticate())
 }

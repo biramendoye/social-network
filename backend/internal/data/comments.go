@@ -7,6 +7,7 @@ import (
 	"social-network/internal/validator"
 	"time"
 )
+
 type Comment struct {
 	ID              int64     `json:"id"`
 	Content         string    `json:"content"`
@@ -21,6 +22,7 @@ type Comment struct {
 type CommentModel struct {
 	DB *sql.DB
 }
+
 func (p CommentModel) Insert(comment *Comment) error {
 	query := `
 		INSERT INTO comments (content,image_url,user_id, post_id) 
@@ -29,8 +31,9 @@ func (p CommentModel) Insert(comment *Comment) error {
 	args := []interface{}{comment.Content, comment.ImageURL, comment.AuthorID, comment.PostID}
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
+
 	return p.DB.QueryRowContext(ctx, query, args...).Scan(&comment.ID, &comment.CreatedAt)
-	}
+}
 func (c CommentModel) GetPostComments(idPost int) ([]Comment, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()

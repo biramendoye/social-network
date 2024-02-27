@@ -78,4 +78,10 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO
 # new comment
  curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer token_here" -d '{"content":"mon commentaire","image":"comment-image.jpg","post-id":1}' localhost:11111/comments/create
 
+
+ "authentication_token": {
+                "token": "UYFR5FVHCOJGG5CUCSULDKPM5M",
+                "expiry": "2024-02-28T01:09:13.154856083Z"
+        }
 ```
+curl -X POST -H "Content-Type: application/json" -H "Authorization: UYFR5FVHCOJGG5CUCSULDKPM5M" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
