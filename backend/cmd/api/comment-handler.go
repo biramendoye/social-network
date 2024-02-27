@@ -26,11 +26,12 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 	}
 	if !exist {
 		app.notFoundResponse(w, r)
+		return
 	}
 	comment := &data.Comment{
 		Content:         input.Content,
 		ImageURL:        input.ImageURL,
-		PostID: int64(input.IdPost),
+		PostID:          int64(input.IdPost),
 		AuthorID:        user.ID,
 		AuthorFirstName: user.FirstName,
 		AuthorLastName:  user.LastName,

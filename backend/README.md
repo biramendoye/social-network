@@ -67,21 +67,24 @@ curl -i -X POST \
  localhost:11111/users/login
 
 # new post
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer token_here" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
 
 # list all posts
 curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO3IDS5K66BXKAM" 'localhost:11111/posts/list?page=1&page_size=10'
 
 # list all posts created by a user
-curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO3IDS5K66BXKAM" 'localhost:11111/users/posts'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" 'localhost:11111/users/posts'
 
 # new comment
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer token_here" -d '{"content":"mon commentaire","image":"comment-image.jpg","post-id":1}' localhost:11111/comments/create
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" -d '{"content":"mon commentaire","image":"comment-image.jpg","post-id":1}' localhost:11111/comments/create
 
+ # list comment
+curl -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" localhost:11111/comments/list
 
  "authentication_token": {
                 "token": "UYFR5FVHCOJGG5CUCSULDKPM5M",
                 "expiry": "2024-02-28T01:09:13.154856083Z"
         }
 ```
+
 curl -X POST -H "Content-Type: application/json" -H "Authorization: UYFR5FVHCOJGG5CUCSULDKPM5M" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
