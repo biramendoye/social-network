@@ -6,26 +6,39 @@ import {MdLockOutline} from 'react-icons/md'
 import { IoPersonSharp ,IoDocumentTextSharp} from "react-icons/io5";
 import { CgCalendarDates } from "react-icons/cg";
 import Link from 'next/link';
-
-
-
-
+import { useState,useEffect } from 'react';
+import classNames from 'classnames';
 
 export default function SignUp() {
-
+  const [field1, setField1] = useState('');
+  const [field2, setField2] = useState('');
+  const [field3, setField3] = useState('');
+  const [field4, setField4] = useState('');
+  const [field5, setField5] = useState('');
+  const [error, setError] = useState('');
   async function registerSubmit(event) {
     event.preventDefault()
- 
+   
     const formData = new FormData(event.currentTarget)
 
     const data = {
       email: formData.get("email"),
       firstname : formData.get("firstname"),
       lastname : formData.get("lastname"),
+      date : formData.get("date"),
       password: formData.get("password"),
-      repeatpassword: formData.get("repeatpassword"),
+      nickname : formData.get("nickname"),
+      avartar: formData.get("avartar"),
+      aboutMe: formData.get("aboutMe"),
     }
+    
 
+     if (formData.get("email").trim() === '' || formData.get("firstname").trim() === '' || formData.get("lastname").trim() === '' || formData.get("password").trim() === '' || formData.get("date").trim() === '') {
+      console.log('input riquired');
+      setError('Please fill in all required fields');
+      return;
+    }
+    
     console.log(data);
     try {
         const response = await fetch('http://localhost:11111/users/register', {
@@ -49,7 +62,17 @@ export default function SignUp() {
           
   }
 
-
+  const emailClass = classNames('bg-gray-100 w-64 p-2 flex items-center mb-3', { 'error': error && field1.trim() === '' })
+  const firstnameClass = classNames('bg-gray-100 w-64 p-2 flex items-center mb-3', { 'error': error && field2.trim() === '' })
+  const lastnameClass = classNames('bg-gray-100 w-64 p-2 flex items-center mb-3', { 'error': error && field3.trim() === '' })
+  const date = classNames('bg-gray-100 w-64 p-2 flex items-center mb-3', { 'error': error && field4.trim() === '' })
+  const passwordClass = classNames('bg-gray-100 w-64 p-2 flex items-center mb-3', { 'error': error && field5.trim() === '' })
+  
+  useEffect(() => {
+    const timeoutId = setTimeout(() => setError(''), 3000);
+    return () => clearTimeout(timeoutId);
+  }, [error]);
+  
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
       <main className="flex flex-col items-center justify-center w-full flex-1 px-20 text-center">
@@ -64,31 +87,30 @@ export default function SignUp() {
 
             <form onSubmit={registerSubmit}>
                 <div className="flex flex-col items-center">
-                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                    <FaRegEnvelope className="text-gray-400 m-2"/>
-                    <input type="email" name="email" id="email" placeholder="Email" className="bg-gray-100 outline-none text-sm flex-1"/>
-                  </div>
-                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                  
+                    <div className={emailClass}>
+                      <FaRegEnvelope className="text-gray-400 m-2"/>
+                      <input type="email" name="email" id="email" placeholder="Email" className="bg-gray-100 outline-none text-sm flex-1" value={field1} onChange={(e) => setField1(e.target.value)}/>
+                    </div>
+                  
+                  <div className={firstnameClass}>
                     <IoPersonSharp className="text-gray-400 m-2"/>
-                    <input type="text" name="firstname" id="firstname" placeholder="First Name" className="bg-gray-100 outline-none text-sm flex-1"/>
+                    <input type="text" name="firstname" id="firstname" placeholder="First Name" className="bg-gray-100 outline-none text-sm flex-1" value={field2} onChange={(e) => setField2(e.target.value)}/>
                   </div>
-                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                  <div className={lastnameClass}>
                     <IoPersonSharp className="text-gray-400 m-2"/>
-                    <input type="text" name="lastname" id="lastname" placeholder="Last Name" className="bg-gray-100 outline-none text-sm flex-1"/>
+                    <input type="text" name="lastname" id="lastname" placeholder="Last Name" className="bg-gray-100 outline-none text-sm flex-1" value={field3} onChange={(e) => setField3(e.target.value)}/>
                   </div>
-                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                  <div className={date}>
                     <CgCalendarDates className="text-gray-400 m-2"/>
-                    <input type="date" name="date" id="date"  className="bg-gray-100 outline-none text-sm flex-1"/>
+                    <input type="date" name="date" id="date"  className="bg-gray-100 outline-none text-sm flex-1" value={field4} onChange={(e) => setField4(e.target.value)} max={new Date().toISOString().split('T')[0]}/>
                   </div>
 
-                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
+                  <div className={passwordClass}>
                     <MdLockOutline className="text-gray-400 m-2"/>
-                    <input type="password" name="password" id="password" placeholder="Password" className="bg-gray-100 outline-none text-sm flex-1"/>
+                    <input type="password" name="password" id="password" placeholder="Password" className="bg-gray-100 outline-none text-sm flex-1" value={field5} onChange={(e) => setField5(e.target.value)}/>
                   </div>
-                  <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                    <MdLockOutline className="text-gray-400 m-2"/>
-                    <input type="password" name="repeatpassword" id="repeatpassword" placeholder="Repeat password" className="bg-gray-100 outline-none text-sm flex-1"/>
-                  </div>
+                 
                   <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
                     <IoPersonSharp className="text-gray-400 m-2"/>
                     <input type="text" name="nickname" id="nickname" placeholder="Nickname" className="bg-gray-100 outline-none text-sm flex-1"/>
@@ -102,8 +124,14 @@ export default function SignUp() {
                     <textarea type="text" name="aboutMe" id="aboutMe" placeholder="About me" className="bg-gray-100 outline-none text-sm flex-1"/>
                   </div>
                   <span></span>
+                  {error && <p style={{ color: 'red', position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', backgroundColor: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.2)' }}>{error}</p>}
                   <button className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign Up</button>
                 </div>
+                <style jsx>{`
+        .error {
+          border: 1px solid red;
+        }
+      `}</style>
             </form>
           </div>
         </div>

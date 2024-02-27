@@ -4,9 +4,10 @@ import Image from "next/image";
 import { FaFacebook, FaGoogle, FaGithub, FaRegEnvelope } from 'react-icons/fa';
 import {MdLockOutline} from 'react-icons/md'
 import Link from 'next/link';
+import { useState,useEffect } from 'react';
 
 export default function Home() {
-
+  const [error, setError] = useState('');
   async function loginSubmit(event) {
     event.preventDefault()
  
@@ -31,11 +32,15 @@ export default function Home() {
           console.error('connected:', token);
 
         } else {
-          console.error('Login failed');
-          console.log("er",formData.email);
+           
+        const errorResponse = await response.json();
+        console.error('Login failed:', errorResponse);
+        setError('Erreur de connexion');
+         
         }
       } catch (error) {
             console.error('Error during login:', error);
+           
           }
           
   }
@@ -75,6 +80,7 @@ export default function Home() {
                 <MdLockOutline className="text-gray-400 m-2"/>
                 <input type="password" name="password" id="password" placeholder="Enter your password" className="bg-gray-100 outline-none text-sm flex-1"/>
               </div>
+              <span style={{ color: 'red' }}>{error}</span>
               <div className="flex justify-between w-64 mb-5">
                 <label className="flex items-center text-xs">
                   <input type="checkbox" name="remember" className="mr-1"/>
@@ -82,6 +88,7 @@ export default function Home() {
                 </label>
                 <a href="#" className="text-xs">Forgot password?</a>
               </div>
+              
               <button type="submit" className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign In</button>
             </div>
             </form>
