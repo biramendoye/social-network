@@ -24,6 +24,7 @@ body {
       rgb(var(--background-end-rgb))
     )
     rgb(var(--background-start-rgb));
+    background-color: rgb(115, 122, 122);
 }
 
 @layer utilities {
