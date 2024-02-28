@@ -86,5 +86,3 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHL
                 "expiry": "2024-02-28T01:09:13.154856083Z"
         }
 ```
-
-curl -X POST -H "Content-Type: application/json" -H "Authorization: UYFR5FVHCOJGG5CUCSULDKPM5M" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
