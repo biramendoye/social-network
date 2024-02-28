@@ -6,7 +6,6 @@ import VideoPopup from "@/components/VideoPopup";
 import ScrollToTop from "@/components/ScrollToTop";
 import GoLivePopup2 from "@/components/GoLivePopup2";
 import AllScript from "@/components/AllScript";
-// import 'bootstrap'
 
 export default function Home() {
 
