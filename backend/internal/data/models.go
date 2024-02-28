@@ -6,11 +6,12 @@ import (
 )
 
 var (
-	ErrEditConflict       = errors.New("edit conflict")
-	ErrInvalidCredentials = errors.New("invalid credentials")
-	ErrRecordNotFound     = errors.New("no matching record found")
-	ErrDuplicateEmail     = errors.New("duplicate email")
-	ErrDuplicateUsername  = errors.New("duplicate username")
+	ErrEditConflict          = errors.New("edit conflict")
+	ErrInvalidCredentials    = errors.New("invalid credentials")
+	ErrRecordNotFound        = errors.New("no matching record found")
+	ErrDuplicateEmail        = errors.New("duplicate email")
+	ErrDuplicateUsername     = errors.New("duplicate username")
+	ErrInvalidFollowerStatus = errors.New("invalid follower status")
 )
 
 type Models struct {
