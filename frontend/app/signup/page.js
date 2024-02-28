@@ -56,16 +56,24 @@ export default function SignUp() {
           console.error('Registed:', token);
 
         } else {
-             
-             const errorResponse = await response.json();
-          //   let errorMessage =""
+          const errorResponse = await response.json();
+         let errorMessage =""
+        if (typeof  errorResponse.error==='object'){
+          for (const key in errorResponse.error){
+            errorMessage += `${key} ${errorResponse.error[key]}\n`
+          }
+        }else if (errorResponse.error.isArray){
+          errorResponse.error.forEach(elm => {
+            errorMessage +=elm +'\n'
+          });
           
-          // for (const cle in errorResponse.error){
-          //   errorMessage += `${cle} ${errorResponse.error[cle]} `
-          // }
-          console.error('Register failed:', errorResponse);
-          console.error(errorResponse.error)
-          setBackError(errorResponse.error);
+        }else if (typeof  errorResponse.error==='string'){
+            errorMessage = errorResponse.error
+        }
+        
+          console.error('Login failed:', errorResponse.error);
+          console.log(errorMessage);
+          setBackError(errorMessage);
         }
       } catch (error) {
             console.error('Error during login:', error);
@@ -102,24 +110,29 @@ export default function SignUp() {
                     <div className={emailClass}>
                       <FaRegEnvelope className="text-gray-400 m-2"/>
                       <input type="email" name="email" id="email" placeholder="Email" className="bg-gray-100 outline-none text-sm flex-1" value={field1} onChange={(e) => setField1(e.target.value)}/>
+                      <div className="text-red-500">*</div>
                     </div>
                   
                   <div className={firstnameClass}>
                     <IoPersonSharp className="text-gray-400 m-2"/>
                     <input type="text" name="firstname" id="firstname" placeholder="First Name" className="bg-gray-100 outline-none text-sm flex-1" value={field2} onChange={(e) => setField2(e.target.value)}/>
+                    <div className="text-red-500">*</div>
                   </div>
                   <div className={lastnameClass}>
                     <IoPersonSharp className="text-gray-400 m-2"/>
                     <input type="text" name="lastname" id="lastname" placeholder="Last Name" className="bg-gray-100 outline-none text-sm flex-1" value={field3} onChange={(e) => setField3(e.target.value)}/>
+                    <div className="text-red-500">*</div>
                   </div>
                   <div className={date}>
                     <CgCalendarDates className="text-gray-400 m-2"/>
                     <input type="date" name="date" id="date"  className="bg-gray-100 outline-none text-sm flex-1" value={field4} onChange={(e) => setField4(e.target.value)} max={new Date().toISOString().split('T')[0]}/>
+                    <div className="text-red-500">*</div>
                   </div>
 
                   <div className={passwordClass}>
                     <MdLockOutline className="text-gray-400 m-2"/>
                     <input type="password" name="password" id="password" placeholder="Password" className="bg-gray-100 outline-none text-sm flex-1" value={field5} onChange={(e) => setField5(e.target.value)}/>
+                    <div className="text-red-500">*</div>
                   </div>
                  
                   <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">

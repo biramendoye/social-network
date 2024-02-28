@@ -35,11 +35,21 @@ export default function Home() {
            
         const errorResponse = await response.json();
          let errorMessage =""
-        
-        for (const cle in errorResponse.error){
-          errorMessage += `${cle} ${errorResponse.error[cle]} `
+        if (typeof  errorResponse.error==='object'){
+          for (const key in errorResponse.error){
+            errorMessage += `${key} ${errorResponse.error[key]}\n`
+          }
+        }else if (errorResponse.error.isArray){
+          errorResponse.error.forEach(elm => {
+            errorMessage +=elm +'\n'
+          });
+          
+        }else if (typeof  errorResponse.error==='string'){
+            errorMessage = errorResponse.error
         }
+        
         console.error('Login failed:', errorResponse.error);
+        console.log(errorMessage);
         setError(errorMessage);
          
         }
