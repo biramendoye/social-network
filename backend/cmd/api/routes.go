@@ -22,5 +22,10 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/followers/list", Chain(app.ListFollowersHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/followees/list", Chain(app.ListFolloweesHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
+	//GROUPS
+	router.HandleFunc("/groups/create", Chain(app.createGroupHandler, app.MustAuth(), app.Method(http.MethodPost)))
+    // router.HandleFunc("/groups/list", Chain(app.listGroupsHandler, app.MustAuth(), app.Method(http.MethodGet)))
+
+
 	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.EnableCORS(), app.Authenticate())
 }
