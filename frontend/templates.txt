@@ -1,0 +1,31 @@
+index2.html                     --> index.js
+Home (Page d'accueil)
+Composé de:
+      <ScrollToTop />
+      <Header />
+      <BottomMenu />
+      <MainContent />
+      <GoLivePopup />
+      <GoLivePopup2 />
+      <VideoPopup />
+      <AllScript/>
+
+*************************************************************************************************************      
+
+friend-request.html             --> FriendRequest.js (dans components) et people.js (dans pages)
+People (Les demandes d'amis)
+Composé de:
+
+*************************************************************************************************************
+
+group.html                      --> Group.js (dans components) et group.js (dans pages)
+Group
+Composé de:
+
+*************************************************************************************************************
+
+public-profile-post.html        --> PublicProfilePost.js (dans components) et profile.js (dans pages)
+(lorsque tu cliques sur un utilisateur)
+Composé de:
+
+*************************************************************************************************************
