@@ -148,7 +148,7 @@ export default function SignUp() {
                     <textarea type="text" name="aboutMe" id="aboutMe" placeholder="About me" className="bg-gray-100 outline-none text-sm flex-1"/>
                   </div>
                   <span style={{ color: 'red' }}>{backerror}</span>
-                  {error && <p style={{ color: 'red', position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', backgroundColor: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.2)' }}>{error}</p>}
+                  {error && <p style={{ color: 'red', position: 'fixed', top: '50%', left: '55%', transform: 'translate(-50%, -50%)', backgroundColor: 'white', padding: '20px', borderRadius: '8px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.2)' }}>{error}</p>}
                   <button className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign Up</button>
                 </div>
                 <style jsx>{`
