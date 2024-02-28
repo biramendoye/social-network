@@ -42,49 +42,28 @@ The `Makefile` in the project root contains commands to easily run common admin 
 ## Example of api requests
 
 ```bash
-# register
-curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "example@example.com",
-"password": "secretpassword",
-"firstname": "John",
-"lastname": "Doe",
-"dob": "1990-01-01T00:00:00Z",
-"avatar": "http://example.com/avatar.jpg",
-"nickname": "johndoe",
-"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-}' \
- localhost:11111/users/register
-
-# login
-curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "example@example.com",
-"password": "secretpassword"
-}' \
- localhost:11111/users/login
-
 # new post
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer token_here" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
 
 # list all posts
-curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO3IDS5K66BXKAM" 'localhost:11111/posts/list?page=1&page_size=10'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/posts/list?page=1'
 
 # list all posts created by a user
-curl -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" 'localhost:11111/users/posts'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/posts'
 
-# new comment
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" -d '{"content":"mon commentaire","image":"comment-image.jpg","post-id":1}' localhost:11111/comments/create
+# list all user
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/list'
 
- # list comment
-curl -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" localhost:11111/comments/list
+#request friendship
+curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"follower":2}' 'localhost:11111/followers'
 
- "authentication_token": {
-                "token": "UYFR5FVHCOJGG5CUCSULDKPM5M",
-                "expiry": "2024-02-28T01:09:13.154856083Z"
-        }
+# update status friendship
+curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
+
+# followers
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY"  'localhost:11111/followers/list'
+# followees
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY"  'localhost:11111/followers/list/followees'
+# unfollow
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"user":2}' 'localhost:11111/followers/unfollow'
 ```
-
-curl -X POST -H "Content-Type: application/json" -H "Authorization: UYFR5FVHCOJGG5CUCSULDKPM5M" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create

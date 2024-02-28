@@ -53,6 +53,16 @@ build:
 run:
 	go run ${MAIN_PACKAGE_PATH}
 
+## populate: populate the database with dummy data
+.PHONY:populate
+populate: migrations/up
+	go run ./cmd/cli
+
+## authenticate email=$1 pwd=$2: login with credential
+.PHONY:authenticate
+authenticate:
+	go run ./cmd/cli ${email} ${pwd}
+
 
 # ==================================================================================== #
 # SQL MIGRATIONS
@@ -78,7 +88,7 @@ migrations/down:
 migrations/goto:
 	go run -tags 'sqlite3' github.com/golang-migrate/migrate/v4/cmd/migrate@latest -path=${MIGRATION_FILES_PATH} -database="${DATABASE_PATH}" goto ${version}
 
-## db/migrations/force version=$1: force database migration version number
+## migrations/force version=$1: force database migration version number
 .PHONY: db/migrations/force
 migrations/force:
 	go run -tags 'sqlite3' github.com/golang-migrate/migrate/v4/cmd/migrate@latest -path=${MIGRATION_FILES_PATH} -database="${DATABASE_PATH}" force ${version}

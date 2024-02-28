@@ -35,11 +35,14 @@ func (p PostModel) Insert(post *Post) error {
 
 	return p.DB.QueryRowContext(ctx, query, args...).Scan(&post.ID, &post.CreatedAt)
 }
-func (post PostModel) Exist(id int) (bool, error) {
+
+func (p PostModel) Exist(id int) (bool, error) {
 	query := `SELECT id FROM posts WHERE id = ? `
+
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
-	err := post.DB.QueryRowContext(ctx, query, id).Scan(&id)
+
+	err := p.DB.QueryRowContext(ctx, query, id).Scan(&id)
 	if err != nil {
 		switch {
 		case errors.Is(err, sql.ErrNoRows):
@@ -50,6 +53,7 @@ func (post PostModel) Exist(id int) (bool, error) {
 	}
 	return true, nil
 }
+
 func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
 	query := `
 		SELECT 
