@@ -144,6 +144,19 @@ func (f FollowerModel) UnFollow(initiator, target int64) error {
 
 	args := []interface{}{initiator, target}
 
-	_, err := f.DB.ExecContext(ctx, query, args...)
-	return err
+	result, err := f.DB.ExecContext(ctx, query, args...)
+	if err != nil {
+		return err
+	}
+
+	numRows, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if numRows == 0 {
+		return ErrRecordNotFound
+	}
+
+	return nil
 }
