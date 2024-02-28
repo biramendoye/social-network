@@ -13,6 +13,7 @@ export default function Home() {
 
   return (
     <>
+      <AllScript/>
 
       <ScrollToTop />
       <Header />
@@ -21,7 +22,6 @@ export default function Home() {
       <GoLivePopup />
       <GoLivePopup2 />
       <VideoPopup />
-      <AllScript/>
     </>
   );
 }

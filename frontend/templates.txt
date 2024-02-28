@@ -27,7 +27,7 @@ public-profile-post.html        --> PublicProfilePost.js (dans components) et pu
 Composé de:
 
 public-profile-about.html       --> PublicProfileAbout.js (dans components) et publicprofileabout.js (dans pages)
-(À propos du user)
+(lorsque tu cliques sur About)
 Composé de:
 
 public-profile-photo.html       --> PublicProfilePhoto.js (dans components) et publicprofilephoto.js (dans pages)

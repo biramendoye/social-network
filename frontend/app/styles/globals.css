@@ -18,14 +18,14 @@
 ============================================*/
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap");
-@import "../assets/css/bootstrap.min.css";
-@import "../assets/css/plugins/fontawesome.min.css";
-@import "../assets/css/plugins/plyr.css";
-@import "../assets/css/plugins/nice-select.css";
-@import "../assets/css/plugins/magnific-popup.css";
-@import "../assets/css/plugins/slick.css";
-@import "../assets/css/plugins/materialicons.css";
-@import "../assets/css/plugins/animate.min.css";
+@import "@/assets/css/bootstrap.min.css";
+@import "@/assets/css/plugins/fontawesome.min.css";
+@import "@/assets/css/plugins/plyr.css";
+@import "@/assets/css/plugins/nice-select.css";
+@import "@/assets/css/plugins/magnific-popup.css";
+@import "@/assets/css/plugins/slick.css";
+@import "@/assets/css/plugins/materialicons.css";
+@import "@/assets/css/plugins/animate.min.css";
 :root {
   --body-font: "Inter", sans-serif;
   --body-color: #F9FBFC;
