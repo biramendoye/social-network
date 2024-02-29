@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useState,useEffect } from 'react';
 
 export default function Home() {
-  const [error, setError] = useState('');
+  const [error, setError] = useState([]);
   async function loginSubmit(event) {
     event.preventDefault()
  
@@ -33,24 +33,25 @@ export default function Home() {
 
         } else {
            
-        const errorResponse = await response.json();
-         let errorMessage =""
-        if (typeof  errorResponse.error==='object'){
-          for (const key in errorResponse.error){
-            errorMessage += `${key} ${errorResponse.error[key]}\n`
-          }
-        }else if (errorResponse.error.isArray){
-          errorResponse.error.forEach(elm => {
-            errorMessage +=elm +'\n'
-          });
-          
-        }else if (typeof  errorResponse.error==='string'){
-            errorMessage = errorResponse.error
-        }
-        
-        console.error('Login failed:', errorResponse.error);
-        console.log(errorMessage);
-        setError(errorMessage);
+          const errorResponse = await response.json();
+          let errorMessage =[]
+         if (typeof  errorResponse.error==='object'){
+           for (const key in errorResponse.error){
+             errorMessage.push(`${key} ${errorResponse.error[key]}`)
+           }
+ 
+         }else if (errorResponse.error.isArray){
+           errorResponse.error.forEach(elm => {
+             errorMessage.push(elm)
+           });
+         }else if (typeof  errorResponse.error==='string'){
+           errorMessage.push(errorResponse.error)
+           
+         }
+         
+           console.error('Login failed:', errorResponse.error);
+           console.log(errorMessage);
+           setError(errorMessage);
          
         }
       } catch (error) {
@@ -95,7 +96,14 @@ export default function Home() {
                 <MdLockOutline className="text-gray-400 m-2"/>
                 <input type="password" name="password" id="password" placeholder="Enter your password" className="bg-gray-100 outline-none text-sm flex-1"/>
               </div>
-              <span style={{ color: 'red' }}>{error}</span>
+              <span style={{ color: 'red' }}>
+                    <ul style={{listStyleType:'square'}}>
+                      {error.map((err,index)=>(
+                        <li key={index}>{err}</li>
+                      ))}
+                    </ul>
+                    {/* {error} */}
+                    </span>
               <div className="flex justify-between w-64 mb-5">
                 <label className="flex items-center text-xs">
                   <input type="checkbox" name="remember" className="mr-1"/>
