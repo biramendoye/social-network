@@ -5,13 +5,8 @@ import MainContentGroup from "@/components/MainContentGroup"
 export default function group(){
     return(
         <>
-
-            <AllScript/>
-
-            <Header />
-
-
-            <AllScript/>
+        
+            <Header/>
 
             <MainContentGroup/>
 
