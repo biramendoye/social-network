@@ -1,4 +1,4 @@
-export function MainContentAllFriend() {
+export default function MainContentAllFriend() {
     return (
         <>
 

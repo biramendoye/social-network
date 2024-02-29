@@ -1,7 +1,7 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
 
-export function MainContentGroup(){
+export default function MainContentGroup(){
     return(
         <>
           {/* Main Content start */}

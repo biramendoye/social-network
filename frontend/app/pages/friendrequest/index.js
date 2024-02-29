@@ -7,7 +7,9 @@ export default function allfriend(){
         <>
             <AllScript/>
             <Header/>
+            <AllScript/>
             <MainContentFriendRequest/>
+            <AllScript/>
         </>
     )
 }

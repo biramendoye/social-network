@@ -1,4 +1,4 @@
-export function MainContentFriendRequest(){
+export default function MainContentFriendRequest(){
     return(
         <>
         <main className="main-content">

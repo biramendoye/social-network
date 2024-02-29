@@ -2,17 +2,18 @@ import AllScript from "@/components/AllScript"
 import Header from "@/components/Header"
 import MainContentGroup from "@/components/MainContentGroup"
 
-export default function group(){
-    return(
+export default function group() {
+    return (
         <>
-        
-            <Header/>
 
-            <MainContentGroup/>
+            <AllScript />
+            <Header />
+            <AllScript />
+            <MainContentGroup />
+            <AllScript />
+            <AllScript />
 
-            <AllScript/>
- 
-         </>
+        </>
 
     );
 }

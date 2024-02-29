@@ -1,4 +1,4 @@
-export function ScrollToTop(){
+export default function ScrollToTop(){
     return(
         <>
             <>
