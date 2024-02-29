@@ -1,6 +1,6 @@
 import AllScript from "@/components/AllScript";
 import Header from "@/components/Header";
-import MainContentPorfilAbout from "@/components/MainContentPorfilAbout";
+import MainContentProfilAbout from "@/components/MainContentProfilAbout";
 
 export default function profilabout(){
     return(
@@ -8,7 +8,7 @@ export default function profilabout(){
         <AllScript/>
         <Header/>
         <AllScript/>
-        <MainContentPorfilAbout/>
+        <MainContentProfilAbout/>
         <AllScript/>
         </>
     )
