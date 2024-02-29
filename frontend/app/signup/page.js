@@ -82,7 +82,7 @@ export default function SignUp() {
         
 
       } catch (error) {
-            console.error('Error during login:', error);
+            console.error('Error during registration:', error);
           }
           
   }
