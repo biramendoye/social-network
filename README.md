@@ -30,3 +30,28 @@ will be a `REST-API` in go
 ## Contrinutions
 
 Please feal free to create your branch with your username
+
+## TESTING
+
+To start working with the backend, run the following commands after cloning the repository
+
+- run the application
+  ```bash
+  make run
+  ```
+- In another `terminal`, populate the database with some test data
+  ```bash
+  make populate
+  ```
+- If you need a token for test
+  ```bash
+  make authenticate email=bindoye@test.com pwd=testinG321
+  ```
+
+##### Test Users
+
+|                           |              |
+| ------------------------- | ------------ |
+| `bindoye@test.com`        | `testinG321` |
+| `amadoutidiallo@test.com` | `testinG321` |
+| `mouhameddiouf@testcom`   | `testinG321` |

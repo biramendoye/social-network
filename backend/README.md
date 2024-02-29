@@ -42,27 +42,28 @@ The `Makefile` in the project root contains commands to easily run common admin 
 ## Example of api requests
 
 ```bash
-# register
-curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "example@example.com",
-"password": "secretpassword",
-"firstname": "John",
-"lastname": "Doe",
-"dob": "1990-01-01T00:00:00Z",
-"avatar": "http://example.com/avatar.jpg",
-"nickname": "johndoe",
-"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-}' \
- localhost:11111/users/register
+# new post
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer token_here" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
 
-# login
-curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "example@example.com",
-"password": "secretpassword"
-}' \
- localhost:11111/users/login
+# list all posts
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/posts/list?page=1'
+
+# list all posts created by a user
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/posts'
+
+# list all user
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/list'
+
+#request friendship
+curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"follower":2}' 'localhost:11111/followers'
+
+# update status friendship
+curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
+
+# followers
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY"  'localhost:11111/followers/list'
+# followees
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY"  'localhost:11111/followers/list/followees'
+# unfollow
+curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"user":2}' 'localhost:11111/followers/unfollow'
 ```
