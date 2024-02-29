@@ -8,8 +8,10 @@ import (
 )
 
 type config struct {
-	port   int
-	dbName string
+	port         int
+	dbName       string
+	imagesFolder string
+	hostname     string
 }
 
 // Define a new application
@@ -26,7 +28,9 @@ func main() {
 	)
 
 	flag.IntVar(&cfg.port, "port", 11111, "Web server port")
-	flag.StringVar(&cfg.dbName, "db-dsn", "socialnetwork.db", "Sqlite3 database dsn")
+	flag.StringVar(&cfg.dbName, "db", "socialnetwork.db", "Sqlite3 database dsn")
+	flag.StringVar(&cfg.imagesFolder, "images", "./images/", "images uploaded folder")
+	flag.StringVar(&cfg.hostname, "host", "localhost", "server hostname")
 	flag.Parse()
 
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
