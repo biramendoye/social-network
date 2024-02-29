@@ -1,6 +1,6 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
-
+import Link from 'next/link'
 
 export default function MainContent() {
 
@@ -40,32 +40,32 @@ export default function MainContent() {
                   </div>
                   <div className="text-area">
                     <h6 className="m-0 mb-1">
-                      <a href="profile-post.html">Lerio Mao</a>
+                      <Link href="/profilepost">Lerio Mao</Link>
                     </h6>
                     <p className="mdtxt">@maolio</p>
                   </div>
                 </div>
                 <ul className="profile-link mt-7 mb-7 pb-7">
                   <li>
-                    <a href="index.html" className="d-flex gap-4">
+                    <Link href="/" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon"> home </i>
                       <span>Home</span>
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="friend-request.html" className="d-flex gap-4">
+                    <Link href="/friendrequest" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon"> person </i>
                       <span>People</span>
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="group.html" className="d-flex gap-4">
+                    <Link href="/group" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon">
                         {" "}
                         workspaces{" "}
                       </i>
                       <span>Group</span>
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -1105,7 +1105,7 @@ export default function MainContent() {
                             <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                               <div className="title-area">
                                 <h6 className="m-0 mb-3">
-                                  <a href="public-profile-post.html">Haplika</a>
+                                  <Link href="publicprofilepost">Haplika</Link>
                                 </h6>
                                 <p className="mdtxt">The only way to solve the</p>
                               </div>
@@ -1193,7 +1193,7 @@ export default function MainContent() {
                           <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                             <div className="title-area">
                               <h6 className="m-0 mb-3">
-                                <a href="public-profile-post.html">Marlio</a>
+                                <Link href="publicprofilepost">Marlio</Link>
                               </h6>
                               <div className="post-img">
                                 <Image
@@ -1285,7 +1285,7 @@ export default function MainContent() {
                         </div>
                         <div className="info-area">
                           <h6 className="m-0">
-                            <a href="public-profile-post.html">Lori Cortez</a>
+                            <Link href="/publicprofilepost">Lori Cortez</Link>
                           </h6>
                           <span className="mdtxt status">Active</span>
                         </div>
@@ -1486,7 +1486,7 @@ export default function MainContent() {
                         </div>
                         <div className="info-area">
                           <h6 className="m-0">
-                            <a href="public-profile-post.html">Lori Cortez</a>
+                            <Link href="/public-profile-post">Lori Cortez</Link>
                           </h6>
                           <span className="mdtxt status">Active</span>
                         </div>
@@ -1712,12 +1712,12 @@ export default function MainContent() {
                             </div>
                             <div className="info-area">
                               <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
+                                <Link
+                                  href="/publicprofilepost"
                                   className="mdtxt"
                                 >
                                   Piter Maio
-                                </a>
+                                </Link>
                               </h6>
                             </div>
                           </div>
@@ -1736,12 +1736,12 @@ export default function MainContent() {
                             </div>
                             <div className="info-area">
                               <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
+                                <Link
+                                  href="/publicprofilepost"
                                   className="mdtxt"
                                 >
                                   Floyd Miles
-                                </a>
+                                </Link>
                               </h6>
                             </div>
                           </div>
@@ -1797,7 +1797,7 @@ export default function MainContent() {
                             <div className="info-area">
                               <h6 className="m-0">
                                 <a
-                                  href="public-profile-post.html"
+                                  href="/publicprofilepost"
                                   className="mdtxt"
                                 >
                                   Darrell Steward
@@ -1856,12 +1856,12 @@ export default function MainContent() {
                             </div>
                             <div className="info-area">
                               <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
+                                <Link
+                                  href="/publicprofilepost"
                                   className="mdtxt"
                                 >
                                   Kristin Watson
-                                </a>
+                                </Link>
                               </h6>
                             </div>
                           </div>
@@ -1916,12 +1916,12 @@ export default function MainContent() {
                             </div>
                             <div className="info-area">
                               <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
+                                <Link
+                                  href="/publicprofilepost"
                                   className="mdtxt"
                                 >
                                   Jane Cooper
-                                </a>
+                                </Link>
                               </h6>
                             </div>
                           </div>
@@ -2036,12 +2036,12 @@ export default function MainContent() {
                             </div>
                             <div className="info-area">
                               <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
+                                <Link
+                                  href="/publicprofilepost"
                                   className="mdtxt"
                                 >
                                   Annette Black
-                                </a>
+                                </Link>
                               </h6>
                             </div>
                           </div>

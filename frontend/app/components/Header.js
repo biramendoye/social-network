@@ -1,5 +1,7 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
+import Link from 'next/link'
+
 export default function Header(){
     return(
 <>
@@ -8,9 +10,9 @@ export default function Header(){
     <nav className="navbar navbar-expand-lg p-0">
       <div className="container-fluid">
         <nav className="navbar w-100 navbar-expand-lg justify-content-betweenm">
-          <a href="index.html" className="navbar-brand">
+          <Link href="/index" className="navbar-brand">
             <Image src={image1} className="logo" alt="logo" />
-          </a>
+          </Link>
           <button className="button search-active d-block d-md-none">
             <i className="d-center material-symbols-outlined fs-xxl mat-icon">
               {" "}
@@ -29,11 +31,7 @@ export default function Header(){
           </div>
           <ul className="navbar-nav feed flex-row gap-xl-20 gap-lg-10 gap-sm-7 gap-1 py-4 py-lg-0 m-lg-auto ms-auto ms-aut align-self-center">
             <li>
-              <a href="index-2.html" className="nav-icon home active">
-                <i className="mat-icon fs-xxl material-symbols-outlined mat-icon">
-                  home
-                </i>
-              </a>
+             
             </li>
             {/* <li>
               <a href="#news-feed" className="nav-icon feed">
@@ -43,11 +41,11 @@ export default function Header(){
               </a>
             </li> */}
             <li>
-              <a href="group.html" className="nav-icon">
+              <Link href="/group" className="nav-icon">
                 <i className="mat-icon fs-xxl material-symbols-outlined mat-icon">
                   group
                 </i>
-              </a>
+              </Link>
             </li>
             {/* <li>
               <a href="videos.html" className="nav-icon">
@@ -70,7 +68,7 @@ export default function Header(){
               <div className="main-area p-5 messages-content">
                 <h5 className="mb-8">Messages</h5>
                 <div className="single-box p-0 mb-7">
-                  <a
+                  <Link
                     href="profile-chat.html"
                     className="d-flex gap-2 align-items-center"
                   >
@@ -90,7 +88,7 @@ export default function Header(){
                       </div>
                       <p className="mdtxt sms">Amet minim mollit non....</p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
@@ -111,8 +109,8 @@ export default function Header(){
                   </a>
                 </div>
                 <div className="single-box p-0 mb-7">
-                  <a
-                    href="profile-chat.html"
+                  <Link
+                    href="/profile-chat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -126,11 +124,11 @@ export default function Header(){
                       <h6 className="m-0 mb-1">Ralph Edwards</h6>
                       <p className="mdtxt sms">Amet minim mollit non....</p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
                 <div className="single-box p-0 mb-7">
-                  <a
-                    href="profile-chat.html"
+                  <Link
+                    href="/profilechat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -144,11 +142,11 @@ export default function Header(){
                       <h6 className="m-0 mb-1">Darrell Steward</h6>
                       <p className="mdtxt">You: consequat sunt</p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
                 <div className="single-box p-0 mb-7">
-                  <a
-                    href="profile-chat.html"
+                  <Link
+                    href="/profilechat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -162,11 +160,11 @@ export default function Header(){
                       <h6 className="m-0 mb-1">Wade Warren</h6>
                       <p className="mdtxt">You: consequat sunt</p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
                 <div className="single-box p-0 mb-7">
-                  <a
-                    href="profile-chat.html"
+                  <Link
+                    href="/profilechat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -180,11 +178,11 @@ export default function Header(){
                       <h6 className="m-0 mb-1">Kathryn Murphy</h6>
                       <p className="mdtxt">You: consequat sunt</p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
                 <div className="single-box p-0 mb-7">
-                  <a
-                    href="profile-chat.html"
+                  <Link
+                    href="/profilechat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -198,10 +196,10 @@ export default function Header(){
                       <h6 className="m-0 mb-1">Jacob Jones</h6>
                       <p className="mdtxt">You: consequat sunt</p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
                 <div className="btn-area">
-                  <a href="profile-chat.html">See all inbox</a>
+                  <Link href="/profilechat">See all inbox</Link>
                 </div>
               </div>
             </div>
