@@ -27,11 +27,11 @@ export default function SignUp() {
       email: formData.get("email"),
       firstname : formData.get("firstname"),
       lastname : formData.get("lastname"),
-      date : formData.get("date"),
+      dob : formData.get("date"),
       password: formData.get("password"),
       nickname : formData.get("nickname"),
-      avartar: formData.get("avartar"),
-      aboutMe: formData.get("aboutMe"),
+      avatar: formData.get("avartar"),
+      bio: formData.get("aboutMe"),
     }
     
 
