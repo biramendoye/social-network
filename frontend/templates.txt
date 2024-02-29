@@ -9,7 +9,7 @@ Composé de:
       <GoLivePopup2 />
       <VideoPopup />
       <AllScript/>
-
+      
 *************************************************************************************************************    
 
 group.html                      --> Group.js (dans components) et group.js (dans pages)

@@ -18,6 +18,9 @@ export default function MainContent(){
               <span>My profile</span>
             </button>
           </div>
+
+      {/* Barre à coté début */}
+
           <div className="profile-sidebar cus-scrollbar p-5">
             <div className="d-block d-lg-none position-absolute end-0 top-0">
               <button className="button profile-close">
@@ -55,24 +58,7 @@ export default function MainContent(){
                   <span>People</span>
                 </a>
               </li>
-              {/* <li>
-                <a href="event.html" className="d-flex gap-4">
-                  <i className="material-symbols-outlined mat-icon">
-                    {" "}
-                    workspace_premium{" "}
-                  </i>
-                  <span>Event</span>
-                </a>
-              </li> */}
-              {/* <li>
-                <a href="pages.html" className="d-flex gap-4">
-                  <i className="material-symbols-outlined mat-icon">
-                    {" "}
-                    perm_media{" "}
-                  </i>
-                  <span>Pages</span>
-                </a>
-              </li> */}
+
               <li>
                 <a href="group.html" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon">
@@ -82,181 +68,17 @@ export default function MainContent(){
                   <span>Group</span>
                 </a>
               </li>
-              {/* <li>
-                <a href="marketplace.html" className="d-flex gap-4">
-                  <i className="material-symbols-outlined mat-icon"> store </i>
-                  <span>Marketplace</span>
-                </a>
-              </li> */}
-              {/* <li>
-                <a href="saved-post.html" className="d-flex gap-4">
-                  <i className="material-symbols-outlined mat-icon">
-                    {" "}
-                    sync_saved_locally{" "}
-                  </i>
-                  <span>Saved</span>
-                </a>
-              </li> */}
-              {/* <li>
-                <a href="favorites.html" className="d-flex gap-4">
-                  <i className="material-symbols-outlined mat-icon">
-                    {" "}
-                    bookmark_add{" "}
-                  </i>
-                  <span>Favorites</span>
-                </a>
-              </li> */}
-              {/* <li>
-                <a href="setting.html" className="d-flex gap-4">
-                  <i className="material-symbols-outlined mat-icon">
-                    {" "}
-                    settings{" "}
-                  </i>
-                  <span>Settings</span>
-                </a>
-              </li> */}
+
+
+
             </ul>
-            {/* <div className="your-shortcuts">
-              <h6>Your shortcuts</h6>
-              <ul>
-                <li>
-                  <a
-                    href="public-profile-post.html"
-                    className="d-flex align-items-center gap-3"
-                  >
-                    <Image src={image1} alt="icon" />
-                    <span>Game Community</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="public-profile-post.html"
-                    className="d-flex align-items-center gap-3"
-                  >
-                    <Image src={image1} alt="icon" />
-                    <span>Pixel Think (Member)</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="public-profile-post.html"
-                    className="d-flex align-items-center gap-3"
-                  >
-                    <Image src={image1} alt="icon" />
-                    <span>8 Ball Pool</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="public-profile-post.html"
-                    className="d-flex align-items-center gap-3"
-                  >
-                    <Image src={image1} alt="icon" />
-                    <span>Gembio</span>
-                  </a>
-                </li>
-              </ul>
-            </div> */}
+
           </div>
+          {/* Barre à coté fin */}
+          
         </div>
         <div className="col-xxl-5 col-xl-6 col-lg-8 d-flex flex-column gap-7 mt-0 mt-lg-12 mt-xl-0">
-          {/* <div className="story-carousel">
-            <div className="single-item">
-              <div className="single-slide">
-                <a href="#" className="position-relative d-center">
-                  <Image
-                    className="bg-img"
-                    src={image1}
-                    alt="icon"
-                  />
-                  <div className="abs-area d-grid p-3 position-absolute bottom-0">
-                    <div className="icon-box m-auto d-center mb-3">
-                      <i className="material-symbols-outlined text-center mat-icon">
-                        {" "}
-                        add{" "}
-                      </i>
-                    </div>
-                    <span className="mdtxt">Add Story</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div className="single-item">
-              <div className="single-slide">
-                <a href="#" className="position-relative d-flex">
-                  <Image
-                    className="bg-img"
-                    src={image1}
-                    alt="image"
-                  />
-                  <div className="abs-area p-3 position-absolute bottom-0">
-                    <Image src={image1} alt="image" />
-                    <span className="mdtxt">Alen Lio</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div className="single-item">
-              <div className="single-slide">
-                <a href="#" className="position-relative d-flex">
-                  <Image
-                    className="bg-img"
-                    src={image1}
-                    alt="image"
-                  />
-                  <div className="abs-area p-3 position-absolute bottom-0">
-                    <Image src={image1} alt="image" />
-                    <span className="mdtxt">Josep</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div className="single-item">
-              <div className="single-slide">
-                <a href="#" className="position-relative d-flex">
-                  <Image
-                    className="bg-img"
-                    src={image1}
-                    alt="image"
-                  />
-                  <div className="abs-area p-3 position-absolute bottom-0">
-                    <Image src={image1} alt="image" />
-                    <span className="mdtxt">Jessica</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div className="single-item">
-              <div className="single-slide">
-                <a href="#" className="position-relative d-flex">
-                  <Image
-                    className="bg-img"
-                    src={image1}
-                    alt="image"
-                  />
-                  <div className="abs-area p-3 position-absolute bottom-0">
-                    <Image src={image1} alt="image" />
-                    <span className="mdtxt">Alen</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div className="single-item">
-              <div className="single-slide">
-                <a href="#" className="position-relative d-flex">
-                  <Image
-                    className="bg-img"
-                    src={image1}
-                    alt="image"
-                  />
-                  <div className="abs-area p-3 position-absolute bottom-0">
-                    <Image src={image1} alt="image" />
-                    <span className="mdtxt">Jacob Jones</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div> */}
+
           <div className="share-post d-flex gap-3 gap-sm-5 p-3 p-sm-5">
             <div className="profile-box">
               <a href="#">
