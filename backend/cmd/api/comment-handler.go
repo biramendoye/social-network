@@ -55,7 +55,7 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 }
 
 func (app *application) listCommentHandler(w http.ResponseWriter, r *http.Request) {
-	id_post, err := strconv.Atoi(r.URL.Query().Get("id-post"))
+	id_post, err := strconv.Atoi(r.URL.Query().Get("post-id"))
 	if err != nil {
 		app.badRequestResponse(w, r, err)
 		return

@@ -46,13 +46,13 @@ The `Makefile` in the project root contains commands to easily run common admin 
 curl -i -X POST \
  -H "Content-Type: application/json" \
  -d '{
-"email": "example@example.com",
+"email": "kassa@gmail.com",
 "password": "secretpassword",
-"firstname": "John",
-"lastname": "Doe",
+"firstname": "amadou",
+"lastname": "Diallo",
 "dob": "1990-01-01T00:00:00Z",
 "avatar": "http://example.com/avatar.jpg",
-"nickname": "johndoe",
+"nickname": "tidiane",
 "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 }' \
  localhost:11111/users/register
@@ -61,13 +61,13 @@ curl -i -X POST \
 curl -i -X POST \
  -H "Content-Type: application/json" \
  -d '{
-"email": "example@example.com",
+"email": "kassa@gmail.com",
 "password": "secretpassword"
 }' \
  localhost:11111/users/login
 
 # new post
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer J7T2XRYLJJB25H76LBIVWVBG74" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
 
 # list all posts
 curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO3IDS5K66BXKAM" 'localhost:11111/posts/list?page=1&page_size=10'
@@ -76,13 +76,14 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer J2XRGQFLGQOYO
 curl -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" 'localhost:11111/users/posts'
 
 # new comment
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" -d '{"content":"mon commentaire","image":"comment-image.jpg","post-id":1}' localhost:11111/comments/create
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer J7T2XRYLJJB25H76LBIVWVBG74" -d '{"content":"mon commentaire","image":"comment-image.jpg","post-id":1}' localhost:11111/comments/create
 
  # list comment
-curl -H "Content-Type: application/json" -H "Authorization: Bearer NXBKPZLHBFRHLMJJHE6MXRK74M" localhost:11111/comments/list
+curl -H "Content-Type: application/json" -H "Authorization: Bearer J7T2XRYLJJB25H76LBIVWVBG74" 'localhost:11111/comments/list?post-id=1'
 
- "authentication_token": {
-                "token": "UYFR5FVHCOJGG5CUCSULDKPM5M",
-                "expiry": "2024-02-28T01:09:13.154856083Z"
-        }
+ # like post
+curl -H "Content-Type: application/json" -H "Authorization: Bearer P6MJMT3SO6DESVI6EPALTUPJTM" 'localhost:11111/like?post-id=1'
+
+# list all users that liked this post
+curl -H "Content-Type: application/json" -H "Authorization: Bearer P6MJMT3SO6DESVI6EPALTUPJTM" 'localhost:11111/likes/list?post-id=1'
 ```
