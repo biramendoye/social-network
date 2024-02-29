@@ -2,7 +2,7 @@ import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
 
 
-export default function MainContent(){
+export function MainContent(){
 
 
     return (

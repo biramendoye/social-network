@@ -1,4 +1,4 @@
-export default function StartPreloader(){
+export function StartPreloader(){
     return(
         <>
             <>

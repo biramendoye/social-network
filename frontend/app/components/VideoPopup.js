@@ -1,4 +1,4 @@
-export default function VideoPopup(){
+export function VideoPopup(){
     return(
       <>
       {/* video popup start */}
