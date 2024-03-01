@@ -133,7 +133,7 @@ export default function Signup() {
         />
         <button type="submit">Sign Up</button>
       </form>
-      <p className="signup-link">Already have an account? <Link href="/signup">Sign in here</Link>.</p>
+      <p className="signup-link">Already have an account? <Link href="/signin">Sign in here</Link>.</p>
 
     </div>
   );

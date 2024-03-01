@@ -8,13 +8,13 @@ export default function Signin() {
 
   async function loginSubmit(event) {
     event.preventDefault();
-
+  
     const formData = new FormData(event.currentTarget);
     const data = {
       email: formData.get("email"),
       password: formData.get("password")
     };
-
+  
     try {
       const response = await fetch('http://localhost:11111/users/login', {
         method: 'POST',
@@ -23,15 +23,23 @@ export default function Signin() {
         },
         body: JSON.stringify(data),
       });
-
+  
       if (response.ok) {
-        const token = await response.json();
+        const responseData = await response.json();
+        console.log('Server response:', responseData); // Log the full response
+        
+        const token = responseData.token; // Assuming the token is returned directly under 'token' key
         console.log('connected:', token);
-        window.location.href = '/'; // Redirect to homepage after successful login
+        
+        // Save token to local storage
+        localStorage.setItem('token', token);
+        
+        // Redirect to homepage after successful login
+        window.location.href = '/';
       } else {
         const errorResponse = await response.json();
         let errorMessage = [];
-
+  
         if (typeof errorResponse.error === 'object') {
           for (const key in errorResponse.error) {
             errorMessage.push(`${key} ${errorResponse.error[key]}`);
@@ -43,7 +51,7 @@ export default function Signin() {
         } else if (typeof errorResponse.error === 'string') {
           errorMessage.push(errorResponse.error);
         }
-
+  
         console.error('Login failed:', errorResponse.error);
         console.log(errorMessage);
         setError(errorMessage);
@@ -52,6 +60,7 @@ export default function Signin() {
       console.error('Error during login:', error);
     }
   }
+  
 
   return (
     <>
