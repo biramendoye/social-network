@@ -54,31 +54,29 @@ export default function Signin() {
 
   return (
     <>
-      <div style={{ maxWidth: '400px', margin: '50px auto', backgroundColor: '#fff', padding: '20px', borderRadius: '8px', boxShadow: '0 0 10px rgba(0, 0, 0, 0.1)' }}>
-        <h2 style={{ textAlign: 'center' }}>Sign in</h2>
+      <div className="signin-container">
+        <h2>Sign in</h2>
         {error.length > 0 && (
-          <div style={{ color: 'red', marginBottom: '10px' }}>
+          <div className="signin-error-container">
             {error.map((errorMsg, index) => (
-              <p key={index}>{errorMsg}</p>
+              <p key={index} className="signin-error-message">{errorMsg}</p>
             ))}
           </div>
         )}
-        <form onSubmit={loginSubmit} style={{ marginTop: '20px' }}>
+        <form onSubmit={loginSubmit} className="signin-form">
           <input
             type="email"
             name="email"
             placeholder="Email"
             required
-            style={{ width: '100%', padding: '10px', marginBottom: '15px', border: '1px solid #ccc', borderRadius: '5px', boxSizing: 'border-box' }}
           />
           <input
             type="password"
             name="password"
             placeholder="Password"
             required
-            style={{ width: '100%', padding: '10px', marginBottom: '15px', border: '1px solid #ccc', borderRadius: '5px', boxSizing: 'border-box' }}
           />
-          <button type="submit" style={{ width: '100%', padding: '10px', backgroundColor: '#007bff', color: '#fff', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>Login</button>
+          <button type="submit">Login</button>
         </form>
       </div>
     </>
