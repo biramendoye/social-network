@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
@@ -10,17 +11,24 @@ import (
 
 func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Request) {
 	var input struct {
-		Email       string    `json:"email"`
-		Password    string    `json:"password"`
-		FirstName   string    `json:"firstname"`
-		LastName    string    `json:"lastname"`
-		DateOfBirth time.Time `json:"dob"`
-		Avatar      string    `json:"avatar"`
-		Nickname    string    `json:"nickname"`
-		Bio         string    `json:"bio"`
+		Email       string `json:"email"`
+		Password    string `json:"password"`
+		FirstName   string `json:"firstname"`
+		LastName    string `json:"lastname"`
+		DateOfBirth string `json:"dob"`
+		Avatar      string `json:"avatar"`
+		Nickname    string `json:"nickname"`
+		Bio         string `json:"bio"`
 	}
 
 	err := app.readJSON(w, r, &input)
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+	fmt.Println(input.DateOfBirth)
+
+	dob, err := time.Parse("2006-01-02", input.DateOfBirth)
 	if err != nil {
 		app.badRequestResponse(w, r, err)
 		return
@@ -31,7 +39,7 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		Password:    input.Password,
 		FirstName:   input.FirstName,
 		LastName:    input.LastName,
-		DateOfBirth: input.DateOfBirth,
+		DateOfBirth: dob,
 		Avatar:      input.Avatar,
 		Nickname:    input.Nickname,
 		Bio:         input.Bio,
@@ -70,8 +78,9 @@ func (app *application) createAuthTokenHandler(w http.ResponseWriter, r *http.Re
 		Email    string `json:"email"`
 		Password string `json:"password"`
 	}
-
 	err := app.readJSON(w, r, &input)
+	fmt.Println("input:", input)
+
 	if err != nil {
 		app.badRequestResponse(w, r, err)
 		return
