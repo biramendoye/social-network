@@ -19,7 +19,7 @@ func (app *application) routes() http.Handler {
 	//COMMENTS
 	router.HandleFunc("/comments/create", Chain(app.addCommentHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/comments/list", Chain(app.listCommentHandler, app.MustAuth(), app.Method(http.MethodGet)))
-	
+
 	//Likes
 	router.HandleFunc("/likes", Chain(app.LikePostHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/likes/list", Chain(app.ListLikeHandler, app.MustAuth(), app.Method(http.MethodGet)))

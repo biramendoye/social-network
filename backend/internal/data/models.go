@@ -30,6 +30,6 @@ func NewModels(db *sql.DB) Models {
 		Posts:     PostModel{DB: db},
 		Followers: FollowerModel{DB: db},
 		Comments:  CommentModel{DB: db},
-		Likes:      LikeModel{DB: db},
+		Likes:     LikeModel{DB: db},
 	}
 }

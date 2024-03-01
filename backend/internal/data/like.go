@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"log"
-	"social-network/internal/validator"
 	"time"
 )
 
@@ -20,7 +19,7 @@ type LikeModel struct {
 	DB *sql.DB
 }
 
-func (likeModel LikeModel) Insert(like *Like) error {
+func (l LikeModel) Insert(like *Like) error {
 	query := `
 		INSERT INTO likes (user_id, post_id) 
 		VALUES (?,?) 
@@ -29,11 +28,11 @@ func (likeModel LikeModel) Insert(like *Like) error {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	return likeModel.DB.QueryRowContext(ctx, query, args...).Scan(&like.LikedAt)
+	return l.DB.QueryRowContext(ctx, query, args...).Scan(&like.LikedAt)
 }
 
 // Get all users that liked a post
-func (c LikeModel) GetPostLikes(idPost int) ([]Like, error) {
+func (l LikeModel) GetPostLikes(idPost int) ([]Like, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 	query := `SELECT 
@@ -44,7 +43,7 @@ func (c LikeModel) GetPostLikes(idPost int) ([]Like, error) {
 			FROM likes INNER JOIN users ON likes.user_id=users.id
 			WHERE post_id=?`
 	var listLike []Like
-	rows, err := c.DB.QueryContext(ctx, query, idPost)
+	rows, err := l.DB.QueryContext(ctx, query, idPost)
 	if err != nil {
 		log.Fatal(err)
 		return []Like{}, err
@@ -64,7 +63,7 @@ func (c LikeModel) GetPostLikes(idPost int) ([]Like, error) {
 	}
 	return listLike, nil
 }
-func (likeModel LikeModel) IsLiked(post_id, user_id int) (Like, error) {
+func (l LikeModel) IsLiked(post_id, user_id int) (Like, error) {
 	query := `SELECT 
 				likes.post_id,
 				likes.created_at,
@@ -77,7 +76,7 @@ func (likeModel LikeModel) IsLiked(post_id, user_id int) (Like, error) {
 	defer cancel()
 
 	var like Like
-	err := likeModel.DB.QueryRowContext(ctx, query, post_id, user_id).Scan(
+	err := l.DB.QueryRowContext(ctx, query, post_id, user_id).Scan(
 		&like.PostID,
 		&like.LikedAt,
 		&like.AuthorID,
@@ -88,7 +87,7 @@ func (likeModel LikeModel) IsLiked(post_id, user_id int) (Like, error) {
 	return like, nil
 }
 
-func (like LikeModel) Delete(post_id, user_id int) error {
+func (l LikeModel) Delete(post_id, user_id int) error {
 	query := `
 		DELETE 
 		FROM likes 
@@ -96,7 +95,7 @@ func (like LikeModel) Delete(post_id, user_id int) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 
-	result, err := like.DB.ExecContext(ctx, query, user_id, post_id)
+	result, err := l.DB.ExecContext(ctx, query, user_id, post_id)
 	if err != nil {
 		return err
 	}
@@ -111,7 +110,4 @@ func (like LikeModel) Delete(post_id, user_id int) error {
 	}
 
 	return nil
-}
-
-func ValidateLike(v *validator.Validator, like *Like) {
 }

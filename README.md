@@ -10,6 +10,7 @@ A facebook like social network
 | **`internal`**         | Contains various helper packages used by the application.                                                             |
 | `↳ internal/data/`     | Contains your database-related code (setup, connection and queries).                                                  |
 | `↳ internal/validator` | Contains validation helper.                                                                                           |
+| `↳ internal/image`     | Contains functions for image processing                                                                               |
 
 ## Resources
 
