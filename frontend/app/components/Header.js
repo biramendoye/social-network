@@ -10,7 +10,7 @@ export default function Header(){
     <nav className="navbar navbar-expand-lg p-0">
       <div className="container-fluid">
         <nav className="navbar w-100 navbar-expand-lg justify-content-betweenm">
-          <Link href="/index" className="navbar-brand">
+          <Link href="/" className="navbar-brand">
             <Image src={image1} className="logo" alt="logo" />
           </Link>
           <button className="button search-active d-block d-md-none">
