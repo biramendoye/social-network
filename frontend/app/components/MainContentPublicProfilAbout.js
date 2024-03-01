@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function MainContentPublicProfilAbout() {
     return (
         <>
@@ -45,20 +47,20 @@ export default function MainContentPublicProfilAbout() {
                                             </div>
                                         </div>
                                         <div className="btn-item d-center gap-3">
-                                            <a href="#" className="cmn-btn d-center gap-1">
+                                            <Link href="#" className="cmn-btn d-center gap-1">
                                                 <i className="material-symbols-outlined mat-icon fs-4">
                                                     {" "}
                                                     person_add{" "}
                                                 </i>
                                                 Follow
-                                            </a>
-                                            <a href="#" className="cmn-btn d-center gap-1">
+                                            </Link>
+                                            <Link href="#" className="cmn-btn d-center gap-1">
                                                 <i className="material-symbols-outlined mat-icon fs-4">
                                                     {" "}
                                                     send{" "}
                                                 </i>
                                                 Message
-                                            </a>
+                                            </Link>
                                             <div className="btn-group cus-dropdown dropend">
                                                 <button
                                                     type="button"
@@ -73,7 +75,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -82,10 +84,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 lock{" "}
                                                             </i>
                                                             <span>Block</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -94,7 +96,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 flag{" "}
                                                             </i>
                                                             <span>Report</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -103,36 +105,36 @@ export default function MainContentPublicProfilAbout() {
                                     <div className="page-details">
                                         <ul className="nav mt-5 pt-4 flex-wrap gap-2 tab-area">
                                             <li className="nav-item" role="presentation">
-                                                <a
-                                                    href="public-profile-post.html"
+                                                <Link
+                                                    href="/publicprofilpost"
                                                     className="nav-link d-center"
                                                 >
                                                     Post
-                                                </a>
+                                                </Link>
                                             </li>
                                             <li className="nav-item" role="presentation">
-                                                <a
-                                                    href="public-profile-about.html"
+                                                <Link
+                                                    href="/publicprofilabout"
                                                     className="nav-link d-center active"
                                                 >
                                                     About
-                                                </a>
+                                                </Link>
                                             </li>
                                             <li className="nav-item" role="presentation">
-                                                <a
+                                                <Link
                                                     href="public-profile-photos.html"
                                                     className="nav-link d-center"
                                                 >
                                                     Photos
-                                                </a>
+                                                </Link>
                                             </li>
                                             <li className="nav-item" role="presentation">
-                                                <a
-                                                    href="public-profile-group.html"
+                                                <Link
+                                                    href="/publicprofilgroup"
                                                     className="nav-link d-center"
                                                 >
                                                     Groups
-                                                </a>
+                                                </Link>
                                             </li>
                                         </ul>
                                     </div>
@@ -174,7 +176,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -183,10 +185,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 public{" "}
                                                             </i>
                                                             <span>Public</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -195,10 +197,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 person{" "}
                                                             </i>
                                                             <span>Only me</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -207,7 +209,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 share{" "}
                                                             </i>
                                                             <span>Share</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -225,7 +227,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -234,10 +236,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 edit{" "}
                                                             </i>
                                                             <span>Edit</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -246,7 +248,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 delete{" "}
                                                             </i>
                                                             <span>Delete</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -272,7 +274,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -281,10 +283,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 public{" "}
                                                             </i>
                                                             <span>Public</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -293,10 +295,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 person{" "}
                                                             </i>
                                                             <span>Only me</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -305,7 +307,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 share{" "}
                                                             </i>
                                                             <span>Share</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -323,7 +325,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -332,10 +334,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 edit{" "}
                                                             </i>
                                                             <span>Edit</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -344,7 +346,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 delete{" "}
                                                             </i>
                                                             <span>Delete</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -354,13 +356,13 @@ export default function MainContentPublicProfilAbout() {
                                         <div className="info-area d-flex align-items-center gap-2">
                                             <i className="material-symbols-outlined mat-icon"> flag </i>
                                             <span className="mdtxt link">
-                                                <a
+                                                <Link
                                                     href="/cdn-cgi/l/email-protection"
                                                     className="__cf_email__"
                                                     data-cfemail="2b5f4e585f6b464a424705484446"
                                                 >
                                                     [email&nbsp;protected]
-                                                </a>
+                                                </Link>
                                             </span>
                                         </div>
                                         <div className="input-item d-center text-start">
@@ -378,7 +380,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -387,10 +389,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 public{" "}
                                                             </i>
                                                             <span>Public</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -399,10 +401,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 person{" "}
                                                             </i>
                                                             <span>Only me</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -411,7 +413,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 share{" "}
                                                             </i>
                                                             <span>Share</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -429,7 +431,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -438,10 +440,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 edit{" "}
                                                             </i>
                                                             <span>Edit</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -450,7 +452,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 delete{" "}
                                                             </i>
                                                             <span>Delete</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -476,7 +478,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -485,10 +487,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 public{" "}
                                                             </i>
                                                             <span>Public</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -497,10 +499,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 person{" "}
                                                             </i>
                                                             <span>Only me</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -509,7 +511,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 share{" "}
                                                             </i>
                                                             <span>Share</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -527,7 +529,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -536,10 +538,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 edit{" "}
                                                             </i>
                                                             <span>Edit</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -548,7 +550,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 delete{" "}
                                                             </i>
                                                             <span>Delete</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -574,7 +576,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -583,10 +585,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 public{" "}
                                                             </i>
                                                             <span>Public</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -595,10 +597,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 person{" "}
                                                             </i>
                                                             <span>Only me</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -607,7 +609,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 share{" "}
                                                             </i>
                                                             <span>Share</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -625,7 +627,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -634,10 +636,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 edit{" "}
                                                             </i>
                                                             <span>Edit</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -646,7 +648,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 delete{" "}
                                                             </i>
                                                             <span>Delete</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -672,7 +674,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -681,10 +683,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 public{" "}
                                                             </i>
                                                             <span>Public</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -693,10 +695,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 person{" "}
                                                             </i>
                                                             <span>Only me</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -705,7 +707,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 share{" "}
                                                             </i>
                                                             <span>Share</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -723,7 +725,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -732,10 +734,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 edit{" "}
                                                             </i>
                                                             <span>Edit</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -744,7 +746,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 delete{" "}
                                                             </i>
                                                             <span>Delete</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -770,7 +772,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -779,10 +781,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 public{" "}
                                                             </i>
                                                             <span>Public</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -791,10 +793,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 person{" "}
                                                             </i>
                                                             <span>Only me</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -803,7 +805,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 share{" "}
                                                             </i>
                                                             <span>Share</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -821,7 +823,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -830,10 +832,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 edit{" "}
                                                             </i>
                                                             <span>Edit</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -842,7 +844,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 delete{" "}
                                                             </i>
                                                             <span>Delete</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -869,9 +871,9 @@ export default function MainContentPublicProfilAbout() {
                                                 </div>
                                                 <div className="info-area">
                                                     <h6 className="m-0">
-                                                        <a href="public-profile-post.html" className="mdtxt">
+                                                        <Link href="/publicprofilpost" className="mdtxt">
                                                             Piter Maio
-                                                        </a>
+                                                        </Link>
                                                     </h6>
                                                 </div>
                                             </div>
@@ -890,9 +892,9 @@ export default function MainContentPublicProfilAbout() {
                                                 </div>
                                                 <div className="info-area">
                                                     <h6 className="m-0">
-                                                        <a href="public-profile-post.html" className="mdtxt">
+                                                        <Link href="/publicprofilpost" className="mdtxt">
                                                             Floyd Miles
-                                                        </a>
+                                                        </Link>
                                                     </h6>
                                                 </div>
                                             </div>
@@ -910,7 +912,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -919,10 +921,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 lock{" "}
                                                             </i>
                                                             <span>Block</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -931,7 +933,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 hide_source{" "}
                                                             </i>
                                                             <span>Hide Contact</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -947,9 +949,9 @@ export default function MainContentPublicProfilAbout() {
                                                 </div>
                                                 <div className="info-area">
                                                     <h6 className="m-0">
-                                                        <a href="public-profile-post.html" className="mdtxt">
+                                                        <Link href="/publicprofilpost" className="mdtxt">
                                                             Darrell Steward
-                                                        </a>
+                                                        </Link>
                                                     </h6>
                                                 </div>
                                             </div>
@@ -967,7 +969,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -976,10 +978,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 lock{" "}
                                                             </i>
                                                             <span>Block</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -988,7 +990,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 hide_source{" "}
                                                             </i>
                                                             <span>Hide Contact</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -1004,9 +1006,9 @@ export default function MainContentPublicProfilAbout() {
                                                 </div>
                                                 <div className="info-area">
                                                     <h6 className="m-0">
-                                                        <a href="public-profile-post.html" className="mdtxt">
+                                                        <Link href="/publicprofilpost" className="mdtxt">
                                                             Kristin Watson
-                                                        </a>
+                                                        </Link>
                                                     </h6>
                                                 </div>
                                             </div>
@@ -1024,7 +1026,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1033,10 +1035,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 lock{" "}
                                                             </i>
                                                             <span>Block</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1045,7 +1047,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 hide_source{" "}
                                                             </i>
                                                             <span>Hide Contact</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -1061,9 +1063,9 @@ export default function MainContentPublicProfilAbout() {
                                                 </div>
                                                 <div className="info-area">
                                                     <h6 className="m-0">
-                                                        <a href="public-profile-post.html" className="mdtxt">
+                                                        <Link href="/publicprofilpost" className="mdtxt">
                                                             Jane Cooper
-                                                        </a>
+                                                        </Link>
                                                     </h6>
                                                 </div>
                                             </div>
@@ -1081,7 +1083,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1090,10 +1092,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 lock{" "}
                                                             </i>
                                                             <span>Block</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1102,7 +1104,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 hide_source{" "}
                                                             </i>
                                                             <span>Hide Contact</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -1118,9 +1120,9 @@ export default function MainContentPublicProfilAbout() {
                                                 </div>
                                                 <div className="info-area">
                                                     <h6 className="m-0">
-                                                        <a href="public-profile-post.html" className="mdtxt">
+                                                        <Link href="/publicprofilpost" className="mdtxt">
                                                             Devon Lane
-                                                        </a>
+                                                        </Link>
                                                     </h6>
                                                 </div>
                                             </div>
@@ -1138,7 +1140,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1147,10 +1149,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 lock{" "}
                                                             </i>
                                                             <span>Block</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1159,7 +1161,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 hide_source{" "}
                                                             </i>
                                                             <span>Hide Contact</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -1175,9 +1177,9 @@ export default function MainContentPublicProfilAbout() {
                                                 </div>
                                                 <div className="info-area">
                                                     <h6 className="m-0">
-                                                        <a href="public-profile-post.html" className="mdtxt">
+                                                        <Link href="/publicprofilpost" className="mdtxt">
                                                             Annette Black
-                                                        </a>
+                                                        </Link>
                                                     </h6>
                                                 </div>
                                             </div>
@@ -1195,7 +1197,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1204,10 +1206,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 lock{" "}
                                                             </i>
                                                             <span>Block</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1216,7 +1218,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 hide_source{" "}
                                                             </i>
                                                             <span>Hide Contact</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -1232,9 +1234,9 @@ export default function MainContentPublicProfilAbout() {
                                                 </div>
                                                 <div className="info-area">
                                                     <h6 className="m-0">
-                                                        <a href="public-profile-post.html" className="mdtxt">
+                                                        <Link href="/publicprofilpost" className="mdtxt">
                                                             Jerome Bell
-                                                        </a>
+                                                        </Link>
                                                     </h6>
                                                 </div>
                                             </div>
@@ -1252,7 +1254,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1261,10 +1263,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 lock{" "}
                                                             </i>
                                                             <span>Block</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1273,7 +1275,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 hide_source{" "}
                                                             </i>
                                                             <span>Hide Contact</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -1289,9 +1291,9 @@ export default function MainContentPublicProfilAbout() {
                                                 </div>
                                                 <div className="info-area">
                                                     <h6 className="m-0">
-                                                        <a href="public-profile-post.html" className="mdtxt">
+                                                        <Link href="/publicprofilpost" className="mdtxt">
                                                             Guy Hawkins
-                                                        </a>
+                                                        </Link>
                                                     </h6>
                                                 </div>
                                             </div>
@@ -1309,7 +1311,7 @@ export default function MainContentPublicProfilAbout() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1318,10 +1320,10 @@ export default function MainContentPublicProfilAbout() {
                                                                 lock{" "}
                                                             </i>
                                                             <span>Block</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -1330,7 +1332,7 @@ export default function MainContentPublicProfilAbout() {
                                                                 hide_source{" "}
                                                             </i>
                                                             <span>Hide Contact</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>

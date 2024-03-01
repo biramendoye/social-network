@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function MainContentProfilPhoto(){
     return (
         <>
@@ -45,13 +47,13 @@ export default function MainContentProfilPhoto(){
                 </div>
               </div>
               <div className="btn-item d-center gap-3">
-                <a href="#" className="cmn-btn d-center gap-1">
+                <Link href="#" className="cmn-btn d-center gap-1">
                   <i className="material-symbols-outlined mat-icon fs-2">
                     {" "}
                     edit_note{" "}
                   </i>
                   Edit Profile
-                </a>
+                </Link>
                 <div className="btn-group cus-dropdown dropend">
                   <button
                     type="button"
@@ -66,7 +68,7 @@ export default function MainContentProfilPhoto(){
                   </button>
                   <ul className="dropdown-menu p-4 pt-2">
                     <li>
-                      <a
+                      <Link
                         className="droplist d-flex align-items-center gap-2"
                         href="#"
                       >
@@ -75,10 +77,10 @@ export default function MainContentProfilPhoto(){
                           person_remove{" "}
                         </i>
                         <span>Unfollow</span>
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a
+                      <Link
                         className="droplist d-flex align-items-center gap-2"
                         href="#"
                       >
@@ -87,7 +89,7 @@ export default function MainContentProfilPhoto(){
                           hide_source{" "}
                         </i>
                         <span>Hide</span>
-                      </a>
+                      </Link>
                     </li>
                   </ul>
                 </div>
@@ -96,27 +98,27 @@ export default function MainContentProfilPhoto(){
             <div className="page-details">
               <ul className="nav mt-5 pt-4 flex-wrap gap-2 tab-area">
                 <li className="nav-item" role="presentation">
-                  <a href="profile-post.html" className="nav-link d-center">
+                  <Link href="/profilpost" className="nav-link d-center">
                     Post
-                  </a>
+                  </Link>
                 </li>
                 <li className="nav-item" role="presentation">
-                  <a href="profile-about.html" className="nav-link d-center">
+                  <Link href="/profilabout" className="nav-link d-center">
                     About
-                  </a>
+                  </Link>
                 </li>
                 <li className="nav-item" role="presentation">
-                  <a
+                  <Link
                     href="profile-photos.html"
                     className="nav-link d-center active"
                   >
                     Photos
-                  </a>
+                  </Link>
                 </li>
                 <li className="nav-item" role="presentation">
-                  <a href="profile-group.html" className="nav-link d-center">
+                  <Link href="/profilgroup" className="nav-link d-center">
                     Groups
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -258,9 +260,9 @@ export default function MainContentProfilPhoto(){
                     </div>
                     <div className="info-area">
                       <h6 className="m-0">
-                        <a href="public-profile-post.html" className="mdtxt">
+                        <Link href="/publicprofilpost" className="mdtxt">
                           Piter Maio
-                        </a>
+                        </Link>
                       </h6>
                     </div>
                   </div>
@@ -279,9 +281,9 @@ export default function MainContentProfilPhoto(){
                     </div>
                     <div className="info-area">
                       <h6 className="m-0">
-                        <a href="public-profile-post.html" className="mdtxt">
+                        <Link href="/publicprofilpost" className="mdtxt">
                           Floyd Miles
-                        </a>
+                        </Link>
                       </h6>
                     </div>
                   </div>
@@ -299,7 +301,7 @@ export default function MainContentProfilPhoto(){
                     </button>
                     <ul className="dropdown-menu p-4 pt-2">
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -308,10 +310,10 @@ export default function MainContentProfilPhoto(){
                             person_remove{" "}
                           </i>
                           <span>Unfollow</span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -320,7 +322,7 @@ export default function MainContentProfilPhoto(){
                             hide_source{" "}
                           </i>
                           <span>Hide Contact</span>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -336,9 +338,9 @@ export default function MainContentProfilPhoto(){
                     </div>
                     <div className="info-area">
                       <h6 className="m-0">
-                        <a href="public-profile-post.html" className="mdtxt">
+                        <Link href="/publicprofilpost" className="mdtxt">
                           Darrell Steward
-                        </a>
+                        </Link>
                       </h6>
                     </div>
                   </div>
@@ -356,7 +358,7 @@ export default function MainContentProfilPhoto(){
                     </button>
                     <ul className="dropdown-menu p-4 pt-2">
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -365,10 +367,10 @@ export default function MainContentProfilPhoto(){
                             person_remove{" "}
                           </i>
                           <span>Unfollow</span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -377,7 +379,7 @@ export default function MainContentProfilPhoto(){
                             hide_source{" "}
                           </i>
                           <span>Hide Contact</span>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -393,9 +395,9 @@ export default function MainContentProfilPhoto(){
                     </div>
                     <div className="info-area">
                       <h6 className="m-0">
-                        <a href="public-profile-post.html" className="mdtxt">
+                        <Link href="/publicprofilpost" className="mdtxt">
                           Kristin Watson
-                        </a>
+                        </Link>
                       </h6>
                     </div>
                   </div>
@@ -413,7 +415,7 @@ export default function MainContentProfilPhoto(){
                     </button>
                     <ul className="dropdown-menu p-4 pt-2">
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -422,10 +424,10 @@ export default function MainContentProfilPhoto(){
                             person_remove{" "}
                           </i>
                           <span>Unfollow</span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -434,7 +436,7 @@ export default function MainContentProfilPhoto(){
                             hide_source{" "}
                           </i>
                           <span>Hide Contact</span>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -450,9 +452,9 @@ export default function MainContentProfilPhoto(){
                     </div>
                     <div className="info-area">
                       <h6 className="m-0">
-                        <a href="public-profile-post.html" className="mdtxt">
+                        <Link href="/publicprofilpost" className="mdtxt">
                           Jane Cooper
-                        </a>
+                        </Link>
                       </h6>
                     </div>
                   </div>
@@ -470,7 +472,7 @@ export default function MainContentProfilPhoto(){
                     </button>
                     <ul className="dropdown-menu p-4 pt-2">
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -479,10 +481,10 @@ export default function MainContentProfilPhoto(){
                             person_remove{" "}
                           </i>
                           <span>Unfollow</span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -491,7 +493,7 @@ export default function MainContentProfilPhoto(){
                             hide_source{" "}
                           </i>
                           <span>Hide Contact</span>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -507,9 +509,9 @@ export default function MainContentProfilPhoto(){
                     </div>
                     <div className="info-area">
                       <h6 className="m-0">
-                        <a href="public-profile-post.html" className="mdtxt">
+                        <Link href="/publicprofilpost" className="mdtxt">
                           Devon Lane
-                        </a>
+                        </Link>
                       </h6>
                     </div>
                   </div>
@@ -527,7 +529,7 @@ export default function MainContentProfilPhoto(){
                     </button>
                     <ul className="dropdown-menu p-4 pt-2">
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -536,10 +538,10 @@ export default function MainContentProfilPhoto(){
                             person_remove{" "}
                           </i>
                           <span>Unfollow</span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -548,7 +550,7 @@ export default function MainContentProfilPhoto(){
                             hide_source{" "}
                           </i>
                           <span>Hide Contact</span>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -564,9 +566,9 @@ export default function MainContentProfilPhoto(){
                     </div>
                     <div className="info-area">
                       <h6 className="m-0">
-                        <a href="public-profile-post.html" className="mdtxt">
+                        <Link href="/publicprofilpost" className="mdtxt">
                           Annette Black
-                        </a>
+                        </Link>
                       </h6>
                     </div>
                   </div>
@@ -584,7 +586,7 @@ export default function MainContentProfilPhoto(){
                     </button>
                     <ul className="dropdown-menu p-4 pt-2">
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -593,10 +595,10 @@ export default function MainContentProfilPhoto(){
                             person_remove{" "}
                           </i>
                           <span>Unfollow</span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -605,7 +607,7 @@ export default function MainContentProfilPhoto(){
                             hide_source{" "}
                           </i>
                           <span>Hide Contact</span>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -621,9 +623,9 @@ export default function MainContentProfilPhoto(){
                     </div>
                     <div className="info-area">
                       <h6 className="m-0">
-                        <a href="public-profile-post.html" className="mdtxt">
+                        <Link href="/publicprofilpost" className="mdtxt">
                           Jerome Bell
-                        </a>
+                        </Link>
                       </h6>
                     </div>
                   </div>
@@ -641,7 +643,7 @@ export default function MainContentProfilPhoto(){
                     </button>
                     <ul className="dropdown-menu p-4 pt-2">
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -650,10 +652,10 @@ export default function MainContentProfilPhoto(){
                             person_remove{" "}
                           </i>
                           <span>Unfollow</span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -662,7 +664,7 @@ export default function MainContentProfilPhoto(){
                             hide_source{" "}
                           </i>
                           <span>Hide Contact</span>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -678,9 +680,9 @@ export default function MainContentProfilPhoto(){
                     </div>
                     <div className="info-area">
                       <h6 className="m-0">
-                        <a href="public-profile-post.html" className="mdtxt">
+                        <Link href="/publicprofilpost" className="mdtxt">
                           Guy Hawkins
-                        </a>
+                        </Link>
                       </h6>
                     </div>
                   </div>
@@ -698,7 +700,7 @@ export default function MainContentProfilPhoto(){
                     </button>
                     <ul className="dropdown-menu p-4 pt-2">
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -707,10 +709,10 @@ export default function MainContentProfilPhoto(){
                             person_remove{" "}
                           </i>
                           <span>Unfollow</span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -719,7 +721,7 @@ export default function MainContentProfilPhoto(){
                             hide_source{" "}
                           </i>
                           <span>Hide Contact</span>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>

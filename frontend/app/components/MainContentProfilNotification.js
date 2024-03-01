@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function MainContentProfilNotification() {
     return (
         <>
@@ -21,7 +23,7 @@ export default function MainContentProfilNotification() {
                                             </div>
                                             <div className="text-area text-start">
                                                 <h6 className="m-0 mb-1">
-                                                    <a href="public-profile-post.html">Lori Ferguson</a>{" "}
+                                                    <Link href="/publicprofilpost">Lori Ferguson</Link>{" "}
                                                     <span>Comment on your post</span>
                                                 </h6>
                                                 <span className="mdtxt time-schedule">Just now</span>
@@ -44,7 +46,7 @@ export default function MainContentProfilNotification() {
                                             </div>
                                             <div className="text-area text-start">
                                                 <h6 className="m-0 mb-1">
-                                                    <a href="public-profile-post.html">Jacob Jones</a>{" "}
+                                                    <Link href="/publicprofilpost">Jacob Jones</Link>{" "}
                                                     <span>Sent you a request</span>
                                                 </h6>
                                                 <span className="mdtxt time-schedule">Just now</span>
@@ -66,7 +68,7 @@ export default function MainContentProfilNotification() {
                                             </div>
                                             <div className="text-area text-start">
                                                 <h6 className="m-0 mb-1">
-                                                    <a href="public-profile-post.html">Piter Maio</a>
+                                                    <Link href="/publicprofilpost">Piter Maio</Link>
                                                     <span>Comment on your post</span>
                                                 </h6>
                                                 <span className="mdtxt time-schedule">Just now</span>
@@ -89,7 +91,7 @@ export default function MainContentProfilNotification() {
                                             </div>
                                             <div className="text-area text-start">
                                                 <h6 className="m-0 mb-1">
-                                                    <a href="public-profile-post.html">Piter Ferguson</a>{" "}
+                                                    <Link href="/publicprofilpost">Piter Ferguson</Link>{" "}
                                                     <span>Share apost</span>
                                                 </h6>
                                                 <span className="mdtxt time-schedule">Just now</span>
@@ -112,7 +114,7 @@ export default function MainContentProfilNotification() {
                                             </div>
                                             <div className="text-area text-start">
                                                 <h6 className="m-0 mb-1">
-                                                    <a href="public-profile-post.html">Jacob Jones</a>{" "}
+                                                    <Link href="/publicprofilpost">Jacob Jones</Link>{" "}
                                                     <span>Sent you a request</span>
                                                 </h6>
                                                 <span className="mdtxt time-schedule">Just now</span>

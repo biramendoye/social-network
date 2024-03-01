@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function MainContentProfilEdit() {
     return (
         <>
@@ -184,7 +186,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -193,10 +195,10 @@ export default function MainContentProfilEdit() {
                                                                             public{" "}
                                                                         </i>
                                                                         <span>Public</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -205,10 +207,10 @@ export default function MainContentProfilEdit() {
                                                                             person{" "}
                                                                         </i>
                                                                         <span>Only me</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -217,7 +219,7 @@ export default function MainContentProfilEdit() {
                                                                             share{" "}
                                                                         </i>
                                                                         <span>Share</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -235,7 +237,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -244,10 +246,10 @@ export default function MainContentProfilEdit() {
                                                                             edit{" "}
                                                                         </i>
                                                                         <span>Edit</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -256,7 +258,7 @@ export default function MainContentProfilEdit() {
                                                                             delete{" "}
                                                                         </i>
                                                                         <span>Delete</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -285,7 +287,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -294,10 +296,10 @@ export default function MainContentProfilEdit() {
                                                                             public{" "}
                                                                         </i>
                                                                         <span>Public</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -306,10 +308,10 @@ export default function MainContentProfilEdit() {
                                                                             person{" "}
                                                                         </i>
                                                                         <span>Only me</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -318,7 +320,7 @@ export default function MainContentProfilEdit() {
                                                                             share{" "}
                                                                         </i>
                                                                         <span>Share</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -336,7 +338,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -345,10 +347,10 @@ export default function MainContentProfilEdit() {
                                                                             edit{" "}
                                                                         </i>
                                                                         <span>Edit</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -357,7 +359,7 @@ export default function MainContentProfilEdit() {
                                                                             delete{" "}
                                                                         </i>
                                                                         <span>Delete</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -386,7 +388,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -395,10 +397,10 @@ export default function MainContentProfilEdit() {
                                                                             public{" "}
                                                                         </i>
                                                                         <span>Public</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -407,10 +409,10 @@ export default function MainContentProfilEdit() {
                                                                             person{" "}
                                                                         </i>
                                                                         <span>Only me</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -419,7 +421,7 @@ export default function MainContentProfilEdit() {
                                                                             share{" "}
                                                                         </i>
                                                                         <span>Share</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -437,7 +439,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -446,10 +448,10 @@ export default function MainContentProfilEdit() {
                                                                             edit{" "}
                                                                         </i>
                                                                         <span>Edit</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -458,7 +460,7 @@ export default function MainContentProfilEdit() {
                                                                             delete{" "}
                                                                         </i>
                                                                         <span>Delete</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -487,7 +489,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -496,10 +498,10 @@ export default function MainContentProfilEdit() {
                                                                             public{" "}
                                                                         </i>
                                                                         <span>Public</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -508,10 +510,10 @@ export default function MainContentProfilEdit() {
                                                                             person{" "}
                                                                         </i>
                                                                         <span>Only me</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -520,7 +522,7 @@ export default function MainContentProfilEdit() {
                                                                             share{" "}
                                                                         </i>
                                                                         <span>Share</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -538,7 +540,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -547,10 +549,10 @@ export default function MainContentProfilEdit() {
                                                                             edit{" "}
                                                                         </i>
                                                                         <span>Edit</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -559,7 +561,7 @@ export default function MainContentProfilEdit() {
                                                                             delete{" "}
                                                                         </i>
                                                                         <span>Delete</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -588,7 +590,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -597,10 +599,10 @@ export default function MainContentProfilEdit() {
                                                                             public{" "}
                                                                         </i>
                                                                         <span>Public</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -609,10 +611,10 @@ export default function MainContentProfilEdit() {
                                                                             person{" "}
                                                                         </i>
                                                                         <span>Only me</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -621,7 +623,7 @@ export default function MainContentProfilEdit() {
                                                                             share{" "}
                                                                         </i>
                                                                         <span>Share</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -639,7 +641,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -648,10 +650,10 @@ export default function MainContentProfilEdit() {
                                                                             edit{" "}
                                                                         </i>
                                                                         <span>Edit</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -660,7 +662,7 @@ export default function MainContentProfilEdit() {
                                                                             delete{" "}
                                                                         </i>
                                                                         <span>Delete</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -689,7 +691,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -698,10 +700,10 @@ export default function MainContentProfilEdit() {
                                                                             public{" "}
                                                                         </i>
                                                                         <span>Public</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -710,10 +712,10 @@ export default function MainContentProfilEdit() {
                                                                             person{" "}
                                                                         </i>
                                                                         <span>Only me</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -722,7 +724,7 @@ export default function MainContentProfilEdit() {
                                                                             share{" "}
                                                                         </i>
                                                                         <span>Share</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -740,7 +742,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -749,10 +751,10 @@ export default function MainContentProfilEdit() {
                                                                             edit{" "}
                                                                         </i>
                                                                         <span>Edit</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -761,7 +763,7 @@ export default function MainContentProfilEdit() {
                                                                             delete{" "}
                                                                         </i>
                                                                         <span>Delete</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -790,7 +792,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -799,10 +801,10 @@ export default function MainContentProfilEdit() {
                                                                             public{" "}
                                                                         </i>
                                                                         <span>Public</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -811,10 +813,10 @@ export default function MainContentProfilEdit() {
                                                                             person{" "}
                                                                         </i>
                                                                         <span>Only me</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -823,7 +825,7 @@ export default function MainContentProfilEdit() {
                                                                             share{" "}
                                                                         </i>
                                                                         <span>Share</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>
@@ -841,7 +843,7 @@ export default function MainContentProfilEdit() {
                                                             </button>
                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -850,10 +852,10 @@ export default function MainContentProfilEdit() {
                                                                             edit{" "}
                                                                         </i>
                                                                         <span>Edit</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                                 <li>
-                                                                    <a
+                                                                    <Link
                                                                         className="droplist d-flex align-items-center gap-2"
                                                                         href="#"
                                                                     >
@@ -862,7 +864,7 @@ export default function MainContentProfilEdit() {
                                                                             delete{" "}
                                                                         </i>
                                                                         <span>Delete</span>
-                                                                    </a>
+                                                                    </Link>
                                                                 </li>
                                                             </ul>
                                                         </div>

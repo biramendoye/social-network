@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function MainContentPorfilChat(){
     return(
         <>
@@ -50,7 +52,7 @@ export default function MainContentPorfilChat(){
                     </button>
                     <ul className="dropdown-menu p-4 pt-2">
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -59,10 +61,10 @@ export default function MainContentPorfilChat(){
                             person_remove{" "}
                           </i>
                           <span>Unfollow</span>
-                        </a>
+                        </Link>
                       </li>
                       <li>
-                        <a
+                        <Link
                           className="droplist d-flex align-items-center gap-2"
                           href="#"
                         >
@@ -71,7 +73,7 @@ export default function MainContentPorfilChat(){
                             hide_source{" "}
                           </i>
                           <span>Hide Contact</span>
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -119,7 +121,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -128,10 +130,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -140,7 +142,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -173,7 +175,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -182,10 +184,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -194,7 +196,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -227,7 +229,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -236,10 +238,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -248,7 +250,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -264,7 +266,7 @@ export default function MainContentPorfilChat(){
                       </div>
                       <div className="text-area">
                         <h6 className="m-0 mb-1">
-                          <a href="#">Darrell Steward</a>
+                          <Link href="#">Darrell Steward</Link>
                         </h6>
                         <p className="mdtxt">You: consequat sunt</p>
                       </div>
@@ -283,7 +285,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -292,10 +294,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -304,7 +306,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -337,7 +339,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -346,10 +348,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -358,7 +360,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -391,7 +393,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -400,10 +402,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -412,7 +414,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -445,7 +447,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -454,10 +456,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -466,7 +468,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -482,7 +484,7 @@ export default function MainContentPorfilChat(){
                       </div>
                       <div className="text-area">
                         <h6 className="m-0 mb-1">
-                          <a href="#">Darrell Steward</a>
+                          <Link href="#">Darrell Steward</Link>
                         </h6>
                         <p className="mdtxt">You: consequat sunt</p>
                       </div>
@@ -501,7 +503,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -510,10 +512,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -522,7 +524,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -555,7 +557,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -564,10 +566,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -576,7 +578,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -609,7 +611,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -618,10 +620,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -630,7 +632,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -663,7 +665,7 @@ export default function MainContentPorfilChat(){
                       </button>
                       <ul className="dropdown-menu p-4 pt-2">
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -672,10 +674,10 @@ export default function MainContentPorfilChat(){
                               person_remove{" "}
                             </i>
                             <span>Unfollow</span>
-                          </a>
+                          </Link>
                         </li>
                         <li>
-                          <a
+                          <Link
                             className="droplist d-flex align-items-center gap-2"
                             href="#"
                           >
@@ -684,7 +686,7 @@ export default function MainContentPorfilChat(){
                               hide_source{" "}
                             </i>
                             <span>Hide Contact</span>
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -703,26 +705,26 @@ export default function MainContentPorfilChat(){
                 <img src="assets/images/avatar-2.png" alt="image" />
                 <div className="profile-status">
                   <h5 className="m-0">
-                    <a href="public-profile-post.html" className="m-0">
+                    <Link href="/publicprofilpost" className="m-0">
                       Piter Maio
-                    </a>
+                    </Link>
                   </h5>
                   <span className="mdtxt">online</span>
                 </div>
               </div>
               <div className="d-flex gap-3 align-items-center">
-                <a href="#">
+                <Link href="#">
                   <i className="material-symbols-outlined mat-icon fw-600">
                     {" "}
                     call{" "}
                   </i>
-                </a>
-                <a href="#">
+                </Link>
+                <Link href="#">
                   <i className="material-symbols-outlined mat-icon">
                     {" "}
                     videocam{" "}
                   </i>
-                </a>
+                </Link>
               </div>
             </div>
             <ul className="py-4 px-5 cus-scrollbar bottom-0 main-chat-box">
