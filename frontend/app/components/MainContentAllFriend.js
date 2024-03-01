@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function MainContentAllFriend() {
     return (
         <>
@@ -31,23 +33,23 @@ export default function MainContentAllFriend() {
                                     </div>
                                     <div className="text-area">
                                         <h6 className="m-0 mb-1">
-                                            <a href="profile-post.html">Lerio Mao</a>
+                                            <Link href="/profilpost">Lerio Mao</Link>
                                         </h6>
                                         <p className="mdtxt">@maolio</p>
                                     </div>
                                 </div>
                                 <ul className="profile-link mt-7 mb-7 pb-7">
                                     <li>
-                                        <a href="friend-request.html" className="d-flex gap-4">
+                                        <Link href="/friendrequest" className="d-flex gap-4">
                                             <i className="material-symbols-outlined mat-icon"> person </i>
                                             <span>Friend Request</span>
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a href="all-friend.html" className="d-flex gap-4 active">
+                                        <Link href="/allfriend" className="d-flex gap-4 active">
                                             <i className="material-symbols-outlined mat-icon"> person </i>
                                             <span>All Friend</span>
-                                        </a>
+                                        </Link>
                                     </li>
                                 </ul>
                                 <div className="mb-4">
@@ -65,9 +67,9 @@ export default function MainContentAllFriend() {
                                             </div>
                                             <div className="info-area">
                                                 <h6 className="m-0">
-                                                    <a href="public-profile-post.html" className="mdtxt">
+                                                    <Link href="/publicprofilpost" className="mdtxt">
                                                         Piter Maio
-                                                    </a>
+                                                    </Link>
                                                 </h6>
                                             </div>
                                         </div>
@@ -122,9 +124,9 @@ export default function MainContentAllFriend() {
                                             </div>
                                             <div className="info-area">
                                                 <h6 className="m-0">
-                                                    <a href="public-profile-post.html" className="mdtxt">
+                                                    <Link href="/publicprofilpost" className="mdtxt">
                                                         Floyd Miles
-                                                    </a>
+                                                    </Link>
                                                 </h6>
                                             </div>
                                         </div>
@@ -179,9 +181,9 @@ export default function MainContentAllFriend() {
                                             </div>
                                             <div className="info-area">
                                                 <h6 className="m-0">
-                                                    <a href="public-profile-post.html" className="mdtxt">
+                                                    <Link href="/publicprofilpost" className="mdtxt">
                                                         Darrell Steward
-                                                    </a>
+                                                    </Link>
                                                 </h6>
                                             </div>
                                         </div>
@@ -236,9 +238,9 @@ export default function MainContentAllFriend() {
                                             </div>
                                             <div className="info-area">
                                                 <h6 className="m-0">
-                                                    <a href="public-profile-post.html" className="mdtxt">
+                                                    <Link href="/publicprofilpost" className="mdtxt">
                                                         Kristin Watson
-                                                    </a>
+                                                    </Link>
                                                 </h6>
                                             </div>
                                         </div>
@@ -256,7 +258,7 @@ export default function MainContentAllFriend() {
                                             </button>
                                             <ul className="dropdown-menu p-4 pt-2">
                                                 <li>
-                                                    <a
+                                                    <Link
                                                         className="droplist d-flex align-items-center gap-2"
                                                         href="#"
                                                     >
@@ -265,7 +267,7 @@ export default function MainContentAllFriend() {
                                                             person_remove{" "}
                                                         </i>
                                                         <span>Unfollow</span>
-                                                    </a>
+                                                    </Link>
                                                 </li>
                                                 <li>
                                                     <a
@@ -293,9 +295,9 @@ export default function MainContentAllFriend() {
                                             </div>
                                             <div className="info-area">
                                                 <h6 className="m-0">
-                                                    <a href="public-profile-post.html" className="mdtxt">
+                                                    <Link href="/publicprofilpost" className="mdtxt">
                                                         Jane Cooper
-                                                    </a>
+                                                    </Link>
                                                 </h6>
                                             </div>
                                         </div>
@@ -350,9 +352,9 @@ export default function MainContentAllFriend() {
                                             </div>
                                             <div className="info-area">
                                                 <h6 className="m-0">
-                                                    <a href="public-profile-post.html" className="mdtxt">
+                                                    <Link href="/publicprofilpost" className="mdtxt">
                                                         Devon Lane
-                                                    </a>
+                                                    </Link>
                                                 </h6>
                                             </div>
                                         </div>
@@ -407,9 +409,9 @@ export default function MainContentAllFriend() {
                                             </div>
                                             <div className="info-area">
                                                 <h6 className="m-0">
-                                                    <a href="public-profile-post.html" className="mdtxt">
+                                                    <Link href="/publicprofilpost" className="mdtxt">
                                                         Annette Black
-                                                    </a>
+                                                    </Link>
                                                 </h6>
                                             </div>
                                         </div>
@@ -464,9 +466,9 @@ export default function MainContentAllFriend() {
                                             </div>
                                             <div className="info-area">
                                                 <h6 className="m-0">
-                                                    <a href="public-profile-post.html" className="mdtxt">
+                                                    <Link href="/publicprofilpost" className="mdtxt">
                                                         Jerome Bell
-                                                    </a>
+                                                    </Link>
                                                 </h6>
                                             </div>
                                         </div>
@@ -521,7 +523,7 @@ export default function MainContentAllFriend() {
                                             </div>
                                             <div className="info-area">
                                                 <h6 className="m-0">
-                                                    <a href="public-profile-post.html">Guy Hawkins</a>
+                                                    <Link href="/publicprofilpost">Guy Hawkins</Link>
                                                 </h6>
                                             </div>
                                         </div>
@@ -579,9 +581,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Guy Hawkins</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -596,9 +598,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Jerome Bell</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -613,9 +615,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Arlene McCoy</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -630,9 +632,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Darlene Robertson</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -647,9 +649,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Bessie Cooper</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -664,9 +666,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Courtney Henry</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -681,9 +683,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Cody Fisher</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -698,9 +700,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Ronald Richards</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -715,9 +717,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Kristin Watson</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -732,9 +734,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Darrell Steward</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -749,9 +751,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Annette Black</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -766,9 +768,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Devon Lane</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -783,9 +785,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Kathryn Murphy</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -800,9 +802,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Ralph Edwards</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -817,9 +819,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Eleanor Pena</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>
@@ -834,9 +836,9 @@ export default function MainContentAllFriend() {
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
+                                        <Link href="/publicprofilpost">
                                             <h6 className="m-0 mb-2 mt-3">Esther Howard</h6>
-                                        </a>
+                                        </Link>
                                         <div className="btn-area mt-3">
                                             <button className="cmn-btn">Request</button>
                                         </div>

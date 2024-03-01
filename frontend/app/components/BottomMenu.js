@@ -1,5 +1,7 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
+import Link from 'next/link'
+
 
 export default function BottomMenu() {
     return (
@@ -17,8 +19,8 @@ export default function BottomMenu() {
         <div className="main-area p-5 messages-content">
           <h5 className="mb-8">Messages</h5>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-chat.html"
+            <Link
+              href="/profilechat"
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
@@ -37,11 +39,11 @@ export default function BottomMenu() {
                 </div>
                 <p className="mdtxt sms">Amet minim mollit non....</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-chat.html"
+            <Link
+              href="/profilechat"
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
@@ -55,11 +57,11 @@ export default function BottomMenu() {
                 <h6 className="m-0 mb-1">Annette Black</h6>
                 <p className="mdtxt">You: consequat sunt</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-chat.html"
+            <Link
+              href="/profilechat"
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
@@ -73,11 +75,11 @@ export default function BottomMenu() {
                 <h6 className="m-0 mb-1">Ralph Edwards</h6>
                 <p className="mdtxt sms">Amet minim mollit non....</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-chat.html"
+            <Link
+              href="profilechat"
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
@@ -91,11 +93,11 @@ export default function BottomMenu() {
                 <h6 className="m-0 mb-1">Darrell Steward</h6>
                 <p className="mdtxt">You: consequat sunt</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-chat.html"
+            <Link
+              href="/profilechat"
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
@@ -109,11 +111,11 @@ export default function BottomMenu() {
                 <h6 className="m-0 mb-1">Wade Warren</h6>
                 <p className="mdtxt">You: consequat sunt</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-chat.html"
+            <Link
+              href="/profilechat"
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
@@ -127,11 +129,11 @@ export default function BottomMenu() {
                 <h6 className="m-0 mb-1">Kathryn Murphy</h6>
                 <p className="mdtxt">You: consequat sunt</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-chat.html"
+            <Link
+              href="/profilechat"
               className="d-flex gap-2 align-items-center"
             >
               <div className="avatar">
@@ -145,10 +147,10 @@ export default function BottomMenu() {
                 <h6 className="m-0 mb-1">Jacob Jones</h6>
                 <p className="mdtxt">You: consequat sunt</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="btn-area">
-            <a href="profile-chat.html">See all inbox</a>
+            <Link href="/profilechat">See all inbox</Link>
           </div>
         </div>
       </div>
@@ -162,8 +164,8 @@ export default function BottomMenu() {
         <div className="main-area p-5 notification-content">
           <h5 className="mb-8">Notification</h5>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-notification.html"
+            <Link
+              href="/profilenotification"
               className="d-flex justify-content-between align-items-center"
             >
               <div className="left-item position-relative d-inline-flex gap-3">
@@ -187,10 +189,10 @@ export default function BottomMenu() {
               <div className="time-remaining">
                 <p className="mdtxt">Just now</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="single-box p-0 mb-7">
-            <a
+            <Link
               href="profile-notification.html"
               className="d-flex justify-content-between align-items-center"
             >
@@ -215,11 +217,11 @@ export default function BottomMenu() {
               <div className="time-remaining">
                 <p className="mdtxt">2min</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-notification.html"
+            <Link
+              href="/profilenotification"
               className="d-flex justify-content-between align-items-center"
             >
               <div className="left-item position-relative d-inline-flex gap-3">
@@ -243,15 +245,15 @@ export default function BottomMenu() {
               <div className="time-remaining">
                 <p className="mdtxt">1hr</p>
               </div>
-            </a>
+            </Link>
             <div className="d-flex gap-3 mt-4">
               <button className="cmn-btn">Accept</button>
               <button className="cmn-btn alt">Delete</button>
             </div>
           </div>
           <div className="single-box p-0 mb-7">
-            <a
-              href="profile-notification.html"
+            <Link
+              href="/profilenotification"
               className="d-flex justify-content-between align-items-center"
             >
               <div className="left-item position-relative d-inline-flex gap-3">
@@ -275,10 +277,10 @@ export default function BottomMenu() {
               <div className="time-remaining">
                 <p className="mdtxt">2hr</p>
               </div>
-            </a>
+            </Link>
           </div>
           <div className="btn-area">
-            <a href="profile-notification.html">See all notification</a>
+            <Link href="/profilenotification">See all notification</Link>
           </div>
         </div>
       </div>
@@ -309,19 +311,19 @@ export default function BottomMenu() {
             </div>
           </div>
           <div className="view-profile my-2">
-            <a
-              href="profile-post.html"
+            <Link
+              href="/profilepost"
               className="mdtxt w-100 text-center py-2"
             >
               View profile
-            </a>
+            </Link>
           </div>
           <ul>
             <li>
-              <a href="profile-edit.html" className="mdtxt">
+              <Link href="/profileedit" className="mdtxt">
                 <i className="material-symbols-outlined mat-icon"> settings </i>
                 Settings &amp; Privacy
-              </a>
+              </Link>
             </li>
             <li>
               <a href="#" className="mdtxt">

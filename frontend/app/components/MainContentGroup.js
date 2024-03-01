@@ -1,5 +1,7 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
+import Link from 'next/link'
+
 
 export default function MainContentGroup(){
     return(
@@ -34,33 +36,33 @@ export default function MainContentGroup(){
               </div>
               <div className="text-area">
                 <h6 className="m-0 mb-1">
-                  <a href="profile-post.html">Lerio Mao</a>
+                  <Link href="/profilpost">Lerio Mao</Link>
                 </h6>
                 <p className="mdtxt">@maolio</p>
               </div>
             </div>
             <ul className="profile-link mt-7 mb-7 pb-7">
               <li>
-                <a href="index.html" className="d-flex gap-4">
+                <Link href="/" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon"> home </i>
                   <span>Home</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="friend-request.html" className="d-flex gap-4">
+                <Link href="/friendrequest" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon"> person </i>
                   <span>People</span>
-                </a>
+                </Link>
               </li>
 
               <li>
-                <a href="group.html" className="d-flex gap-4">
+                <Link href="/group" className="d-flex gap-4">
                   <i className="material-symbols-outlined mat-icon">
                     {" "}
                     workspaces{" "}
                   </i>
                   <span>Group</span>
-                </a>
+                </Link>
               </li>
 
 
@@ -119,10 +121,10 @@ export default function MainContentGroup(){
               </li>
             </ul>
             <div className="btn-item">
-              <a href="#" className="cmn-btn gap-1">
+              <Link href="#" className="cmn-btn gap-1">
                 <i className="material-symbols-outlined mat-icon"> add </i>
                 Create Group
-              </a>
+              </Link>
             </div>
           </div>
           <div className="tab-content">
@@ -157,7 +159,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -166,10 +168,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -178,7 +180,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -191,9 +193,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Travel Moon</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -238,7 +240,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -247,10 +249,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -259,7 +261,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -272,9 +274,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Car Legend Community</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -319,7 +321,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -328,10 +330,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -340,7 +342,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -353,9 +355,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Travel World</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -400,7 +402,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -409,10 +411,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -421,7 +423,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -434,9 +436,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Beatty Community</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -481,7 +483,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -490,10 +492,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -502,7 +504,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -515,9 +517,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Event Group</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -562,7 +564,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -571,10 +573,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -583,7 +585,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -596,9 +598,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Fun Make Society</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -643,7 +645,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -652,10 +654,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -664,7 +666,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -677,9 +679,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Travel Africa</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -724,7 +726,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -733,10 +735,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -745,7 +747,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -758,9 +760,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">World Travel Community</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -805,7 +807,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -814,10 +816,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -826,7 +828,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -839,9 +841,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Fashion Hop</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -896,7 +898,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -905,10 +907,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -917,7 +919,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -930,9 +932,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Travel Africa</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -977,7 +979,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -986,10 +988,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -998,7 +1000,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1011,9 +1013,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">World Travel Community</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1058,7 +1060,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1067,10 +1069,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1079,7 +1081,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1092,9 +1094,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Fashion Hop</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1139,7 +1141,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1148,10 +1150,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1160,7 +1162,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1173,9 +1175,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Car Legend Community</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1220,7 +1222,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1229,10 +1231,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1241,7 +1243,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1254,9 +1256,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Travel World</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1301,7 +1303,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1310,10 +1312,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1322,7 +1324,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1335,9 +1337,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Beatty Community</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1392,7 +1394,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1401,10 +1403,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1413,7 +1415,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1426,9 +1428,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Beatty Community</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1473,7 +1475,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1482,10 +1484,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1494,7 +1496,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1507,9 +1509,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Event Group</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1554,7 +1556,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1563,10 +1565,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1575,7 +1577,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1588,9 +1590,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Fun Make Society</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1635,7 +1637,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1644,10 +1646,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1656,7 +1658,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1669,9 +1671,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Travel Moon</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1716,7 +1718,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1725,10 +1727,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1737,7 +1739,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1750,9 +1752,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Car Legend Community</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">
@@ -1797,7 +1799,7 @@ export default function MainContentGroup(){
                           </button>
                           <ul className="dropdown-menu p-4 pt-2">
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1806,10 +1808,10 @@ export default function MainContentGroup(){
                                   person_remove{" "}
                                 </i>
                                 <span>Unfollow</span>
-                              </a>
+                              </Link>
                             </li>
                             <li>
-                              <a
+                              <Link
                                 className="droplist d-flex align-items-center gap-2"
                                 href="#"
                               >
@@ -1818,7 +1820,7 @@ export default function MainContentGroup(){
                                   hide_source{" "}
                                 </i>
                                 <span>Hide</span>
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                         </div>
@@ -1831,9 +1833,9 @@ export default function MainContentGroup(){
                         alt="avatar"
                       />
                     </div>
-                    <a href="group-details.html">
+                    <Link href="/groupdetail">
                       <h6 className="m-0 mb-2 mt-3">Travel World</h6>
-                    </a>
+                    </Link>
                     <p className="smtxt public-group">Public Group</p>
                     <div className="friends-list d-center mt-3 gap-1 text-center">
                       <ul className="d-center">

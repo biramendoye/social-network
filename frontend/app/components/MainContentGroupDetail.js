@@ -1,5 +1,6 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
+import Link from 'next/link'
 
 export default function MainContentGroupDetail() {
     return (
@@ -33,32 +34,32 @@ export default function MainContentGroupDetail() {
                   </div>
                   <div className="text-area">
                     <h6 className="m-0 mb-1">
-                      <a href="profile-post.html">Lerio Mao</a>
+                      <Link href="/profilpost">Lerio Mao</Link>
                     </h6>
                     <p className="mdtxt">@maolio</p>
                   </div>
                 </div>
                 <ul className="profile-link mt-7 mb-7 pb-7">
                   <li>
-                    <a href="index.html" className="d-flex gap-4">
+                    <Link href="/" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon"> home </i>
                       <span>Home</span>
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="friend-request.html" className="d-flex gap-4">
+                    <Link href="/friendrequest" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon"> person </i>
                       <span>People</span>
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="group.html" className="d-flex gap-4">
+                    <Link href="/group" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon">
                         {" "}
                         workspaces{" "}
                       </i>
                       <span>Group</span>
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -88,16 +89,16 @@ export default function MainContentGroupDetail() {
                                             </div>
                                         </div>
                                         <div className="btn-item d-center gap-3">
-                                            <a href="#" className="cmn-btn fourth gap-1">
+                                            <Link href="#" className="cmn-btn fourth gap-1">
                                                 Joined
-                                            </a>
-                                            <a href="#" className="cmn-btn third gap-1">
+                                            </Link>
+                                            <Link href="#" className="cmn-btn third gap-1">
                                                 <i className="material-symbols-outlined mat-icon fs-xl">
                                                     {" "}
                                                     add_box{" "}
                                                 </i>
                                                 Invite
-                                            </a>
+                                            </Link>
                                             <div className="btn-group cus-dropdown dropend">
                                                 <button
                                                     type="button"
@@ -112,7 +113,7 @@ export default function MainContentGroupDetail() {
                                                 </button>
                                                 <ul className="dropdown-menu p-4 pt-2">
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -121,10 +122,10 @@ export default function MainContentGroupDetail() {
                                                                 person_remove{" "}
                                                             </i>
                                                             <span>Unfollow</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                     <li>
-                                                        <a
+                                                        <Link
                                                             className="droplist d-flex align-items-center gap-2"
                                                             href="#"
                                                         >
@@ -133,7 +134,7 @@ export default function MainContentGroupDetail() {
                                                                 hide_source{" "}
                                                             </i>
                                                             <span>Hide</span>
-                                                        </a>
+                                                        </Link>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -264,13 +265,13 @@ export default function MainContentGroupDetail() {
                                         <div className="col-xxl-8 col-xl-8 col-lg-12 d-flex flex-column gap-7">
                                             <div className="share-post d-flex gap-3 gap-sm-5 p-3 p-sm-5">
                                                 <div className="profile-box">
-                                                    <a href="#">
+                                                    <Link href="#">
                                                         <img
                                                             src="assets/images/add-post-avatar.png"
                                                             className="max-un"
                                                             alt="icon"
                                                         />
-                                                    </a>
+                                                    </Link>
                                                 </div>
                                                 <form action="#" className="w-100 position-relative">
                                                     <textarea
@@ -339,7 +340,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="info-area">
                                                                     <h6 className="m-0">
-                                                                        <a href="public-profile-post.html">Lori Cortez</a>
+                                                                        <Link href="/publicprofilpost">Lori Cortez</Link>
                                                                     </h6>
                                                                     <span className="mdtxt status">Active</span>
                                                                 </div>
@@ -358,7 +359,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -367,10 +368,10 @@ export default function MainContentGroupDetail() {
                                                                                 bookmark_add{" "}
                                                                             </i>
                                                                             <span>Saved Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -379,10 +380,10 @@ export default function MainContentGroupDetail() {
                                                                                 person_remove{" "}
                                                                             </i>
                                                                             <span>Unfollow</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -391,10 +392,10 @@ export default function MainContentGroupDetail() {
                                                                                 hide_source{" "}
                                                                             </i>
                                                                             <span>Hide Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -403,10 +404,10 @@ export default function MainContentGroupDetail() {
                                                                                 lock{" "}
                                                                             </i>
                                                                             <span>Block</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -415,7 +416,7 @@ export default function MainContentGroupDetail() {
                                                                                 flag{" "}
                                                                             </i>
                                                                             <span>Report Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -483,13 +484,13 @@ export default function MainContentGroupDetail() {
                                                     <form action="#">
                                                         <div className="d-flex mt-5 gap-3">
                                                             <div className="profile-box d-none d-xxl-block">
-                                                                <a href="#">
+                                                                <Link href="#">
                                                                     <img
                                                                         src="assets/images/add-post-avatar.png"
                                                                         className="max-un"
                                                                         alt="icon"
                                                                     />
-                                                                </a>
+                                                                </Link>
                                                             </div>
                                                             <div className="form-content input-area py-1 d-flex gap-2 align-items-center w-100">
                                                                 <input placeholder="Write a comment.." />
@@ -548,7 +549,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="info-area">
                                                                     <h6 className="m-0">
-                                                                        <a href="public-profile-post.html">Lori Cortez</a>
+                                                                        <Link href="/publicprofilpost">Lori Cortez</Link>
                                                                     </h6>
                                                                     <span className="mdtxt status">Active</span>
                                                                 </div>
@@ -567,7 +568,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -576,10 +577,10 @@ export default function MainContentGroupDetail() {
                                                                                 bookmark_add{" "}
                                                                             </i>
                                                                             <span>Saved Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -588,10 +589,10 @@ export default function MainContentGroupDetail() {
                                                                                 person_remove{" "}
                                                                             </i>
                                                                             <span>Unfollow</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -600,10 +601,10 @@ export default function MainContentGroupDetail() {
                                                                                 hide_source{" "}
                                                                             </i>
                                                                             <span>Hide Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -612,10 +613,10 @@ export default function MainContentGroupDetail() {
                                                                                 lock{" "}
                                                                             </i>
                                                                             <span>Block</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -624,7 +625,7 @@ export default function MainContentGroupDetail() {
                                                                                 flag{" "}
                                                                             </i>
                                                                             <span>Report Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -694,13 +695,13 @@ export default function MainContentGroupDetail() {
                                                     <form action="#">
                                                         <div className="d-flex mt-5 gap-3">
                                                             <div className="profile-box d-none d-xxl-block">
-                                                                <a href="#">
+                                                                <Link href="#">
                                                                     <img
                                                                         src="assets/images/add-post-avatar.png"
                                                                         className="max-un"
                                                                         alt="icon"
                                                                     />
-                                                                </a>
+                                                                </Link>
                                                             </div>
                                                             <div className="form-content input-area py-1 d-flex gap-2 align-items-center w-100">
                                                                 <input placeholder="Write a comment.." />
@@ -759,9 +760,9 @@ export default function MainContentGroupDetail() {
                                                                     <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                                                                         <div className="title-area">
                                                                             <h6 className="m-0 mb-3">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Lori Cortez
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt">
                                                                                 The only way to solve the problem is to code
@@ -782,7 +783,7 @@ export default function MainContentGroupDetail() {
                                                                             </button>
                                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                                 <li>
-                                                                                    <a
+                                                                                    <Link
                                                                                         className="droplist d-flex align-items-center gap-2"
                                                                                         href="#"
                                                                                     >
@@ -791,10 +792,10 @@ export default function MainContentGroupDetail() {
                                                                                             hide_source{" "}
                                                                                         </i>
                                                                                         <span>Hide Comments</span>
-                                                                                    </a>
+                                                                                    </Link>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a
+                                                                                    <Link
                                                                                         className="droplist d-flex align-items-center gap-2"
                                                                                         href="#"
                                                                                     >
@@ -803,7 +804,7 @@ export default function MainContentGroupDetail() {
                                                                                             flag{" "}
                                                                                         </i>
                                                                                         <span>Report Comments</span>
-                                                                                    </a>
+                                                                                    </Link>
                                                                                 </li>
                                                                             </ul>
                                                                         </div>
@@ -850,7 +851,7 @@ export default function MainContentGroupDetail() {
                                                                         <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                                                                             <div className="title-area">
                                                                                 <h6 className="m-0 mb-3">
-                                                                                    <a href="public-profile-post.html">Alex</a>
+                                                                                    <Link href="/publicprofilpost">Alex</Link>
                                                                                 </h6>
                                                                                 <p className="mdtxt">
                                                                                     The only way to solve the
@@ -870,7 +871,7 @@ export default function MainContentGroupDetail() {
                                                                                 </button>
                                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                                     <li>
-                                                                                        <a
+                                                                                        <Link
                                                                                             className="droplist d-flex align-items-center gap-2"
                                                                                             href="#"
                                                                                         >
@@ -879,10 +880,10 @@ export default function MainContentGroupDetail() {
                                                                                                 hide_source{" "}
                                                                                             </i>
                                                                                             <span>Hide Comments</span>
-                                                                                        </a>
+                                                                                        </Link>
                                                                                     </li>
                                                                                     <li>
-                                                                                        <a
+                                                                                        <Link
                                                                                             className="droplist d-flex align-items-center gap-2"
                                                                                             href="#"
                                                                                         >
@@ -891,7 +892,7 @@ export default function MainContentGroupDetail() {
                                                                                                 flag{" "}
                                                                                             </i>
                                                                                             <span>Report Comments</span>
-                                                                                        </a>
+                                                                                        </Link>
                                                                                     </li>
                                                                                 </ul>
                                                                             </div>
@@ -942,7 +943,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="info-area">
                                                                     <h6 className="m-0">
-                                                                        <a href="public-profile-post.html">Loprayos</a>
+                                                                        <Link href="/publicprofilpost">Loprayos</Link>
                                                                     </h6>
                                                                     <span className="mdtxt status">20m Ago</span>
                                                                 </div>
@@ -961,7 +962,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -970,10 +971,10 @@ export default function MainContentGroupDetail() {
                                                                                 bookmark_add{" "}
                                                                             </i>
                                                                             <span>Saved Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -982,10 +983,10 @@ export default function MainContentGroupDetail() {
                                                                                 person_remove{" "}
                                                                             </i>
                                                                             <span>Unfollow</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -994,10 +995,10 @@ export default function MainContentGroupDetail() {
                                                                                 hide_source{" "}
                                                                             </i>
                                                                             <span>Hide Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1006,10 +1007,10 @@ export default function MainContentGroupDetail() {
                                                                                 lock{" "}
                                                                             </i>
                                                                             <span>Block</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1018,7 +1019,7 @@ export default function MainContentGroupDetail() {
                                                                                 flag{" "}
                                                                             </i>
                                                                             <span>Report Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -1081,13 +1082,13 @@ export default function MainContentGroupDetail() {
                                                     <form action="#">
                                                         <div className="d-flex mt-5 gap-3">
                                                             <div className="profile-box d-none d-xxl-block">
-                                                                <a href="#">
+                                                                <Link href="#">
                                                                     <img
                                                                         src="assets/images/add-post-avatar.png"
                                                                         className="max-un"
                                                                         alt="icon"
                                                                     />
-                                                                </a>
+                                                                </Link>
                                                             </div>
                                                             <div className="form-content input-area py-1 d-flex gap-2 align-items-center w-100">
                                                                 <input placeholder="Write a comment.." />
@@ -1146,9 +1147,9 @@ export default function MainContentGroupDetail() {
                                                                     <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                                                                         <div className="title-area">
                                                                             <h6 className="m-0 mb-3">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Lori Cortez
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt">
                                                                                 The only way to solve the problem is to code
@@ -1169,7 +1170,7 @@ export default function MainContentGroupDetail() {
                                                                             </button>
                                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                                 <li>
-                                                                                    <a
+                                                                                    <Link
                                                                                         className="droplist d-flex align-items-center gap-2"
                                                                                         href="#"
                                                                                     >
@@ -1178,10 +1179,10 @@ export default function MainContentGroupDetail() {
                                                                                             hide_source{" "}
                                                                                         </i>
                                                                                         <span>Hide Comments</span>
-                                                                                    </a>
+                                                                                    </Link>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a
+                                                                                    <Link
                                                                                         className="droplist d-flex align-items-center gap-2"
                                                                                         href="#"
                                                                                     >
@@ -1190,7 +1191,7 @@ export default function MainContentGroupDetail() {
                                                                                             flag{" "}
                                                                                         </i>
                                                                                         <span>Report Comments</span>
-                                                                                    </a>
+                                                                                    </Link>
                                                                                 </li>
                                                                             </ul>
                                                                         </div>
@@ -1237,7 +1238,7 @@ export default function MainContentGroupDetail() {
                                                                         <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                                                                             <div className="title-area">
                                                                                 <h6 className="m-0 mb-3">
-                                                                                    <a href="public-profile-post.html">Alexa</a>
+                                                                                    <Link href="/publicprofilpost">Alexa</Link>
                                                                                 </h6>
                                                                                 <p className="mdtxt">
                                                                                     The only way to solve the
@@ -1257,7 +1258,7 @@ export default function MainContentGroupDetail() {
                                                                                 </button>
                                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                                     <li>
-                                                                                        <a
+                                                                                        <Link
                                                                                             className="droplist d-flex align-items-center gap-2"
                                                                                             href="#"
                                                                                         >
@@ -1266,10 +1267,10 @@ export default function MainContentGroupDetail() {
                                                                                                 hide_source{" "}
                                                                                             </i>
                                                                                             <span>Hide Comments</span>
-                                                                                        </a>
+                                                                                        </Link>
                                                                                     </li>
                                                                                     <li>
-                                                                                        <a
+                                                                                        <Link
                                                                                             className="droplist d-flex align-items-center gap-2"
                                                                                             href="#"
                                                                                         >
@@ -1278,7 +1279,7 @@ export default function MainContentGroupDetail() {
                                                                                                 flag{" "}
                                                                                             </i>
                                                                                             <span>Report Comments</span>
-                                                                                        </a>
+                                                                                        </Link>
                                                                                     </li>
                                                                                 </ul>
                                                                             </div>
@@ -1326,9 +1327,9 @@ export default function MainContentGroupDetail() {
                                                                         <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                                                                             <div className="title-area">
                                                                                 <h6 className="m-0 mb-3">
-                                                                                    <a href="public-profile-post.html">
+                                                                                    <Link href="/publicprofilpost">
                                                                                         Haplika
-                                                                                    </a>
+                                                                                    </Link>
                                                                                 </h6>
                                                                                 <p className="mdtxt">
                                                                                     The only way to solve the
@@ -1348,7 +1349,7 @@ export default function MainContentGroupDetail() {
                                                                                 </button>
                                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                                     <li>
-                                                                                        <a
+                                                                                        <Link
                                                                                             className="droplist d-flex align-items-center gap-2"
                                                                                             href="#"
                                                                                         >
@@ -1357,10 +1358,10 @@ export default function MainContentGroupDetail() {
                                                                                                 hide_source{" "}
                                                                                             </i>
                                                                                             <span>Hide Comments</span>
-                                                                                        </a>
+                                                                                        </Link>
                                                                                     </li>
                                                                                     <li>
-                                                                                        <a
+                                                                                        <Link
                                                                                             className="droplist d-flex align-items-center gap-2"
                                                                                             href="#"
                                                                                         >
@@ -1369,7 +1370,7 @@ export default function MainContentGroupDetail() {
                                                                                                 flag{" "}
                                                                                             </i>
                                                                                             <span>Report Comments</span>
-                                                                                        </a>
+                                                                                        </Link>
                                                                                     </li>
                                                                                 </ul>
                                                                             </div>
@@ -1420,7 +1421,7 @@ export default function MainContentGroupDetail() {
                                                                     <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                                                                         <div className="title-area">
                                                                             <h6 className="m-0 mb-3">
-                                                                                <a href="public-profile-post.html">Marlio</a>
+                                                                                <Link href="/publicprofilpost">Marlio</Link>
                                                                             </h6>
                                                                             <div className="post-img">
                                                                                 <img
@@ -1443,7 +1444,7 @@ export default function MainContentGroupDetail() {
                                                                             </button>
                                                                             <ul className="dropdown-menu p-4 pt-2">
                                                                                 <li>
-                                                                                    <a
+                                                                                    <Link
                                                                                         className="droplist d-flex align-items-center gap-2"
                                                                                         href="#"
                                                                                     >
@@ -1452,10 +1453,10 @@ export default function MainContentGroupDetail() {
                                                                                             hide_source{" "}
                                                                                         </i>
                                                                                         <span>Hide Comments</span>
-                                                                                    </a>
+                                                                                    </Link>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a
+                                                                                    <Link
                                                                                         className="droplist d-flex align-items-center gap-2"
                                                                                         href="#"
                                                                                     >
@@ -1464,7 +1465,7 @@ export default function MainContentGroupDetail() {
                                                                                             flag{" "}
                                                                                         </i>
                                                                                         <span>Report Comments</span>
-                                                                                    </a>
+                                                                                    </Link>
                                                                                 </li>
                                                                             </ul>
                                                                         </div>
@@ -1514,7 +1515,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="info-area">
                                                                     <h6 className="m-0">
-                                                                        <a href="public-profile-post.html">Lori Cortez</a>
+                                                                        <Link href="/publicprofilpost">Lori Cortez</Link>
                                                                     </h6>
                                                                     <span className="mdtxt status">Active</span>
                                                                 </div>
@@ -1533,7 +1534,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1542,10 +1543,10 @@ export default function MainContentGroupDetail() {
                                                                                 bookmark_add{" "}
                                                                             </i>
                                                                             <span>Saved Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1554,10 +1555,10 @@ export default function MainContentGroupDetail() {
                                                                                 person_remove{" "}
                                                                             </i>
                                                                             <span>Unfollow</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1566,10 +1567,10 @@ export default function MainContentGroupDetail() {
                                                                                 hide_source{" "}
                                                                             </i>
                                                                             <span>Hide Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1578,10 +1579,10 @@ export default function MainContentGroupDetail() {
                                                                                 lock{" "}
                                                                             </i>
                                                                             <span>Block</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1590,7 +1591,7 @@ export default function MainContentGroupDetail() {
                                                                                 flag{" "}
                                                                             </i>
                                                                             <span>Report Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -1598,8 +1599,8 @@ export default function MainContentGroupDetail() {
                                                         <div className="py-4">
                                                             <p className="description">My Travel Video</p>
                                                             <p className="hastag d-flex gap-2">
-                                                                <a href="#">#Viral</a>
-                                                                <a href="#">#travel</a>
+                                                                <Link href="#">#Viral</Link>
+                                                                <Link href="#">#travel</Link>
                                                             </p>
                                                         </div>
                                                         <div className="post-img video-item">
@@ -1656,13 +1657,13 @@ export default function MainContentGroupDetail() {
                                                     <form action="#">
                                                         <div className="d-flex mt-5 gap-3">
                                                             <div className="profile-box d-none d-xxl-block">
-                                                                <a href="#">
+                                                                <Link href="#">
                                                                     <img
                                                                         src="assets/images/add-post-avatar.png"
                                                                         className="max-un"
                                                                         alt="icon"
                                                                     />
-                                                                </a>
+                                                                </Link>
                                                             </div>
                                                             <div className="form-content input-area py-1 d-flex gap-2 align-items-center w-100">
                                                                 <input placeholder="Write a comment.." />
@@ -1721,7 +1722,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="info-area">
                                                                     <h6 className="m-0">
-                                                                        <a href="public-profile-post.html">Lori Cortez</a>
+                                                                        <Link href="/publicprofilpost">Lori Cortez</Link>
                                                                     </h6>
                                                                     <span className="mdtxt status">Active</span>
                                                                 </div>
@@ -1740,7 +1741,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1749,10 +1750,10 @@ export default function MainContentGroupDetail() {
                                                                                 bookmark_add{" "}
                                                                             </i>
                                                                             <span>Saved Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1761,10 +1762,10 @@ export default function MainContentGroupDetail() {
                                                                                 person_remove{" "}
                                                                             </i>
                                                                             <span>Unfollow</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1773,10 +1774,10 @@ export default function MainContentGroupDetail() {
                                                                                 hide_source{" "}
                                                                             </i>
                                                                             <span>Hide Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1785,10 +1786,10 @@ export default function MainContentGroupDetail() {
                                                                                 lock{" "}
                                                                             </i>
                                                                             <span>Block</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -1797,7 +1798,7 @@ export default function MainContentGroupDetail() {
                                                                                 flag{" "}
                                                                             </i>
                                                                             <span>Report Post</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -1865,13 +1866,13 @@ export default function MainContentGroupDetail() {
                                                     <form action="#">
                                                         <div className="d-flex mt-5 gap-3">
                                                             <div className="profile-box d-none d-xxl-block">
-                                                                <a href="#">
+                                                                <Link href="#">
                                                                     <img
                                                                         src="assets/images/add-post-avatar.png"
                                                                         className="max-un"
                                                                         alt="icon"
                                                                     />
-                                                                </a>
+                                                                </Link>
                                                             </div>
                                                             <div className="form-content input-area py-1 d-flex gap-2 align-items-center w-100">
                                                                 <input placeholder="Write a comment.." />
@@ -2002,7 +2003,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2011,10 +2012,10 @@ export default function MainContentGroupDetail() {
                                                                                 public{" "}
                                                                             </i>
                                                                             <span>Public</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2023,10 +2024,10 @@ export default function MainContentGroupDetail() {
                                                                                 person{" "}
                                                                             </i>
                                                                             <span>Only me</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2035,7 +2036,7 @@ export default function MainContentGroupDetail() {
                                                                                 share{" "}
                                                                             </i>
                                                                             <span>Share</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2053,7 +2054,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2062,10 +2063,10 @@ export default function MainContentGroupDetail() {
                                                                                 edit{" "}
                                                                             </i>
                                                                             <span>Edit</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2074,7 +2075,7 @@ export default function MainContentGroupDetail() {
                                                                                 delete{" "}
                                                                             </i>
                                                                             <span>Delete</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2103,7 +2104,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2112,10 +2113,10 @@ export default function MainContentGroupDetail() {
                                                                                 public{" "}
                                                                             </i>
                                                                             <span>Public</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2124,10 +2125,10 @@ export default function MainContentGroupDetail() {
                                                                                 person{" "}
                                                                             </i>
                                                                             <span>Only me</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2136,7 +2137,7 @@ export default function MainContentGroupDetail() {
                                                                                 share{" "}
                                                                             </i>
                                                                             <span>Share</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2154,7 +2155,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2163,10 +2164,10 @@ export default function MainContentGroupDetail() {
                                                                                 edit{" "}
                                                                             </i>
                                                                             <span>Edit</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2175,7 +2176,7 @@ export default function MainContentGroupDetail() {
                                                                                 delete{" "}
                                                                             </i>
                                                                             <span>Delete</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2188,13 +2189,13 @@ export default function MainContentGroupDetail() {
                                                                 flag{" "}
                                                             </i>
                                                             <span className="mdtxt link">
-                                                                <a
+                                                                <Link
                                                                     href="/cdn-cgi/l/email-protection"
                                                                     className="__cf_email__"
                                                                     data-cfemail="fd89988e89bd909c9491d39e9290"
                                                                 >
                                                                     [email&nbsp;protected]
-                                                                </a>
+                                                                </Link>
                                                             </span>
                                                         </div>
                                                         <div className="input-item d-center text-start">
@@ -2212,7 +2213,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2221,10 +2222,10 @@ export default function MainContentGroupDetail() {
                                                                                 public{" "}
                                                                             </i>
                                                                             <span>Public</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2233,10 +2234,10 @@ export default function MainContentGroupDetail() {
                                                                                 person{" "}
                                                                             </i>
                                                                             <span>Only me</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2245,7 +2246,7 @@ export default function MainContentGroupDetail() {
                                                                                 share{" "}
                                                                             </i>
                                                                             <span>Share</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2263,7 +2264,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2272,10 +2273,10 @@ export default function MainContentGroupDetail() {
                                                                                 edit{" "}
                                                                             </i>
                                                                             <span>Edit</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2284,7 +2285,7 @@ export default function MainContentGroupDetail() {
                                                                                 delete{" "}
                                                                             </i>
                                                                             <span>Delete</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2313,7 +2314,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2322,10 +2323,10 @@ export default function MainContentGroupDetail() {
                                                                                 public{" "}
                                                                             </i>
                                                                             <span>Public</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2334,10 +2335,10 @@ export default function MainContentGroupDetail() {
                                                                                 person{" "}
                                                                             </i>
                                                                             <span>Only me</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2346,7 +2347,7 @@ export default function MainContentGroupDetail() {
                                                                                 share{" "}
                                                                             </i>
                                                                             <span>Share</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2364,7 +2365,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2373,10 +2374,10 @@ export default function MainContentGroupDetail() {
                                                                                 edit{" "}
                                                                             </i>
                                                                             <span>Edit</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2385,7 +2386,7 @@ export default function MainContentGroupDetail() {
                                                                                 delete{" "}
                                                                             </i>
                                                                             <span>Delete</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2414,7 +2415,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2423,10 +2424,10 @@ export default function MainContentGroupDetail() {
                                                                                 public{" "}
                                                                             </i>
                                                                             <span>Public</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2435,10 +2436,10 @@ export default function MainContentGroupDetail() {
                                                                                 person{" "}
                                                                             </i>
                                                                             <span>Only me</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2447,7 +2448,7 @@ export default function MainContentGroupDetail() {
                                                                                 share{" "}
                                                                             </i>
                                                                             <span>Share</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2465,7 +2466,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2474,10 +2475,10 @@ export default function MainContentGroupDetail() {
                                                                                 edit{" "}
                                                                             </i>
                                                                             <span>Edit</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2486,7 +2487,7 @@ export default function MainContentGroupDetail() {
                                                                                 delete{" "}
                                                                             </i>
                                                                             <span>Delete</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2515,7 +2516,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2524,10 +2525,10 @@ export default function MainContentGroupDetail() {
                                                                                 public{" "}
                                                                             </i>
                                                                             <span>Public</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2536,10 +2537,10 @@ export default function MainContentGroupDetail() {
                                                                                 person{" "}
                                                                             </i>
                                                                             <span>Only me</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2548,7 +2549,7 @@ export default function MainContentGroupDetail() {
                                                                                 share{" "}
                                                                             </i>
                                                                             <span>Share</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2566,7 +2567,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2575,10 +2576,10 @@ export default function MainContentGroupDetail() {
                                                                                 edit{" "}
                                                                             </i>
                                                                             <span>Edit</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2587,7 +2588,7 @@ export default function MainContentGroupDetail() {
                                                                                 delete{" "}
                                                                             </i>
                                                                             <span>Delete</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2616,7 +2617,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2625,10 +2626,10 @@ export default function MainContentGroupDetail() {
                                                                                 public{" "}
                                                                             </i>
                                                                             <span>Public</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2637,10 +2638,10 @@ export default function MainContentGroupDetail() {
                                                                                 person{" "}
                                                                             </i>
                                                                             <span>Only me</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2649,7 +2650,7 @@ export default function MainContentGroupDetail() {
                                                                                 share{" "}
                                                                             </i>
                                                                             <span>Share</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2667,7 +2668,7 @@ export default function MainContentGroupDetail() {
                                                                 </button>
                                                                 <ul className="dropdown-menu p-4 pt-2">
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2676,10 +2677,10 @@ export default function MainContentGroupDetail() {
                                                                                 edit{" "}
                                                                             </i>
                                                                             <span>Edit</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                     <li>
-                                                                        <a
+                                                                        <Link
                                                                             className="droplist d-flex align-items-center gap-2"
                                                                             href="#"
                                                                         >
@@ -2688,7 +2689,7 @@ export default function MainContentGroupDetail() {
                                                                                 delete{" "}
                                                                             </i>
                                                                             <span>Delete</span>
-                                                                        </a>
+                                                                        </Link>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -2823,9 +2824,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Cameron Williamson
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -2846,7 +2847,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -2855,10 +2856,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -2867,7 +2868,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -2887,9 +2888,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Esther Howard
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -2910,7 +2911,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -2919,10 +2920,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -2931,7 +2932,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -2951,9 +2952,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Brooklyn Simmons
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -2974,7 +2975,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -2983,10 +2984,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -2995,7 +2996,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3015,9 +3016,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Courtney Henry
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3038,7 +3039,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3047,10 +3048,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3059,7 +3060,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3079,9 +3080,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Eleanor Pena
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3102,7 +3103,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3111,10 +3112,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3123,7 +3124,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3143,9 +3144,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Arlene McCoy
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3166,7 +3167,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3175,10 +3176,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3187,7 +3188,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3207,9 +3208,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Devon Lane
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3230,7 +3231,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3239,10 +3240,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3251,7 +3252,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3271,9 +3272,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Ronald Richards
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3294,7 +3295,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3303,10 +3304,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3315,7 +3316,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3335,9 +3336,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Kathryn Murphy
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3358,7 +3359,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3367,10 +3368,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3379,7 +3380,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3399,7 +3400,7 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="#">Darrell Steward</a>
+                                                                                <Link href="#">Darrell Steward</Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3420,7 +3421,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3429,10 +3430,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3441,7 +3442,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3461,9 +3462,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Guy Hawkins
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3484,7 +3485,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3493,10 +3494,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3505,7 +3506,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3525,7 +3526,7 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="#">Floyd Miles</a>
+                                                                                <Link href="#">Floyd Miles</Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3546,7 +3547,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3555,10 +3556,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3567,7 +3568,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3587,9 +3588,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Cameron Williamson
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3610,7 +3611,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3619,10 +3620,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3631,7 +3632,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3651,9 +3652,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Wade Warren
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3674,7 +3675,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3683,10 +3684,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3695,7 +3696,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3750,9 +3751,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Arlene McCoy
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3773,7 +3774,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3782,10 +3783,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3794,7 +3795,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3814,9 +3815,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Devon Lane
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3837,7 +3838,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3846,10 +3847,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3858,7 +3859,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3878,9 +3879,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Ronald Richards
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3901,7 +3902,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3910,10 +3911,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3922,7 +3923,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -3942,9 +3943,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Kathryn Murphy
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -3965,7 +3966,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3974,10 +3975,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -3986,7 +3987,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -4006,9 +4007,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Brooklyn Simmons
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -4029,7 +4030,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -4038,10 +4039,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -4050,7 +4051,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -4070,9 +4071,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Cameron Williamson
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -4093,7 +4094,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -4102,10 +4103,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -4114,7 +4115,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -4134,9 +4135,9 @@ export default function MainContentGroupDetail() {
                                                                         </div>
                                                                         <div className="info-area text-start">
                                                                             <h6 className="m-0">
-                                                                                <a href="public-profile-post.html">
+                                                                                <Link href="/publicprofilpost">
                                                                                     Wade Warren
-                                                                                </a>
+                                                                                </Link>
                                                                             </h6>
                                                                             <p className="mdtxt status">
                                                                                 10 Mutual Friends
@@ -4157,7 +4158,7 @@ export default function MainContentGroupDetail() {
                                                                         </button>
                                                                         <ul className="dropdown-menu p-4 pt-2">
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -4166,10 +4167,10 @@ export default function MainContentGroupDetail() {
                                                                                         person_remove{" "}
                                                                                     </i>
                                                                                     <span>Unfollow</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                             <li>
-                                                                                <a
+                                                                                <Link
                                                                                     className="droplist d-flex align-items-center gap-2"
                                                                                     href="#"
                                                                                 >
@@ -4178,7 +4179,7 @@ export default function MainContentGroupDetail() {
                                                                                         hide_source{" "}
                                                                                     </i>
                                                                                     <span>Hide Contact</span>
-                                                                                </a>
+                                                                                </Link>
                                                                             </li>
                                                                         </ul>
                                                                     </div>
@@ -4423,7 +4424,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="content-area text-center position-absolute d-flex align-items-center justify-content-center">
                                                                     <div className="content-box">
-                                                                        <a
+                                                                        <Link
                                                                             className="mfp-iframe popupvideo d-flex align-items-center justify-content-center"
                                                                             href="https://www.youtube.com/watch?v=Djz8Nc0Qxwk"
                                                                         >
@@ -4431,7 +4432,7 @@ export default function MainContentGroupDetail() {
                                                                                 {" "}
                                                                                 play_arrow{" "}
                                                                             </i>
-                                                                        </a>
+                                                                        </Link>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -4449,7 +4450,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="content-area text-center position-absolute d-flex align-items-center justify-content-center">
                                                                     <div className="content-box">
-                                                                        <a
+                                                                        <Link
                                                                             className="mfp-iframe popupvideo d-flex align-items-center justify-content-center"
                                                                             href="https://www.youtube.com/watch?v=Djz8Nc0Qxwk"
                                                                         >
@@ -4457,7 +4458,7 @@ export default function MainContentGroupDetail() {
                                                                                 {" "}
                                                                                 play_arrow{" "}
                                                                             </i>
-                                                                        </a>
+                                                                        </Link>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -4475,7 +4476,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="content-area text-center position-absolute d-flex align-items-center justify-content-center">
                                                                     <div className="content-box">
-                                                                        <a
+                                                                        <Link
                                                                             className="mfp-iframe popupvideo d-flex align-items-center justify-content-center"
                                                                             href="https://www.youtube.com/watch?v=Djz8Nc0Qxwk"
                                                                         >
@@ -4483,7 +4484,7 @@ export default function MainContentGroupDetail() {
                                                                                 {" "}
                                                                                 play_arrow{" "}
                                                                             </i>
-                                                                        </a>
+                                                                        </Link>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -4501,7 +4502,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="content-area text-center position-absolute d-flex align-items-center justify-content-center">
                                                                     <div className="content-box">
-                                                                        <a
+                                                                        <Link
                                                                             className="mfp-iframe popupvideo d-flex align-items-center justify-content-center"
                                                                             href="https://www.youtube.com/watch?v=Djz8Nc0Qxwk"
                                                                         >
@@ -4509,7 +4510,7 @@ export default function MainContentGroupDetail() {
                                                                                 {" "}
                                                                                 play_arrow{" "}
                                                                             </i>
-                                                                        </a>
+                                                                        </Link>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -4527,7 +4528,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="content-area text-center position-absolute d-flex align-items-center justify-content-center">
                                                                     <div className="content-box">
-                                                                        <a
+                                                                        <Link
                                                                             className="mfp-iframe popupvideo d-flex align-items-center justify-content-center"
                                                                             href="https://www.youtube.com/watch?v=Djz8Nc0Qxwk"
                                                                         >
@@ -4535,7 +4536,7 @@ export default function MainContentGroupDetail() {
                                                                                 {" "}
                                                                                 play_arrow{" "}
                                                                             </i>
-                                                                        </a>
+                                                                        </Link>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -4553,7 +4554,7 @@ export default function MainContentGroupDetail() {
                                                                 </div>
                                                                 <div className="content-area text-center position-absolute d-flex align-items-center justify-content-center">
                                                                     <div className="content-box">
-                                                                        <a
+                                                                        <Link
                                                                             className="mfp-iframe popupvideo d-flex align-items-center justify-content-center"
                                                                             href="https://www.youtube.com/watch?v=Djz8Nc0Qxwk"
                                                                         >
@@ -4561,7 +4562,7 @@ export default function MainContentGroupDetail() {
                                                                                 {" "}
                                                                                 play_arrow{" "}
                                                                             </i>
-                                                                        </a>
+                                                                        </Link>
                                                                     </div>
                                                                 </div>
                                                             </div>

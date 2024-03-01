@@ -152,7 +152,7 @@ export default function MainContent() {
                         </div>
                         <div className="info-area">
                           <h6 className="m-0">
-                            <a href="public-profile-post.html">Lori Cortez</a>
+                            <Link href="/publicprofilpost">Lori Cortez</Link>
                           </h6>
                           <span className="mdtxt status">Active</span>
                         </div>
@@ -355,7 +355,7 @@ export default function MainContent() {
                         </div>
                         <div className="info-area">
                           <h6 className="m-0">
-                            <a href="public-profile-post.html">Lori Cortez</a>
+                            <Link href="/publicprofilpost">Lori Cortez</Link>
                           </h6>
                           <span className="mdtxt status">Active</span>
                         </div>
@@ -560,7 +560,7 @@ export default function MainContent() {
                           <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                             <div className="title-area">
                               <h6 className="m-0 mb-3">
-                                <a href="public-profile-post.html">Lori Cortez</a>
+                                <Link href="/publicprofilpost">Lori Cortez</Link>
                               </h6>
                               <p className="mdtxt">
                                 The only way to solve the problem is to code for the
@@ -647,7 +647,7 @@ export default function MainContent() {
                             <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                               <div className="title-area">
                                 <h6 className="m-0 mb-3">
-                                  <a href="public-profile-post.html">Alex</a>
+                                  <Link href="/publicprofilpost">Alex</Link>
                                 </h6>
                                 <p className="mdtxt">The only way to solve the</p>
                               </div>
@@ -665,7 +665,7 @@ export default function MainContent() {
                                 </button>
                                 <ul className="dropdown-menu p-4 pt-2">
                                   <li>
-                                    <a
+                                    <Link
                                       className="droplist d-flex align-items-center gap-2"
                                       href="#"
                                     >
@@ -674,7 +674,7 @@ export default function MainContent() {
                                         hide_source{" "}
                                       </i>
                                       <span>Hide Comments</span>
-                                    </a>
+                                    </Link>
                                   </li>
                                   <li>
                                     <a
@@ -735,7 +735,7 @@ export default function MainContent() {
                         </div>
                         <div className="info-area">
                           <h6 className="m-0">
-                            <a href="public-profile-post.html">Loprayos</a>
+                            <Link href="/publicprofilpost">Loprayos</Link>
                           </h6>
                           <span className="mdtxt status">20m Ago</span>
                         </div>
@@ -754,7 +754,7 @@ export default function MainContent() {
                         </button>
                         <ul className="dropdown-menu p-4 pt-2">
                           <li>
-                            <a
+                            <Link
                               className="droplist d-flex align-items-center gap-2"
                               href="#"
                             >
@@ -763,7 +763,7 @@ export default function MainContent() {
                                 bookmark_add{" "}
                               </i>
                               <span>Saved Post</span>
-                            </a>
+                            </Link>
                           </li>
                           <li>
                             <a
@@ -933,7 +933,7 @@ export default function MainContent() {
                           <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                             <div className="title-area">
                               <h6 className="m-0 mb-3">
-                                <a href="public-profile-post.html">Lori Cortez</a>
+                                <Link href="/publicprofilpost">Lori Cortez</Link>
                               </h6>
                               <p className="mdtxt">
                                 The only way to solve the problem is to code for the
@@ -1020,7 +1020,7 @@ export default function MainContent() {
                             <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                               <div className="title-area">
                                 <h6 className="m-0 mb-3">
-                                  <a href="public-profile-post.html">Alexa</a>
+                                  <Link href="/publicprofilpost">Alexa</Link>
                                 </h6>
                                 <p className="mdtxt">The only way to solve the</p>
                               </div>
@@ -1796,12 +1796,12 @@ export default function MainContent() {
                             </div>
                             <div className="info-area">
                               <h6 className="m-0">
-                                <a
-                                  href="/publicprofilepost"
+                                <Link
+                                  href="/publicprofilpost"
                                   className="mdtxt"
                                 >
                                   Darrell Steward
-                                </a>
+                                </Link>
                               </h6>
                             </div>
                           </div>
@@ -1976,12 +1976,12 @@ export default function MainContent() {
                             </div>
                             <div className="info-area">
                               <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
+                                <Link
+                                  href="/publicprofilpost"
                                   className="mdtxt"
                                 >
                                   Devon Lane
-                                </a>
+                                </Link>
                               </h6>
                             </div>
                           </div>
@@ -2096,12 +2096,12 @@ export default function MainContent() {
                             </div>
                             <div className="info-area">
                               <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
+                                <Link
+                                  href="/publicprofilpost"
                                   className="mdtxt"
                                 >
                                   Jerome Bell
-                                </a>
+                                </Link>
                               </h6>
                             </div>
                           </div>
@@ -2156,12 +2156,12 @@ export default function MainContent() {
                             </div>
                             <div className="info-area">
                               <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
+                                <Link
+                                  href="publicprofilpost"
                                   className="mdtxt"
                                 >
                                   Guy Hawkins
-                                </a>
+                                </Link>
                               </h6>
                             </div>
                           </div>
