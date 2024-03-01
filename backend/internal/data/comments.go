@@ -23,7 +23,7 @@ type CommentModel struct {
 	DB *sql.DB
 }
 
-func (p CommentModel) Insert(comment *Comment) error {
+func (c CommentModel) Insert(comment *Comment) error {
 	query := `
 		INSERT INTO comments (content,image_url,user_id, post_id) 
 		VALUES (?,?,?,?) 
@@ -32,7 +32,7 @@ func (p CommentModel) Insert(comment *Comment) error {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	return p.DB.QueryRowContext(ctx, query, args...).Scan(&comment.ID, &comment.CreatedAt)
+	return c.DB.QueryRowContext(ctx, query, args...).Scan(&comment.ID, &comment.CreatedAt)
 }
 func (c CommentModel) GetPostComments(idPost int) ([]Comment, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)

@@ -11,7 +11,7 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 	var input struct {
 		Content  string `json:"content"`
 		ImageURL string `json:"image"`
-		IdPost   int    `json:"post-id"`
+		IDPost   int    `json:"post-id"`
 	}
 	err := app.readJSON(w, r, &input)
 	if err != nil {
@@ -19,7 +19,7 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 	user := app.contextGetUser(r)
-	exist, err := app.models.Posts.Exist(input.IdPost)
+	exist, err := app.models.Posts.Exist(input.IDPost)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
@@ -31,7 +31,7 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 	comment := &data.Comment{
 		Content:         input.Content,
 		ImageURL:        input.ImageURL,
-		PostID:          int64(input.IdPost),
+		PostID:          int64(input.IDPost),
 		AuthorID:        user.ID,
 		AuthorFirstName: user.FirstName,
 		AuthorLastName:  user.LastName,
@@ -47,20 +47,18 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-
 	err = app.writeJSON(w, http.StatusCreated, envelope{"comment": comment}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
 }
-
 func (app *application) listCommentHandler(w http.ResponseWriter, r *http.Request) {
-	id_post, err := strconv.Atoi(r.URL.Query().Get("post-id"))
+	idPost, err := strconv.Atoi(r.URL.Query().Get("id-post"))
 	if err != nil {
 		app.badRequestResponse(w, r, err)
 		return
 	}
-	exist, err := app.models.Posts.Exist(id_post)
+	exist, err := app.models.Posts.Exist(idPost)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
@@ -68,7 +66,7 @@ func (app *application) listCommentHandler(w http.ResponseWriter, r *http.Reques
 	if !exist {
 		app.notFoundResponse(w, r)
 	}
-	comments, err := app.models.Comments.GetPostComments(id_post)
+	comments, err := app.models.Comments.GetPostComments(idPost)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return

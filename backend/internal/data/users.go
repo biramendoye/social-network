@@ -213,7 +213,6 @@ func (u UserModel) ListUsers() ([]*User, error) {
 		err := rows.Scan(
 			&user.ID,
 			&user.Email,
-			&user.Password,
 			&user.FirstName,
 			&user.LastName,
 			&user.DateOfBirth,
