@@ -8,6 +8,7 @@ import "@/styles/css/plugins/slick.css"
 
 import '../styles/globals.css'; 
 import '../styles/Signup.css';
+import '../styles/Signin.css';
 
 
 export default function App({ Component, pageProps }) {
