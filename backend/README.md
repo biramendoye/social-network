@@ -2,7 +2,7 @@
 
 ```bash
 # new post
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer token_here" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
+ curl -X POST -H "Authorization: Bearer 5N4WC54E5JGHNMKF6AHOX46NFU" -F 'image=@../python.jpg' -F 'content=Ceci est un test' -F 'status=private' localhost:11111/posts/create
 
 # list all posts
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/posts/list?page=1'
