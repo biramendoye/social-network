@@ -1,6 +1,7 @@
 // pages/signin/index.js
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 
 export default function Signin() {
   const [error, setError] = useState([]);
@@ -78,6 +79,7 @@ export default function Signin() {
           />
           <button type="submit">Login</button>
         </form>
+        <p className="signup-link">Don't have an account? <Link href="/signup">Sign up here</Link>.</p>
       </div>
     </>
   );

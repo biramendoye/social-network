@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import Link from 'next/link';
+
 
 export default function Signup() {
   const [formData, setFormData] = useState({
@@ -49,8 +51,7 @@ export default function Signup() {
       if (response.ok) {
         const data = await response.json();
         console.log('Registered:', data.user);
-        // Optionally redirect to signin page after successful registration
-        // window.location.href = '/signin';
+         window.location.href = '/signin';
       } else {
         const errorResponse = await response.json();
         console.error('Registration failed:', errorResponse);
@@ -132,6 +133,8 @@ export default function Signup() {
         />
         <button type="submit">Sign Up</button>
       </form>
+      <p className="signup-link">Already have an account? <Link href="/signup">Sign in here</Link>.</p>
+
     </div>
   );
 }
