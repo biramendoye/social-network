@@ -3,7 +3,6 @@ package data
 import (
 	"context"
 	"database/sql"
-	"fmt"
 	"log"
 	"social-network/internal/validator"
 	"time"
@@ -32,6 +31,8 @@ func (likeModel LikeModel) Insert(like *Like) error {
 
 	return likeModel.DB.QueryRowContext(ctx, query, args...).Scan(&like.LikedAt)
 }
+
+// Get all users that liked a post
 func (c LikeModel) GetPostLikes(idPost int) ([]Like, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
@@ -71,8 +72,10 @@ func (likeModel LikeModel) IsLiked(post_id, user_id int) (Like, error) {
 				users.firstname || ' ' || users.lastname AS full_name
 			FROM likes INNER JOIN users ON likes.user_id=users.id
 			WHERE post_id=? AND user_id = ? `
+
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
+
 	var like Like
 	err := likeModel.DB.QueryRowContext(ctx, query, post_id, user_id).Scan(
 		&like.PostID,
@@ -80,7 +83,6 @@ func (likeModel LikeModel) IsLiked(post_id, user_id int) (Like, error) {
 		&like.AuthorID,
 		&like.AuthorName)
 	if err != nil {
-		fmt.Println("==============",err)
 		return Like{}, err
 	}
 	return like, nil

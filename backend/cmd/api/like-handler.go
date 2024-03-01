@@ -3,7 +3,6 @@ package main
 import (
 	"database/sql"
 	"errors"
-	"fmt"
 	"net/http"
 	"strconv"
 )
@@ -22,13 +21,13 @@ func (app *application) LikePostHandler(w http.ResponseWriter, r *http.Request) 
 	if !exist {
 		app.notFoundResponse(w, r)
 	}
+
 	user := app.contextGetUser(r)
 	like, err := app.models.Likes.IsLiked(post_id, int(user.ID))
 	//Pour ajouter un like
 	if err != nil {
 		if !errors.Is(err, sql.ErrNoRows) {
 			app.serverErrorResponse(w, r, err)
-			fmt.Println("------------")
 			return
 		}
 		like.PostID = int64(post_id)
@@ -38,7 +37,6 @@ func (app *application) LikePostHandler(w http.ResponseWriter, r *http.Request) 
 		like.Liked = true
 		err = app.models.Likes.Insert(&like)
 		if err != nil {
-			fmt.Println("++++++++++++")
 			app.serverErrorResponse(w, r, err)
 			return
 		}
