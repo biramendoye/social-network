@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 export default function Signin() {
   const [error, setError] = useState([]);
@@ -26,15 +27,12 @@ export default function Signin() {
   
       if (response.ok) {
         const responseData = await response.json();
-        console.log('Server response:', responseData); // Log the full response
+        console.log('Server response:', responseData); 
         
-        const token = responseData.token; // Assuming the token is returned directly under 'token' key
-        console.log('connected:', token);
+        const token = responseData.authentication_token.token;      
         
-        // Save token to local storage
         localStorage.setItem('token', token);
         
-        // Redirect to homepage after successful login
         window.location.href = '/';
       } else {
         const errorResponse = await response.json();
