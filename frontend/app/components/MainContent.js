@@ -1375,7 +1375,7 @@ export default function MainContent() {
                     </div>
                     <div className="post-img video-item">
                       <div className="plyr__video-embed player">
-                        <iframe src="https://www.youtube.com/embed/LXb3EKWsInQ" />
+                        {/* <iframe src="https://www.youtube.com/embed/LXb3EKWsInQ" /> */}
                       </div>
                     </div>
                   </div>
