@@ -47,13 +47,11 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-
 	err = app.writeJSON(w, http.StatusCreated, envelope{"comment": comment}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
 }
-
 func (app *application) listCommentHandler(w http.ResponseWriter, r *http.Request) {
 	idPost, err := strconv.Atoi(r.URL.Query().Get("id-post"))
 	if err != nil {

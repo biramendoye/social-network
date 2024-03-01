@@ -20,12 +20,20 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/comments/create", Chain(app.addCommentHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/comments/list", Chain(app.listCommentHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
+	//Likes
+	router.HandleFunc("/likes", Chain(app.LikePostHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/likes/list", Chain(app.ListLikeHandler, app.MustAuth(), app.Method(http.MethodGet)))
+
 	// FOLLOWERS
 	router.HandleFunc("/followers", Chain(app.requestFriendshipHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/followers/status", Chain(app.updateFollowingStatusHandler, app.MustAuth(), app.Method(http.MethodPut)))
 	router.HandleFunc("/followers/list", Chain(app.ListFollowersHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/followers/list/followees", Chain(app.ListFolloweesHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/followers/unfollow", Chain(app.UnFollowHandler, app.MustAuth(), app.Method(http.MethodPost)))
+
+	// images files
+	fileServer := http.FileServer(http.Dir(app.config.imagesFolder))
+	router.Handle("/static/", http.StripPrefix("/static", fileServer))
 
 	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.EnableCORS(), app.Authenticate())
 }

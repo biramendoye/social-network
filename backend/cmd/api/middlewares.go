@@ -114,18 +114,16 @@ func (app *application) MustAuth() Middleware {
 func (app *application) EnableCORS() Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Add("Vary", "Access-Control-Request-Method")
 			w.Header().Set("Access-Control-Allow-Origin", "*")
 
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-
-			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
-
-			w.Header().Set("Access-Control-Allow-Credentials", "true")
-
-			if r.Method == "OPTIONS" {
+			if r.Method == http.MethodOptions && r.Header.Get("Access-Control-Request-Method") != "" {
+				w.Header().Set("Access-Control-Allow-Methods", "OPTIONS, PUT, PATCH, DELETE")
+				w.Header().Set("Access-Control-Allow-Headers", "Authorization, Content-Type")
 				w.WriteHeader(http.StatusOK)
 				return
 			}
+
 			next(w, r)
 		}
 	}

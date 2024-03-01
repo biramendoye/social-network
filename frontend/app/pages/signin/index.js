@@ -139,8 +139,8 @@ export default function Signin() {
           boxShadow: "0 0 10px rgba(0, 0, 0, 0.1)"
         }}
       >
-        <h2 style={{ textAlign: "center" }}>Sign Up</h2>
-        <form  method="POST">
+        <h2 style={{ textAlign: "center" }}>Sign in</h2>
+        <form  onSubmit={loginSubmit} method="POST" encType="multipart/form-data">
     <input
       type="email"
       name="email"
