@@ -8,7 +8,7 @@ export default function Header(){
     <nav className="navbar navbar-expand-lg p-0">
       <div className="container-fluid">
         <nav className="navbar w-100 navbar-expand-lg justify-content-betweenm">
-          <a href="index.html" className="navbar-brand">
+          <a href="/profilabout" className="navbar-brand">
             <Image src={image1} className="logo" alt="logo" />
           </a>
           <button className="button search-active d-block d-md-none">
@@ -29,7 +29,7 @@ export default function Header(){
           </div>
           <ul className="navbar-nav feed flex-row gap-xl-20 gap-lg-10 gap-sm-7 gap-1 py-4 py-lg-0 m-lg-auto ms-auto ms-aut align-self-center">
             <li>
-              <a href="index-2.html" className="nav-icon home active">
+              <a href="/" className="nav-icon home active">
                 <i className="mat-icon fs-xxl material-symbols-outlined mat-icon">
                   home
                 </i>
@@ -43,14 +43,14 @@ export default function Header(){
               </a>
             </li> */}
             <li>
-              <a href="group.html" className="nav-icon">
+              <a href="./group" className="nav-icon">
                 <i className="mat-icon fs-xxl material-symbols-outlined mat-icon">
                   group
                 </i>
               </a>
             </li>
             {/* <li>
-              <a href="videos.html" className="nav-icon">
+              <a ./href="deos" className="nav-icon">
                 <i className="mat-icon fs-xxl material-symbols-outlined mat-icon">
                   smart_display
                 </i>
@@ -71,7 +71,7 @@ export default function Header(){
                 <h5 className="mb-8">Messages</h5>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-chat.html"
+                    href="./profilchat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -94,7 +94,7 @@ export default function Header(){
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-chat.html"
+                    href="./profilchat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -112,7 +112,7 @@ export default function Header(){
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-chat.html"
+                    href="./profilchat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -130,7 +130,7 @@ export default function Header(){
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-chat.html"
+                    href="/profilchat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -148,7 +148,7 @@ export default function Header(){
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-chat.html"
+                    href="./profilchat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -166,7 +166,7 @@ export default function Header(){
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-chat.html"
+                    href="./profilchat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -184,7 +184,7 @@ export default function Header(){
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-chat.html"
+                    href="./profilchat"
                     className="d-flex gap-2 align-items-center"
                   >
                     <div className="avatar">
@@ -201,7 +201,7 @@ export default function Header(){
                   </a>
                 </div>
                 <div className="btn-area">
-                  <a href="profile-chat.html">See all inbox</a>
+                  <a href="./profilchat">See all inbox</a>
                 </div>
               </div>
             </div>
@@ -220,7 +220,7 @@ export default function Header(){
                 <h5 className="mb-8">Notification</h5>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-notification.html"
+                    href="./profilnotification"
                     className="d-flex justify-content-between align-items-center"
                   >
                     <div className="left-item position-relative d-inline-flex gap-3">
@@ -248,7 +248,7 @@ export default function Header(){
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-notification.html"
+                    href="./profilnotification"
                     className="d-flex justify-content-between align-items-center"
                   >
                     <div className="left-item position-relative d-inline-flex gap-3">
@@ -276,7 +276,7 @@ export default function Header(){
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-notification.html"
+                    href="./profilnotification"
                     className="d-flex justify-content-between align-items-center"
                   >
                     <div className="left-item position-relative d-inline-flex gap-3">
@@ -308,7 +308,7 @@ export default function Header(){
                 </div>
                 <div className="single-box p-0 mb-7">
                   <a
-                    href="profile-notification.html"
+                    href="./profilnotification"
                     className="d-flex justify-content-between align-items-center"
                   >
                     <div className="left-item position-relative d-inline-flex gap-3">
@@ -335,7 +335,7 @@ export default function Header(){
                   </a>
                 </div>
                 <div className="btn-area">
-                  <a href="profile-notification.html">See all notification</a>
+                  <a href="./profilnotification">See all notification</a>
                 </div>
               </div>
             </div>
@@ -367,7 +367,7 @@ export default function Header(){
                 </div>
                 <div className="view-profile my-2">
                   <a
-                    href="profile-post.html"
+                    href="./profilpost"
                     className="mdtxt w-100 text-center py-2"
                   >
                     View profile
@@ -375,7 +375,7 @@ export default function Header(){
                 </div>
                 <ul>
                   <li>
-                    <a href="profile-edit.html" className="mdtxt">
+                    <a href="./profiledit" className="mdtxt">
                       <i className="material-symbols-outlined mat-icon">
                         {" "}
                         settings{" "}

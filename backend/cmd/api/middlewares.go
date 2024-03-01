@@ -25,26 +25,12 @@ func (app *application) Method(m string) Middleware {
 	}
 }
 
-// Logs all requests with its path and the time it took to process
-func (app *application) Logging() Middleware {
-	return func(next http.HandlerFunc) http.HandlerFunc {
-		return func(w http.ResponseWriter, r *http.Request) {
-			userAttrs := slog.Group("user", "ip", r.RemoteAddr)
-			requestAttrs := slog.Group("request", "method", r.Method, "url", r.URL.String(), "proto", r.Proto)
-
-			app.logger.Info("access", userAttrs, requestAttrs)
-			next(w, r)
-		}
-	}
-}
-
 func (app *application) RecoverPanic() Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
 			defer func() {
 				if err := recover(); err != nil {
 					w.Header().Set("Connection", "Close")
-					// app.(fmt.Errorf("%s", err))
 					app.serverErrorResponse(w, r, fmt.Errorf("%s", err))
 				}
 			}()
@@ -64,13 +50,17 @@ func Chain(handler http.HandlerFunc, middlewares ...Middleware) http.HandlerFunc
 func (app *application) Authenticate() Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
+			userAttrs := slog.Group("user", "ip", r.RemoteAddr)
+			requestAttrs := slog.Group("request", "method", r.Method, "url", r.URL.String(), "proto", r.Proto)
+			app.logger.Info("access", userAttrs, requestAttrs)
+
 			w.Header().Add("Vary", "Authorization")
 
 			authorizationHeader := r.Header.Get("Authorization")
 
 			if authorizationHeader == "" {
 				r = app.contextSetUser(r, data.AnonymousUser)
-				next.ServeHTTP(w, r)
+				next(w, r)
 				return
 			}
 
@@ -101,8 +91,7 @@ func (app *application) Authenticate() Middleware {
 			}
 
 			r = app.contextSetUser(r, user)
-
-			next.ServeHTTP(w, r)
+			next(w, r)
 		}
 	}
 }
@@ -126,6 +115,17 @@ func (app *application) EnableCORS() Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Access-Control-Allow-Origin", "*")
+
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+
+			w.Header().Set("Access-Control-Allow-Credentials", "true")
+
+			if r.Method == "OPTIONS" {
+				w.WriteHeader(http.StatusOK)
+				return
+			}
 			next(w, r)
 		}
 	}

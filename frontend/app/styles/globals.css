@@ -26,6 +26,11 @@
 @import "@/assets/css/plugins/slick.css";
 @import "@/assets/css/plugins/materialicons.css";
 @import "@/assets/css/plugins/animate.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --body-font: "Inter", sans-serif;
   --body-color: #F9FBFC;
