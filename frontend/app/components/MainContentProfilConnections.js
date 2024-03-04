@@ -1,4 +1,4 @@
-export defaut function MainContentProfileConnection() {
+export default function MainContentProfileConnection() {
     return (
         <>
             <main className="main-content">

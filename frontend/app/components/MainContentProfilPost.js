@@ -117,6 +117,10 @@ export default function MainContentProfilPost() {
                                                 <a href="profile-group.html" className="nav-link d-center">
                                                     Groups
                                                 </a>
+                                            </li><li className="nav-item" role="presentation">
+                                                <a href="profile-connections.html" className="nav-link d-center">
+                                                    Connections
+                                                </a>
                                             </li>
                                         </ul>
                                     </div>

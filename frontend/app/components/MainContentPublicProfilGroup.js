@@ -134,6 +134,11 @@ export default function MainContentPublicProfilGroup() {
                                                     Groups
                                                 </a>
                                             </li>
+                                            <li className="nav-item" role="presentation">
+                                                <a href="public-profile-connections.html" className="nav-link d-center">
+                                                    Connections
+                                                </a>
+                                            </li>
                                         </ul>
                                     </div>
                                 </div>
