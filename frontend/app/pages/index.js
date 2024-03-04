@@ -10,18 +10,24 @@ import AllScript from '@/components/AllScript';
 import { useRouter } from 'next/router';
 
 export default function Home() {
-  const router = useRouter();
 
+
+
+  const router = useRouter();
+  
   useEffect(() => {
     // Check if token exists in localStorage
     const token = localStorage.getItem('token');
     if (!token) {
       router.push('/signin'); 
+
       return;
     }
+    
   }, []);
 
   return (
+  
     <>
       <AllScript />
       <ScrollToTop />
@@ -34,3 +40,5 @@ export default function Home() {
     </>
   );
 }
+
+
