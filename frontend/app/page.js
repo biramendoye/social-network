@@ -1,133 +1,95 @@
-'use client';
-
 import Image from "next/image";
-import { FaFacebook, FaGoogle, FaGithub, FaRegEnvelope } from 'react-icons/fa';
-import {MdLockOutline} from 'react-icons/md'
-import Link from 'next/link';
-import { useState,useEffect } from 'react';
+import styles from "./page.module.css";
 
 export default function Home() {
-  const [error, setError] = useState([]);
-  async function loginSubmit(event) {
-    event.preventDefault()
- 
-    const formData = new FormData(event.currentTarget)
-
-    const data = {
-      email: formData.get("email"),
-      password: formData.get("password")
-    }
-    console.log(data);
-    try {
-        const response = await fetch('http://localhost:11111/users/login', {
-          method: 'POST',
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        })
-
-        if (response.ok) {
-         let token = response.json()
-          console.error('connected:', token);
-
-        } else {
-           
-          const errorResponse = await response.json();
-          let errorMessage =[]
-         if (typeof  errorResponse.error==='object'){
-           for (const key in errorResponse.error){
-             errorMessage.push(`${key} ${errorResponse.error[key]}`)
-           }
- 
-         }else if (errorResponse.error.isArray){
-           errorResponse.error.forEach(elm => {
-             errorMessage.push(elm)
-           });
-         }else if (typeof  errorResponse.error==='string'){
-           errorMessage.push(errorResponse.error)
-           
-         }
-         
-           console.error('Login failed:', errorResponse.error);
-           console.log(errorMessage);
-           setError(errorMessage);
-         
-        }
-      } catch (error) {
-            console.error('Error during login:', error);
-           
-          }
-          
-  }
-
-
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <main className="flex flex-col items-center justify-center w-full flex-1 px-20 text-center">
-        <div className="bg-white rounded-2xl shadow-2xl flex w-2/3 max-w-4xl">
-        <div className="w-3/5 p-5">
-          <div className="text-left font-bold">
-            <span className="text-gray-500">SOCIAL</span> NETWORK
-          </div>
-          
-          <div className="py-10">
-            <h2 className="text-3xl font-bold text-gray-500 mb-2">SIGN IN TO YOUR ACCOUNT</h2>
-            <div className="border-2 w-10 border-gray-500 inline-block mb-2"></div>
-            <div className="flex justify-center my-2">
-              <a href="#" className="border-2 border-gray-200 rounded-full p-3 mx-1">
-                <FaFacebook className="text-sm"/>
-              </a>
-              <a href="#" className="border-2 border-gray-200 rounded-full p-3 mx-1">
-                <FaGoogle className="text-sm"/>
-              </a>
-              <a href="#" className="border-2 border-gray-200 rounded-full p-3 mx-1">
-                <FaGithub className="text-sm"/>
-              </a>
-            </div>
-            <p className="text-gray-400 my-3">or use your login identifiers</p>
-            <form onSubmit={loginSubmit}>
-            <div className="flex flex-col items-center">
-              <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                <FaRegEnvelope className="text-gray-400 m-2"/>
-                <input type="email" name="email" id="email" placeholder="Enter your email" className="bg-gray-100 outline-none text-sm flex-1"/>
-              </div>
-              <div className="bg-gray-100 w-64 p-2 flex items-center mb-3">
-                <MdLockOutline className="text-gray-400 m-2"/>
-                <input type="password" name="password" id="password" placeholder="Enter your password" className="bg-gray-100 outline-none text-sm flex-1"/>
-              </div>
-              <span style={{ color: 'red' }}>
-                    <ul style={{listStyleType:'square'}}>
-                      {error.map((err,index)=>(
-                        <li key={index}>{err}</li>
-                      ))}
-                    </ul>
-                    {/* {error} */}
-                    </span>
-              <div className="flex justify-between w-64 mb-5">
-                <label className="flex items-center text-xs">
-                  <input type="checkbox" name="remember" className="mr-1"/>
-                  Remember me
-                </label>
-                <a href="#" className="text-xs">Forgot password?</a>
-              </div>
-              
-              <button type="submit" className="border-2 border-gray-500 rounded-full px-12 py-2 inline-block font-semibold hover:bg-gray-500 hover:text-white">Sign In</button>
-            </div>
-            </form>
-          </div>
-          
+    <main className={styles.main}>
+      <div className={styles.description}>
+        <p>
+          Get started by editing&nbsp;
+          <code className={styles.code}>app/page.js</code>
+        </p>
+        <div>
+          <a
+            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            By{" "}
+            <Image
+              src="/vercel.svg"
+              alt="Vercel Logo"
+              className={styles.vercelLogo}
+              width={100}
+              height={24}
+              priority
+            />
+          </a>
         </div>
-        <div className="w-2/5 bg-gray-500 text-white rounded-tr-2xl rounded-br-2xl py-36 px">
-          <h2 className="text-3xl font-bold mb-2">SOCIAL NETWORK</h2>
-          <div className="border-2 w-10 border-white inline-block mb-2"></div>
-          <p className="mb-10 font-bold">welcome to the social network, Sign in but if you don't have an account please Sign up.</p>
-          <Link href="./signup" className="border-2 border-white rounded-full px-12 py-2 inline-block font-semibold hover:bg-white hover:text-gray-500">Sign Up</Link>
-        </div>
-        </div>
-      </main>
-    </div>
+      </div>
+
+      <div className={styles.center}>
+        <Image
+          className={styles.logo}
+          src="/next.svg"
+          alt="Next.js Logo"
+          width={180}
+          height={37}
+          priority
+        />
+      </div>
+
+      <div className={styles.grid}>
+        <a
+          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+          className={styles.card}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <h2>
+            Docs <span>-&gt;</span>
+          </h2>
+          <p>Find in-depth information about Next.js features and API.</p>
+        </a>
+
+        <a
+          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+          className={styles.card}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <h2>
+            Learn <span>-&gt;</span>
+          </h2>
+          <p>Learn about Next.js in an interactive course with&nbsp;quizzes!</p>
+        </a>
+
+        <a
+          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+          className={styles.card}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <h2>
+            Templates <span>-&gt;</span>
+          </h2>
+          <p>Explore starter templates for Next.js.</p>
+        </a>
+
+        <a
+          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+          className={styles.card}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <h2>
+            Deploy <span>-&gt;</span>
+          </h2>
+          <p>
+            Instantly deploy your Next.js site to a shareable URL with Vercel.
+          </p>
+        </a>
+      </div>
+    </main>
   );
 }
-
-
