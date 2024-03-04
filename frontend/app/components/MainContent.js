@@ -1,19 +1,31 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
 import { useEffect } from "react";
-
+import { useRouter } from 'next/router';
 
 export default function MainContent() {
-
-  useEffect(()=>{
-    const fetchData=async ()=>{
+  const router = useRouter();
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      router.push('/signin');
+  
+      return;
+    }
+    const fetchData = async () => {
       try {
-        const response = await fetch('http://localhost:11111/users/posts'); 
+        const response = await fetch('http://localhost:11111/users/posts', {
+          method: 'GET', // or 'POST'
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          }
+        })
         const responseData = await response.json();
         if (response.ok) {
-        console.log('Server response:', responseData); 
-        }else{
-          console.log('Error', responseData.error); 
+          console.log('Server response:', responseData);
+        } else {
+          console.log('Error', responseData.error);
         }
       } catch (error) {
         console.error('Error during data:', error);
@@ -36,7 +48,7 @@ export default function MainContent() {
                 </button>
               </div>
 
-                  {/* BARRE A COTE DEBUT */}
+              {/* BARRE A COTE DEBUT */}
 
               <div className="profile-sidebar cus-scrollbar p-5">
                 <div className="d-block d-lg-none position-absolute end-0 top-0">
@@ -87,10 +99,10 @@ export default function MainContent() {
                 </ul>
               </div>
 
-                  {/* BARRE A COTE FIN */}
+              {/* BARRE A COTE FIN */}
 
             </div>
-            
+
             <div className="col-xxl-5 col-xl-6 col-lg-8 d-flex flex-column gap-7 mt-0 mt-lg-12 mt-xl-0">
 
               <div className="share-post d-flex gap-3 gap-sm-5 p-3 p-sm-5">
@@ -156,7 +168,7 @@ export default function MainContent() {
                   </ul>
                 </form>
               </div>
-{/* **** */}
+              {/* **** */}
               <div className="post-item d-flex flex-column gap-5 gap-md-7">
                 <div className="post-single-box p-3 p-sm-5">
                   <div className="top-area pb-5">
@@ -366,7 +378,7 @@ export default function MainContent() {
                 </div>
               </div>
             </div>
-            
+
             <div className="col-xxl-3 col-xl-3 col-lg-4 col-6 mt-5 mt-xl-0">
               <div className="cus-scrollbar cus-overflow contact-sidebar-head">
                 <div className="d-flex justify-content-end mb-4">
@@ -389,7 +401,7 @@ export default function MainContent() {
                       <div className="title-bar">
                         <h6 className="mb-4">Contact</h6>
                       </div>
-                      
+
                       <div className="d-flex flex-column gap-6">
                         <div className="profile-area d-center position-relative align-items-center justify-content-between">
                           <div className="avatar-item d-flex gap-3 align-items-center">
@@ -436,7 +448,7 @@ export default function MainContent() {
                               </h6>
                             </div>
                           </div>
-                          
+
                           <div className="btn-group cus-dropdown dropend">
                             <button
                               type="button"
@@ -476,8 +488,8 @@ export default function MainContent() {
                               </li>
                             </ul>
                           </div>
-                          </div>
-                          
+                        </div>
+
                         <div className="profile-area d-center justify-content-between">
                           <div className="avatar-item d-flex gap-3 align-items-center">
                             <div className="avatar-item">
@@ -498,7 +510,7 @@ export default function MainContent() {
                               </h6>
                             </div>
                           </div>
-                          
+
                           <div className="btn-group cus-dropdown dropend">
                             <button
                               type="button"
@@ -538,8 +550,8 @@ export default function MainContent() {
                               </li>
                             </ul>
                           </div>
-                          </div>
-                        
+                        </div>
+
                       </div>
                     </div>
                   </div>

@@ -47,64 +47,64 @@ func main() {
 		},
 	}
 
-	userposts := map[int][]Post{
-		1: {
-			{
-				Content: `Nullam mattis pellentesque tempor. Donec interdum dignissim porta. Proin sit amet efficitur odio, sed interdum magna.
-				Vestibulum semper tellus ut euismod eleifend. Duis fermentum sapien et scelerisque mollis.
-				Quisque egestas massa augue, sed interdum metus volutpat ut. Sed porttitor tincidunt malesuada.
-				Praesent bibendum varius enim sed sollicitudin. Mauris a placerat tellus. Etiam eu quam id nibh facilisis semper auctor a.`,
-				Status:   "public",
-				ImageURL: "https://avatar.iran.liara.run/public/boy?username=post",
-			},
-			{
-				Content: `Malcolm X, born Malcolm Little on May 19, 1925, in Omaha, Nebraska, was a pivotal figure 
-				in the African American civil rights movement and a prominent human rights activist. 
-				He was known for his advocacy of Black empowerment and the promotion of Islam within the Black community. `,
-				Status:   "public",
-				ImageURL: "https://loremflickr.com/320/240/black,muslim",
-			},
-		},
-		2: {
-			{
-				Content: `
-				Ut varius eros ut dolor blandit, eget tristique mi scelerisque. Praesent ut enim a nisl accumsan ornare. Suspendisse rhoncus augue. `,
-				Status:   "public",
-				ImageURL: "https://loremflickr.com/320/240/africa",
-			},
-			{
-				Content:  `Improving your Go programming skills involves understanding the language's unique features, employing best practices, and engaging with the Go community. Here are some strategies and examples to help you enhance your Go skills:`,
-				Status:   "private",
-				ImageURL: "https://loremflickr.com/320/240/coding",
-			},
-			{
-				Content: `Jihadism is a term used to describe a subset of Sunni Islamists who advocate for violence to achieve their political and religious objectives. The term "jihadist" distinguishes these violent extremists from other Islamists who may advocate for non-violent means to establish Islamic governance.
-				`,
-				Status:   "private",
-				ImageURL: "https://loremflickr.com/320/240/mecca",
-			},
-		},
-		3: {
-			{
-				Content: `Nullam mattis pellentesque tempor. Donec interdum dignissim porta. Proin sit amet efficitur odio, sed interdum magna.
-				Vestibulum semper tellus ut euismod eleifend. Duis fermentum sapien et scelerisque mollis.
-				Quisque egestas massa augue, sed interdum metus volutpat ut. Sed porttitor tincidunt malesuada.
-				Praesent bibendum varius enim sed sollicitudin. Mauris a placerat tellus. Etiam eu quam id nibh facilisis semper auctor a.`,
-				Status:   "public",
-				ImageURL: "https://avatar.iran.liara.run/public/boy?username=musk",
-			},
-		},
-	}
+	// userposts := map[int][]Post{
+	// 	1: {
+	// 		{
+	// 			Content: `Nullam mattis pellentesque tempor. Donec interdum dignissim porta. Proin sit amet efficitur odio, sed interdum magna.
+	// 			Vestibulum semper tellus ut euismod eleifend. Duis fermentum sapien et scelerisque mollis.
+	// 			Quisque egestas massa augue, sed interdum metus volutpat ut. Sed porttitor tincidunt malesuada.
+	// 			Praesent bibendum varius enim sed sollicitudin. Mauris a placerat tellus. Etiam eu quam id nibh facilisis semper auctor a.`,
+	// 			Status:   "public",
+	// 			ImageURL: "https://avatar.iran.liara.run/public/boy?username=post",
+	// 		},
+	// 		{
+	// 			Content: `Malcolm X, born Malcolm Little on May 19, 1925, in Omaha, Nebraska, was a pivotal figure
+	// 			in the African American civil rights movement and a prominent human rights activist.
+	// 			He was known for his advocacy of Black empowerment and the promotion of Islam within the Black community. `,
+	// 			Status:   "public",
+	// 			ImageURL: "https://loremflickr.com/320/240/black,muslim",
+	// 		},
+	// 	},
+	// 	2: {
+	// 		{
+	// 			Content: `
+	// 			Ut varius eros ut dolor blandit, eget tristique mi scelerisque. Praesent ut enim a nisl accumsan ornare. Suspendisse rhoncus augue. `,
+	// 			Status:   "public",
+	// 			ImageURL: "https://loremflickr.com/320/240/africa",
+	// 		},
+	// 		{
+	// 			Content:  `Improving your Go programming skills involves understanding the language's unique features, employing best practices, and engaging with the Go community. Here are some strategies and examples to help you enhance your Go skills:`,
+	// 			Status:   "private",
+	// 			ImageURL: "https://loremflickr.com/320/240/coding",
+	// 		},
+	// 		{
+	// 			Content: `Jihadism is a term used to describe a subset of Sunni Islamists who advocate for violence to achieve their political and religious objectives. The term "jihadist" distinguishes these violent extremists from other Islamists who may advocate for non-violent means to establish Islamic governance.
+	// 			`,
+	// 			Status:   "private",
+	// 			ImageURL: "https://loremflickr.com/320/240/mecca",
+	// 		},
+	// 	},
+	// 	3: {
+	// 		{
+	// 			Content: `Nullam mattis pellentesque tempor. Donec interdum dignissim porta. Proin sit amet efficitur odio, sed interdum magna.
+	// 			Vestibulum semper tellus ut euismod eleifend. Duis fermentum sapien et scelerisque mollis.
+	// 			Quisque egestas massa augue, sed interdum metus volutpat ut. Sed porttitor tincidunt malesuada.
+	// 			Praesent bibendum varius enim sed sollicitudin. Mauris a placerat tellus. Etiam eu quam id nibh facilisis semper auctor a.`,
+	// 			Status:   "public",
+	// 			ImageURL: "https://avatar.iran.liara.run/public/boy?username=musk",
+	// 		},
+	// 	},
+	// }
 
-	for i, user := range users {
+	for _, user := range users {
 		CreateUser(user)
-		token := Authenticate(user.Email, user.Password)
+		// token := Authenticate(user.Email, user.Password)
 
 		<-time.After(time.Second)
 
-		for _, post := range userposts[i+1] {
-			CreatePost(post, token)
-		}
+		// for _, post := range userposts[i+1] {
+		// 	CreatePost(post, token)
+		// }
 	}
 }
 
