@@ -46,7 +46,7 @@ func main() {
 			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
 		},
 	}
-/
+
 	userposts := map[int][]Post{
 		1: {
 			{
@@ -96,15 +96,15 @@ func main() {
 		},
 	}
 
-	for _, user := range users {
+	for i, user := range users {
 		CreateUser(user)
-		// token := Authenticate(user.Email, user.Password)
+		token := Authenticate(user.Email, user.Password)
 
-		// <-time.After(time.Second)
+		<-time.After(time.Second)
 
-		// for _, post := range userposts[i+1] {
-		// 	CreatePost(post, token)
-		// }
+		for _, post := range userposts[i+1] {
+			CreatePost(post, token)
+		}
 	}
 }
 
