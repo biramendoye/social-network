@@ -20,6 +20,11 @@ type Group struct {
 	AdminName       string    `json:"admin_name"`
 	AdminAvatar     string    `json:"admin_avatar"`
 }
+type Member struct{
+	GroupId int
+	UserId int
+	Status string
+}
 
 type GroupModel struct {
 	DB *sql.DB
@@ -44,7 +49,7 @@ func (c GroupModel) Insert(group *Group) error {
 * Pour s'inscrire dans un group.
 * @group_id: id du group
 * @user_id: l'id de l'utilisateur qui veut s'inscrire.
-* @status: "invitation" si c'est l'admin du group qui ajoute un utilisateur ou
+* @status: "invitation" si c'est l'admin du group qui fait une demande d'ajout un utilisateur ou
 *          "join" si c'est l'utilisateur qui demande à rejoindre le groupe.
  */
 func (f GroupModel) SendRequest(group_id, user_id int64, status string) error {
@@ -105,7 +110,7 @@ func (group GroupModel) UpdateStatus(group_id, user_id int64, status string) err
     false pour recuperer tous les utilisateurs qui demande à rejoindre le groupe.
   - @return la liste des utilisateurs
 */
-func (u UserModel) DemandToJoin(group_id int64, is_membre bool) ([]User, error) {
+func (g GroupModel) DemandToJoin(group_id int64, is_membre bool) ([]User, error) {
 	status := "join"
 	if is_membre {
 		status = "accepted"
@@ -124,7 +129,7 @@ func (u UserModel) DemandToJoin(group_id int64, is_membre bool) ([]User, error) 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	rows, err := u.DB.QueryContext(ctx, query, group_id)
+	rows, err := g.DB.QueryContext(ctx, query, group_id)
 	if err != nil {
 		return nil, err
 	}
@@ -241,6 +246,22 @@ func (g GroupModel) GetGroupInfo(group_id int) (Group, error) {
 		return Group{}, err
 	}
 	return group, nil
+}
+
+func (g GroupModel) GetMember(group_id, user_id int) (Member, error){
+	query := `SELECT group_id, user_id, status from members 
+			  WHERE user_id = ? AND group_id= ?`
+			  ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+			  defer cancel()
+			  var member Member
+			  err := g.DB.QueryRowContext(ctx, query, user_id, group_id).Scan(
+				&member.GroupId,
+				&member.UserId,
+				&member.Status)
+			  if err != nil {
+				  return Member{}, err
+			  }
+			  return member, nil
 }
 
 func ValidateGroup(v *validator.Validator, group *Group) {
