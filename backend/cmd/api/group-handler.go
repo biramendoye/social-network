@@ -51,8 +51,9 @@ func (app *application) DemandJoinGroupHandler(w http.ResponseWriter, r *http.Re
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-	if group == nil {
+	if group.Title == "" {
 		app.notFoundResponse(w, r)
+		return
 	}
 	user := app.contextGetUser(r)
 	err = app.models.Groups.SendRequest(group.ID, user.ID, "join")

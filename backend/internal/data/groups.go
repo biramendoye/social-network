@@ -48,9 +48,9 @@ func (c GroupModel) Insert(group *Group) error {
 *          "join" si c'est l'utilisateur qui demande à rejoindre le groupe.
  */
 func (f GroupModel) SendRequest(group_id, user_id int64, status string) error {
-	if strings.ToLower(status) != "invitation" || 
-	strings.ToLower(status) != "join"||
-	strings.ToLower(status) != "accepted" {
+	if strings.ToLower(status) != "invitation" &&
+		strings.ToLower(status) != "join" &&
+		strings.ToLower(status) != "accepted" {
 		return fmt.Errorf("status not valid you must use invitation or join")
 	}
 	query := `INSERT INTO members (group_id, user_id, status) VALUES (?,?,?)`
@@ -209,7 +209,7 @@ func (g GroupModel) GetGroups(user_id int) ([]Group, error) {
 * @user_id: l'ID de l'utilisateur
 * @return la liste des groupes
  */
- func (g GroupModel) GetGroupInfo(group_id int) (*Group, error) {
+func (g GroupModel) GetGroupInfo(group_id int) (Group, error) {
 	query := `
 	SELECT 
 		groups.id,
@@ -219,8 +219,7 @@ func (g GroupModel) GetGroups(user_id int) ([]Group, error) {
 		groups.image_url AS image_couverture,
 		users.id AS admin_id,
 		users.firstname || ' ' || users.lastname AS admin_name,
-		users.avatar AS admin_avatar, 
-		members.status
+		users.avatar AS admin_avatar
 	FROM groups 
 	INNER JOIN users
 	On groups.user_id = users.id
@@ -228,7 +227,7 @@ func (g GroupModel) GetGroups(user_id int) ([]Group, error) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
-	var group *Group
+	var group Group
 	err := g.DB.QueryRowContext(ctx, query, group_id).Scan(
 		&group.ID,
 		&group.Title,
@@ -237,10 +236,9 @@ func (g GroupModel) GetGroups(user_id int) ([]Group, error) {
 		&group.ImageCouverture,
 		&group.AdminID,
 		&group.AdminName,
-		&group.AdminAvatar,
-		&group.Status)
+		&group.AdminAvatar)
 	if err != nil {
-		return nil, err
+		return Group{}, err
 	}
 	return group, nil
 }
