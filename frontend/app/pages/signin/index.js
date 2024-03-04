@@ -32,7 +32,7 @@ export default function Signin() {
         const token = responseData.authentication_token.token;      
         
         localStorage.setItem('token', token);
-        
+       
         window.location.href = '/';
       } else {
         const errorResponse = await response.json();
