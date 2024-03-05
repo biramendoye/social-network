@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 
-
 export default function Signup() {
   const [formData, setFormData] = useState({
     email: '',
@@ -15,6 +14,7 @@ export default function Signup() {
   });
 
   const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
 
   async function registerSubmit(event) {
     event.preventDefault();
@@ -36,26 +36,32 @@ export default function Signup() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password,
-          firstname: formData.firstname,
-          lastname: formData.lastname,
-          dob: formData.dob,
-          avatar: formData.avatar,
-          nickname: formData.nickname,
-          bio: formData.bio,
-        }),
+        body: JSON.stringify(formData),
       });
 
       if (response.ok) {
         const data = await response.json();
         console.log('Registered:', data.user);
-         window.location.href = '/signin';
+        setSuccessMessage('Registration successful!'); 
+       
+        setTimeout(() => {
+          window.location.href = '/signin';
+        }, 2000); 
       } else {
         const errorResponse = await response.json();
         console.error('Registration failed:', errorResponse);
-        setError('Registration failed');
+
+        let errorMessage = 'Registration failed: ';
+
+        if (errorResponse.error) {
+          Object.keys(errorResponse.error).forEach(key => {
+            errorMessage += `${errorResponse.error[key]} `;
+          });
+        } else {
+          errorMessage += 'An error occurred during registration.';
+        }
+
+        setError(errorMessage);
       }
     } catch (error) {
       console.error('Error during registration:', error);
@@ -71,6 +77,8 @@ export default function Signup() {
     <div className="signup-container">
       <h2>Sign Up</h2>
       {error && <div className="error">{error}</div>}
+      {successMessage && <div className="success">{successMessage}</div>} {/* Display success message */}
+
       <form onSubmit={registerSubmit}>
         <input
           type="email"
@@ -134,7 +142,6 @@ export default function Signup() {
         <button type="submit">Sign Up</button>
       </form>
       <p className="signup-link">Already have an account? <Link href="/signin">Sign in here</Link>.</p>
-
     </div>
   );
 }
