@@ -1,2 +1,25 @@
-*.db
-*.sqlite
+#backend
+backend/socialnetwork.db
+backend/images/*.jpg
+backend/images/*.jpeg
+backend/images/*.png
+backend/images/*.gif
+backend/cmd/cli/img/*
+# frontend
+frontend/node_modules
+frontend/.pnp
+frontend/.pnp.js
+frontend/.yarn/install-state.gz
+frontend/.next/
+frontend/out/
+frontend/build
+frontend/coverage
+frontend/.DS_Store
+frontend/*.pem
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.env*.local
+frontend/.vercel
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts

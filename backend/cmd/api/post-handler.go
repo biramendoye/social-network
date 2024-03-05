@@ -1,35 +1,65 @@
 package main
 
 import (
+	"errors"
+	"fmt"
 	"net/http"
 	"social-network/internal/data"
+	"social-network/internal/image"
 	"social-network/internal/validator"
 )
 
 func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request) {
-	var input struct {
-		Content  string `json:"content"`
-		ImageURL string `json:"image"`
-		Status   string `json:"status"`
+	v := validator.New()
+
+	err := r.ParseMultipartForm(10 << 20)
+	if err != nil {
+		v.AddError("image", "too big image :  must be under 10MB")
+		app.failedValidationResponse(w, r, v.Errors)
+		return
 	}
 
-	err := app.readJSON(w, r, &input)
+	file, header, err := r.FormFile("image")
 	if err != nil {
-		app.badRequestResponse(w, r, err)
+		switch {
+		case errors.Is(err, http.ErrMissingFile):
+			v.AddError("image", err.Error())
+			app.failedValidationResponse(w, r, v.Errors)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+	err = image.ProcessImage(file)
+	if err != nil {
+		v.AddError("image", err.Error())
+		app.failedValidationResponse(w, r, v.Errors)
+		return
+	}
+
+	filename, err := image.RenameImage(header)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	err = image.SaveImage(filename, app.config.imagesFolder, file)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
 		return
 	}
 
 	user := app.contextGetUser(r)
 
 	post := &data.Post{
-		Content:    input.Content,
-		ImageURL:   input.ImageURL,
-		Status:     input.Status,
+		Content:    r.PostFormValue("content"),
+		ImageURL:   fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename),
+		Status:     r.PostFormValue("status"),
 		AuthorID:   user.ID,
 		AuthorName: user.FirstName + user.LastName,
 	}
 
-	v := validator.New()
 	if data.ValidatePost(v, post); !v.Valid() {
 		app.failedValidationResponse(w, r, v.Errors)
 		return
@@ -45,6 +75,8 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
+
+	file.Close()
 }
 
 func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request) {

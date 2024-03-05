@@ -3,6 +3,7 @@ package data
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"social-network/internal/validator"
 	"time"
 )
@@ -33,6 +34,24 @@ func (p PostModel) Insert(post *Post) error {
 	defer cancel()
 
 	return p.DB.QueryRowContext(ctx, query, args...).Scan(&post.ID, &post.CreatedAt)
+}
+
+func (p PostModel) Exist(id int) (bool, error) {
+	query := `SELECT id FROM posts WHERE id = ? `
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	err := p.DB.QueryRowContext(ctx, query, id).Scan(&id)
+	if err != nil {
+		switch {
+		case errors.Is(err, sql.ErrNoRows):
+			return false, nil
+		default:
+			return false, err
+		}
+	}
+	return true, nil
 }
 
 func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {

@@ -1,57 +1,84 @@
 # Social Network
 
-## Architecture
+A facebook like social network
 
-## Frontend
+## Project structure
 
-We will use `NEXT.js` to build our frontend
+| FOLDERS                | DESCRIPTION                                                                                                           |
+| :--------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **`cmd/api`**          | Your application-specific code (handlers, routing, middleware, helpers) for dealing with HTTP requests and responses. |
+| **`internal`**         | Contains various helper packages used by the application.                                                             |
+| `↳ internal/data/`     | Contains your database-related code (setup, connection and queries).                                                  |
+| `↳ internal/validator` | Contains validation helper.                                                                                           |
+| `↳ internal/image`     | Contains functions for image processing                                                                               |
 
-### Resources
+## Resources
 
-    |
-    -> Link of the theme we will use : https://drive.google.com/file/d/12JV4F8RRnAC-MR41heVNuhn-Pqvl_djK/view?usp=drive_link
+- Theme : https://drive.google.com/file/d/12JV4F8RRnAC-MR41heVNuhn-Pqvl_djK/view?usp=drive_link
+- `NEXT.js`
+- `tailwind css`
+- `golang-migrate`
+- `https://pkg.go.dev/github.com/gorilla/websocket`
+- `https://github.com/mattn/go-sqlite3`
+- `https://pkg.go.dev/golang.org/x/crypto/bcrypt`
+- `https://github.com/gofrs/uuid`
 
-## Backend
+## Backend Endpoints
 
-will be a `REST-API` in go
+The `Makefile` in the project root contains commands to easily create and work with database migrations:
 
-### Tasks
+> Hint: You can run `$ make help` at any time for a reminder of these commands.
 
-    1. Create DB tables and handlers for posts, comments and likes (CreatePostHandler, CreateCommmentHandler, GetPostDetailHandler, GetPostsHandler, GetPostComments, CreateLikeHandler, GetLikedPosts and GetLikedComments)
-    2. Create DB tables and handlers for groups, groupmembers followers and events (CreateGroupHandler, GetGroupsHandler, GetGroupMembersHandler, GetUserFollowersHandler, GetUserFolloweesHandler, CreateEventsHandler)
-    3. Create DB tables and handlers for chats and chatRooms (SendMessageHandler)
+| ENDPOINTS                   | DESCRIPTION                                                                | METHOD       |
+| :-------------------------- | -------------------------------------------------------------------------- | ------------ |
+| `/users/register`           | Register a new user : return the user newly created                        | **_POST_**   |
+| `/users/login`              | Authenticate a user : return a new token                                   | **_POST_**   |
+| `/users/posts`              | List all post created by the authenticated user                            | **_GET_**    |
+| `/users/list`               | List all users in alphabetic order                                         | **_GET_**    |
+| `/posts/create`             | Create a new post                                                          | **_POST_**   |
+| `/posts/list`               | List all post with pagination                                              | **_GET_**    |
+| `/comments/create`          | Create a new comment                                                       | **_POST_**   |
+| `/comments/list`            | List comments of a post                                                    | **_GET_**    |
+| `/followers`                | Send a request for Friendship                                              | **_POST_**   |
+| `/followers/status`         | Update the friendship status when the user accept or reject                | **_PUT_**    |
+| `/followers/list`           | Provide the users who follow your account                                  | **_GET_**    |
+| `/followers/list/followees` | Provide the list of users that you, as the account owner, choose to follow | **_GET_**    |
+| `/followers/unfollow`       | Unfollow a user                                                            | **_DELETE_** |
 
 ## Code conventions
 
-    * Nommer les handlers comme indiqué ci dessous
-    * Les noms  des tables de la BD sont en minuscules et au pluriel
-    * Mettre les mots clés SQL en majuscule
+- Nommer les handlers comme indiqué ci dessous
 
-## Contrinutions
+- Les noms des tables de la BD sont en minuscules et au pluriel
+
+- Mettre les mots clés SQL en majuscule
+
+## Contributions
 
 Please feal free to create your branch with your username
 
-## TESTING
+## Development
 
 To start working with the backend, run the following commands after cloning the repository
 
-- run the application
-  ```bash
-  make run
-  ```
-- In another `terminal`, populate the database with some test data
-  ```bash
-  make populate
-  ```
-- If you need a token for test
-  ```bash
-  make authenticate email=bindoye@test.com pwd=testinG321
-  ```
+```bash
+# run the application
+$ make run
+```
 
-##### Test Users
+```bash
+# populate the database with some test data
+$ make populate
+```
 
-|                           |              |
-| ------------------------- | ------------ |
-| `bindoye@test.com`        | `testinG321` |
-| `amadoutidiallo@test.com` | `testinG321` |
-| `mouhameddiouf@testcom`   | `testinG321` |
+```bash
+# get a token for test
+$ make authenticate email=bindoye@test.com pwd=testinG321
+```
+
+> You can use these users for tests
+> | EMAIL | PASSWORD |
+> | ------------------------- | ------------ |
+> | `bindoye@test.com` | `testinG321` |
+> | `amadoutidiallo@test.com` | `testinG321` |
+> | `mouhameddiouf@testcom` | `testinG321` |

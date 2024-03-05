@@ -43,7 +43,7 @@ func (u UserModel) Insert(user *User) error {
 	query := `INSERT INTO users 
 	(email,password_hash,firstname,lastname,date_of_birth,avatar,nickname,bio) 
 	VALUES (?,?,?,?,?,?,?,?) 
-	RETURNING id, created_at`
+	RETURNING id, created_at, profile_status`
 	args := []interface{}{
 		user.Email,
 		string(pwdHash),
@@ -58,7 +58,7 @@ func (u UserModel) Insert(user *User) error {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	err = u.DB.QueryRowContext(ctx, query, args...).Scan(&user.ID, &user.CreatedAt)
+	err = u.DB.QueryRowContext(ctx, query, args...).Scan(&user.ID, &user.CreatedAt, &user.ProfileStatus)
 	if err != nil {
 		switch {
 		case err.Error() == "UNIQUE constraint failed: users.email":
@@ -213,7 +213,6 @@ func (u UserModel) ListUsers() ([]*User, error) {
 		err := rows.Scan(
 			&user.ID,
 			&user.Email,
-			&user.Password,
 			&user.FirstName,
 			&user.LastName,
 			&user.DateOfBirth,
