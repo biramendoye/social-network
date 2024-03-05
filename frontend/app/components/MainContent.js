@@ -23,7 +23,7 @@ export default function MainContent() {
         })
         const responseData = await response.json();
         if (response.ok) {
-          console.log('Server response:', responseData);
+          console.log('Server response:', responseData.posts);
         } else {
           console.log('Error', responseData.error);
         }
@@ -169,6 +169,7 @@ export default function MainContent() {
                 </form>
               </div>
               {/* **** */}
+
               <div className="post-item d-flex flex-column gap-5 gap-md-7">
                 <div className="post-single-box p-3 p-sm-5">
                   <div className="top-area pb-5">
@@ -321,6 +322,7 @@ export default function MainContent() {
                       Share
                     </button>
                   </div>
+                  
                   <form action="#">
                     <div className="d-flex mt-5 gap-3">
                       <div className="profile-box d-none d-xxl-block">
