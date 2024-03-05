@@ -39,7 +39,7 @@ The `Makefile` in the project root contains commands to easily create and work w
 | `/posts/list`               | List all post with pagination                                              | **_GET_**    |
 | `/comments/create`          | Create a new comment                                                       | **_POST_**   |
 | `/comments/list`            | List comments of a post                                                    | **_GET_**    |
-| `/followers`                | Send a request for Friendship                                              | **_POST_**   |
+| `/followers/follow`         | Send a request for Friendship                                              | **_POST_**   |
 | `/followers/status`         | Update the friendship status when the user accept or reject                | **_PUT_**    |
 | `/followers/list`           | Provide the users who follow your account                                  | **_GET_**    |
 | `/followers/list/followees` | Provide the list of users that you, as the account owner, choose to follow | **_GET_**    |
@@ -67,6 +67,10 @@ $ make run
 ```
 
 ```bash
+# create a folder inside cmd/cli/img
+$ mkdir cmd/cli/img/{posts,users}
+# add images with these names to posts folder `africa.jpg, aqsa.jpg, chatgpt.jpg, gopher.jpg, malcolm.jpg, senegal.jpg`
+# add images with these names to users folder `birame.jpg, mouhamed.jpg, birame.jpg`
 # populate the database with some test data
 $ make populate
 ```

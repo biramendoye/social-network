@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"net/http"
 	"social-network/internal/data"
@@ -19,11 +20,10 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	}
 
 	file, header, err := r.FormFile("image")
-	if err != nil {
+	if err != nil && !errors.Is(err, http.ErrMissingFile) {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-	defer file.Close()
 
 	err = image.ProcessImage(file)
 	if err != nil {
@@ -69,6 +69,8 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
+
+	file.Close()
 }
 
 func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request) {

@@ -1,6 +1,10 @@
 #backend
 backend/socialnetwork.db
-
+backend/images/*.jpg
+backend/images/*.jpeg
+backend/images/*.png
+backend/images/*.gif
+backend/cmd/cli/img/*
 # frontend
 frontend/node_modules
 frontend/.pnp
