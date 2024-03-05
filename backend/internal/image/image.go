@@ -57,5 +57,7 @@ func ProcessImage(file multipart.File) error {
 		return ErrInvalidImageType
 	}
 
+	file.Seek(0, io.SeekStart)
+
 	return nil
 }
