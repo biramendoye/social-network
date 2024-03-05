@@ -43,7 +43,7 @@ export default function MainContentFriendRequest(){
               </a>
             </li>
             <li>
-              <a href="all-friend.html" className="d-flex gap-4">
+              <a href="/allfriend" className="d-flex gap-4">
                 <i className="material-symbols-outlined mat-icon"> person </i>
                 <span>All Friend</span>
               </a>

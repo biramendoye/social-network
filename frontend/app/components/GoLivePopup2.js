@@ -124,60 +124,13 @@ export default function GoLivePopup2() {
                             </span>
                           </label>
                         </div>
-                        <div className="tooltips-area d-flex mt-3 gap-2">
-                          <button
-                            type="button"
-                            className="btn d-center"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="top"
-                            title="Fallings/Activity"
-                          >
-                            <i className="material-symbols-outlined mat-icon">
-                              mood
-                            </i>
-                          </button>
-                          <button
-                            type="button"
-                            className="btn d-center"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="top"
-                            title="Video"
-                          >
-                            <i className="material-symbols-outlined mat-icon">
-                              movie
-                            </i>
-                          </button>
-                          <button
-                            type="button"
-                            className="btn d-center"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="top"
-                            title="Maps"
-                          >
-                            <i className="material-symbols-outlined mat-icon">
-                              location_on
-                            </i>
-                          </button>
-                          <button
-                            type="button"
-                            className="btn d-center"
-                            data-bs-toggle="tooltip"
-                            data-bs-placement="top"
-                            title="Tag"
-                          >
-                            <i className="material-symbols-outlined mat-icon">
-                              sell
-                            </i>
-                          </button>
-                        </div>
                       </div>
                       <div className="footer-area d-flex justify-content-between pt-5">
                         <div className="left-area">
                           <select value={status} onChange={handleStatusChange}>
                             <option value="public">Public</option>
-                            <option value="only-me">Only Me</option>
-                            <option value="friends">Friends</option>
-                            <option value="custom">Custom</option>
+                            <option value="only-me">Private</option>
+                            <option value="friends">Specific friends</option>
                           </select>
                         </div>
                         <div className="btn-area d-flex justify-content-end gap-2">
