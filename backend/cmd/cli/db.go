@@ -44,7 +44,6 @@ func CreateUser(user User) {
 		fmt.Printf("[%v] ✅\n", user.Email)
 	} else {
 		fmt.Printf("[%v] ❌\n", user.Email)
-		fmt.Println()
 	}
 }
 
