@@ -21,14 +21,8 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 	}
 
 	file, header, err := r.FormFile("avatar")
-	if err != nil {
-		switch {
-		case errors.Is(err, http.ErrMissingFile):
-			v.AddError("avatar", err.Error())
-			app.failedValidationResponse(w, r, v.Errors)
-		default:
-			app.serverErrorResponse(w, r, err)
-		}
+	if err != nil && !errors.Is(err, http.ErrMissingFile) {
+		app.serverErrorResponse(w, r, err)
 		return
 	}
 
