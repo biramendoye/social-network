@@ -44,7 +44,7 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 
 	post := &data.Post{
 		Content:    r.PostFormValue("content"),
-		ImageURL:   fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename),
+		ImageURL:   fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename),
 		Status:     r.PostFormValue("status"),
 		AuthorID:   user.ID,
 		AuthorName: user.FirstName + user.LastName,
