@@ -29,14 +29,10 @@ export default function Signup() {
       setError('Please fill in all required fields');
       return;
     }
-
     try {
       const response = await fetch('http://localhost:11111/users/register', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        body: formData,
       });
 
       if (response.ok) {
@@ -79,7 +75,7 @@ export default function Signup() {
       {error && <div className="error">{error}</div>}
       {successMessage && <div className="success">{successMessage}</div>} {/* Display success message */}
 
-      <form onSubmit={registerSubmit}>
+      <form onSubmit={registerSubmit} >
         <input
           type="email"
           name="email"

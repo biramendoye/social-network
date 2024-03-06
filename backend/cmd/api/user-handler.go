@@ -25,18 +25,26 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		app.serverErrorResponse(w, r, err)
 		return
 	}
+	withImage := errors.Is(err, http.ErrMissingFile)
+	filename := "" 
 
-	err = image.ProcessImage(file)
-	if err != nil {
-		v.AddError("avatar", err.Error())
-		app.failedValidationResponse(w, r, v.Errors)
-		return
-	}
-
-	filename, err := image.RenameImage(header)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
+	if !withImage {
+		err = image.ProcessImage(file)
+		if err != nil {
+			v.AddError("avatar", err.Error())
+			app.failedValidationResponse(w, r, v.Errors)
+			return
+		}
+		filename, err := image.RenameImage(header)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
+		err = image.SaveImage(filename, app.config.imagesFolder, file)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
 	}
 
 	dob, err := time.Parse("2006-01-02", r.PostFormValue("dob"))
@@ -52,9 +60,12 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		FirstName:   r.PostFormValue("firstname"),
 		LastName:    r.PostFormValue("lastname"),
 		DateOfBirth: dob,
-		Avatar:      fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename),
-		Nickname:    r.PostFormValue("nickname"),
-		Bio:         r.PostFormValue("bio"),
+		// Avatar:      fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename),
+		Nickname: r.PostFormValue("nickname"),
+		Bio:      r.PostFormValue("bio"),
+	}
+	if !withImage {
+		user.Avatar = fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename)
 	}
 
 	if data.ValidateUser(v, user); !v.Valid() {
@@ -74,12 +85,6 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		default:
 			app.serverErrorResponse(w, r, err)
 		}
-		return
-	}
-
-	err = image.SaveImage(filename, app.config.imagesFolder, file)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
 		return
 	}
 
