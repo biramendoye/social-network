@@ -31,6 +31,10 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/followers/list/followees", Chain(app.ListFolloweesHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/followers/unfollow", Chain(app.UnFollowHandler, app.MustAuth(), app.Method(http.MethodPost)))
 
+	//GROUPS
+	router.HandleFunc("/groups/create", Chain(app.CreateGroupHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/groups/demand/member", Chain(app.DemandJoinGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
+
 	// images files
 	fileServer := http.FileServer(http.Dir(app.config.imagesFolder))
 	router.Handle("/static/", http.StripPrefix("/static", fileServer))

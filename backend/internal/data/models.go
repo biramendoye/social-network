@@ -21,6 +21,9 @@ type Models struct {
 	Followers FollowerModel
 	Comments  CommentModel
 	Likes     LikeModel
+	Events     EventModel
+	Groups 	GroupModel
+
 }
 
 func NewModels(db *sql.DB) Models {
@@ -31,5 +34,7 @@ func NewModels(db *sql.DB) Models {
 		Followers: FollowerModel{DB: db},
 		Comments:  CommentModel{DB: db},
 		Likes:     LikeModel{DB: db},
+		Events: EventModel{DB: db},
+		Groups: GroupModel{DB: db},
 	}
 }

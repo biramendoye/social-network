@@ -63,3 +63,7 @@ func (app *application) invalidAuthenticationTokenResponse(w http.ResponseWriter
 	message := "invalid or missing authentication token"
 	app.errorResponse(w, r, http.StatusUnauthorized, message)
 }
+func (app *application) notAutorizedAction(w http.ResponseWriter, r *http.Request) {
+	message := "you must have the permission to do this action"
+	app.errorResponse(w, r, http.StatusNotAcceptable, message)
+}

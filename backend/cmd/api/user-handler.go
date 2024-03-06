@@ -3,9 +3,11 @@ package main
 import (
 	"errors"
 	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
+	"strings"
 	"time"
 )
 
@@ -32,12 +34,12 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 	}
 
 	user := &data.User{
-		Email:     r.PostFormValue("email"),
+		Email:     strings.TrimSpace(html.EscapeString(r.PostFormValue("email"))),
 		Password:  r.PostFormValue("password"),
-		FirstName: r.PostFormValue("firstname"),
-		LastName:  r.PostFormValue("lastname"),
-		Nickname:  r.PostFormValue("nickname"),
-		Bio:       r.PostFormValue("bio"),
+		FirstName: strings.TrimSpace(html.EscapeString(r.PostFormValue("firstname"))),
+		LastName:  strings.TrimSpace(html.EscapeString(r.PostFormValue("lastname"))),
+		Nickname:  strings.TrimSpace(html.EscapeString(r.PostFormValue("nickname"))),
+		Bio:       strings.TrimSpace(html.EscapeString(r.PostFormValue("bio"))),
 	}
 	user.DateOfBirth, _ = time.Parse("2006-01-02", r.PostFormValue("dob"))
 	if filename != "" {

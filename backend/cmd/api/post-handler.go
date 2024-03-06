@@ -2,9 +2,11 @@ package main
 
 import (
 	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
+	"strings"
 )
 
 func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request) {
@@ -32,8 +34,8 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	user := app.contextGetUser(r)
 
 	post := &data.Post{
-		Content:    r.PostFormValue("content"),
 		Status:     r.PostFormValue("status"),
+		Content:    strings.TrimSpace(html.EscapeString(r.PostFormValue("content"))),
 		AuthorID:   user.ID,
 		AuthorName: user.FirstName + user.LastName,
 	}
