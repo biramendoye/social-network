@@ -36,6 +36,7 @@ export default function Signup() {
       }
      }
 
+     
     try {
       const response = await fetch('http://localhost:11111/users/register', {
         method: 'POST',
