@@ -391,6 +391,7 @@ export default function Header(){
                       </i>
                       Sign Out
                     </a>
+                    
                   </li>
                 </ul>
                 <div className="switch-wrapper mt-4 d-flex gap-1 align-items-center">

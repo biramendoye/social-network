@@ -17,7 +17,7 @@ export default function MainContent() {
     }
     const fetchData = async () => {
       try {
-        const response = await fetch('http://localhost:11111/users/posts', {
+        const response = await fetch('http://localhost:11111/posts/list?page=1&page_size=3', {
           method: 'GET', // or 'POST'
           headers: {
             'Content-Type': 'application/json',
