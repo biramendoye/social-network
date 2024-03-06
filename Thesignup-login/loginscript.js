@@ -75,6 +75,9 @@ function validateForm() {
   var email = document.getElementById('email').value;
   var password = document.getElementById('password').value;
   var phoneNumber = document.getElementById('phoneNumber').value;
+  var nickName = document.getElementById('nickName').value;
+  var uname = document.getElementById('uname').value;
+  var pass=document.getElementById('pass').value;
   var errorMessages = [];
 
   // Check for blank fields
@@ -96,6 +99,12 @@ function validateForm() {
   if (password === '') {
       errorMessages.push('Password is required.');
   }
+  if (uname === '') {
+    errorMessages.push('Username is required.');
+}
+  if (pass === '') {
+    errorMessages.push('Password is required.');
+}
 
   // Check date format (YYYY-MM-DD)
   var dateRegex = /^\d{2}\/\d{2}\/\d{4}$/;
