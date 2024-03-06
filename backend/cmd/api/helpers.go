@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"social-network/internal/image"
 	"social-network/internal/validator"
 	"strconv"
 	"strings"
@@ -92,4 +93,24 @@ func (app *application) readInt(qs url.Values, key string, defaultValue int, v *
 		return defaultValue
 	}
 	return i
+}
+
+func (app *application) handleFileUpload(r *http.Request, key string) (string, error) {
+	file, header, err := r.FormFile(key)
+	if err != nil {
+		switch {
+		case errors.Is(err, http.ErrMissingFile):
+			return "", nil
+		default:
+			return "", err
+		}
+	}
+	defer file.Close()
+
+	filename, err := image.ProcessImage(file, header, app.config.imagesFolder)
+	if err != nil {
+		return "", err
+	}
+
+	return filename, nil
 }

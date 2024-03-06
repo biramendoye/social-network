@@ -243,7 +243,7 @@ func ValidateUser(v *validator.Validator, user *User) {
 	v.Check(user.LastName != "", "lastname", "must be provided")
 
 	year := user.DateOfBirth.Year()
-	v.Check(year != 1, "date of birth", "must be provided")
+	v.Check(year != 1, "date of birth", "must be provided with the format yyyy-mm-dd")
 	v.Check(year >= 1960, "date of birth", "must born after 1960")
 	v.Check(year <= time.Now().Year()-18, "date of birth", "you must have 18 years old")
 
