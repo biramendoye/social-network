@@ -110,7 +110,7 @@ func (group GroupModel) UpdateStatus(group_id, user_id int64, status string) err
     false pour recuperer tous les utilisateurs qui demande à rejoindre le groupe.
   - @return la liste des utilisateurs
 */
-func (g GroupModel) DemandToJoin(group_id int64, is_membre bool) ([]User, error) {
+func (g GroupModel) ListDemandToJoin(group_id int64, is_membre bool) ([]User, error) {
 	status := "join"
 	if is_membre {
 		status = "accepted"

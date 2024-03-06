@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
@@ -37,12 +38,12 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 	user := &data.User{
 		Email:       input.Email,
 		Password:    input.Password,
-		FirstName:   input.FirstName,
-		LastName:    input.LastName,
+		FirstName:   html.EscapeString(input.FirstName),
+		LastName:    html.EscapeString(input.LastName),
 		DateOfBirth: dob,
 		Avatar:      input.Avatar,
 		Nickname:    input.Nickname,
-		Bio:         input.Bio,
+		Bio:         html.EscapeString(input.Bio),
 	}
 
 	v := validator.New()

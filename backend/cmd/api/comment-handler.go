@@ -1,6 +1,7 @@
 package main
 
 import (
+	"html"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
@@ -29,7 +30,7 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 	comment := &data.Comment{
-		Content:         input.Content,
+		Content:         html.EscapeString(input.Content),
 		ImageURL:        input.ImageURL,
 		PostID:          int64(input.IDPost),
 		AuthorID:        user.ID,

@@ -46,17 +46,24 @@ func (app *application) DemandJoinGroupHandler(w http.ResponseWriter, r *http.Re
 		app.badRequestResponse(w, r, err)
 		return
 	}
+	//to check if a group with this ID exist
 	group, err := app.models.Groups.GetGroupInfo(group_id)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-	if group.Title == "" {
-		app.notFoundResponse(w, r)
+	user := app.contextGetUser(r)
+	// to check if this user is a member of the group
+	//notice that the admin is also a member with accepted status
+	member, err := app.models.Groups.GetMember(group_id, int(user.ID))
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
 		return
 	}
-	user := app.contextGetUser(r)
-	// TODO if the user is not a member
+	// to check if the member is accepted
+	if member.Status != "accepted" {
+		app.notAutorizedAction(w, r)
+	}
 	err = app.models.Groups.SendRequest(group.ID, user.ID, "join")
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -80,6 +87,17 @@ func (app *application) AcceptDemandHandler(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	user := app.contextGetUser(r)
+	// to check if this user is a member of the group
+	member, err := app.models.Groups.GetMember(group_id, int(user.ID))
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	// to check if the member is accepted
+	if member.Status == "accepted" {
+		app.notAutorizedAction(w, r)
+
+	}
 	err = app.models.Groups.UpdateStatus(group.ID, user.ID, "accepted")
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
