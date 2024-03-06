@@ -1,6 +1,14 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
+import { useRouter } from 'next/router';
+
+
 export default function Header(){
+  const router = useRouter();
+  const handleSignout = () => {
+    localStorage.removeItem('token');
+    router.push('/signin');
+  };
     return(
 <>
   {/* header-section start */}
@@ -384,13 +392,15 @@ export default function Header(){
                     </a>
                   </li>
                   <li>
-                    <a href="#" className="mdtxt">
+                    <button>
+                    <a  className="mdtxt" onClick={handleSignout}>
                       <i className="material-symbols-outlined mat-icon">
                         {" "}
                         power_settings_new{" "}
                       </i>
                       Sign Out
                     </a>
+                    </button>
                     
                   </li>
                 </ul>

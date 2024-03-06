@@ -2,22 +2,17 @@ import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
 import AddIcon from "../assets/images/add.png"
 import { useEffect, useState } from "react";
-import { useRouter } from 'next/router';
+
 
 export default function MainContent() {
   const [posts, setPosts] = useState([]);
-  const router = useRouter();
+  
   useEffect(() => {
     const token = localStorage.getItem('token');
-    console.log(token);
-    if (!token) {
-      router.push('/signin');
-
-      return;
-    }
     const fetchData = async () => {
       try {
-        const response = await fetch('http://localhost:11111/posts/list?page=1&page_size=3', {
+        // http://localhost:11111/posts/list?page=1&page_size=3
+        const response = await fetch('http://localhost:11111/posts/list', {
           method: 'GET', // or 'POST'
           headers: {
             'Content-Type': 'application/json',
@@ -102,7 +97,7 @@ export default function MainContent() {
                     </a>
                   </li>
                 </ul>
-                <form action="#" className="w-100 position-relative">
+                <button>
                   <ul className="d-flex justify-content-between flex-wrap mt-3 gap-3">
                     <li
                       className="d-flex align-items-center gap-2"
@@ -121,7 +116,7 @@ export default function MainContent() {
                       <span>Create Post</span>
                     </li>
                   </ul>
-                </form>
+                </button>
               </div>
 
               {/* BARRE A COTE FIN */}
@@ -237,10 +232,11 @@ export default function MainContent() {
                       </div>
                       <div className="post-img">
                         <Image
-                          src={`http://${post.image}`}
+                          src={`${post.image}`}
                           width={700}
                           height={500}
                           alt="Picture of the author"
+                          style={{ maxHeight: '500px', objectFit: 'cover' }}
                         />
                       </div>
                     </div>
