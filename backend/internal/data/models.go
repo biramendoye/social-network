@@ -19,12 +19,9 @@ type Models struct {
 	Tokens    TokenModel
 	Posts     PostModel
 	Followers FollowerModel
-<<<<<<< HEAD
 	Groups    GroupModel
-=======
 	Comments  CommentModel
 	Likes     LikeModel
->>>>>>> bindoye
 }
 
 func NewModels(db *sql.DB) Models {
@@ -33,11 +30,6 @@ func NewModels(db *sql.DB) Models {
 		Tokens:    TokenModel{DB: db},
 		Posts:     PostModel{DB: db},
 		Followers: FollowerModel{DB: db},
-<<<<<<< HEAD
 		Groups:    GroupModel{DB: db},
-=======
-		Comments:  CommentModel{DB: db},
-		Likes:     LikeModel{DB: db},
->>>>>>> bindoye
 	}
 }

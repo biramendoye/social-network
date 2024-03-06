@@ -31,7 +31,7 @@ func (app *application) createGroupHandler(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	err = app.writeJSON(w, http.StatusCreated, envelope{"group": group}, nil)
-	if err!= nil {
-        app.serverErrorResponse(w, r, err)
-    }
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
 }
