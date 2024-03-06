@@ -4,6 +4,6 @@ CREATE TABLE IF NOT EXISTS groups(
     description TEXT NOT NULL,
 	image_url TEXT DEFAULT "",
 	created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    user_id INTEGER NOT NULL,
+    admin_id INTEGER NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );

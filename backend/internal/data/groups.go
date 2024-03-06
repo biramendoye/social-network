@@ -35,7 +35,7 @@ type GroupModel struct {
  */
 func (c GroupModel) Insert(group *Group) error {
 	query := `
-		INSERT INTO groups (title, description, image_url, user_id) 
+		INSERT INTO groups (title, description, image_url, admin_id) 
 		VALUES (?,?,?,?) 
 		RETURNING id, created_at`
 	args := []interface{}{group.Title, group.Description, group.ImageCouverture, group.AdminID}
@@ -103,7 +103,7 @@ func (group GroupModel) UpdateStatus(group_id, user_id int64, status string) err
 }
 
 /*
-  - Liste les utilisateurs qui ont demandés à rejoindre le groupe ou
+  - Liste les utilisateurs qui ont demandés à rejoindre le groupe
   - ou les utilisateurs qui sont déja membre du groupe.
   - @group_id: l'ID du group
   - @is_membre: true pour recuperer tous les utilisateurs acceptés dans le groupe et
@@ -152,7 +152,7 @@ func (g GroupModel) ListDemandToJoin(group_id int64, is_membre bool) ([]User, er
 }
 
 /*
-* Liste tous les groupes.
+* Liste tous les groupes dans lequel se trouve un un utilisateur donné.
 * @user_id: l'ID de l'utilisateur
 * @return la liste des groupes
  */
@@ -164,32 +164,25 @@ func (g GroupModel) GetGroups(user_id int) ([]Group, error) {
 		groups.description,
 		groups.created_at,
 		groups.image_url AS image_couverture,
-		users.id AS admin_id,
-		users.firstname || ' ' || users.lastname AS admin_name,
-		users.avatar AS admin_avatar, 
+		users.id AS member_id,
+		users.firstname || ' ' || users.lastname AS member_name,
+		users.avatar AS member_avatar, 
 		members.status
 	FROM groups 
-	INNER JOIN users
-	On groups.user_id = users.id
-	INNER JOIN members 
-	ON groups.id = members.group_id 
+	INNER JOIN users On groups.admin_id = users.id
+	INNER JOIN members ON groups.id = members.group_id 
 	WHERE members.user_id = ?`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
-
 	rows, err := g.DB.QueryContext(ctx, query, user_id)
 	if err != nil {
 		return nil, err
 	}
-
 	defer rows.Close()
-
 	groups := []Group{}
-
 	for rows.Next() {
 		var group Group
-
 		err = rows.Scan(
 			&group.ID,
 			&group.Title,
@@ -208,6 +201,58 @@ func (g GroupModel) GetGroups(user_id int) ([]Group, error) {
 	}
 	return groups, nil
 }
+
+/*
+* Liste tous les groupes  pourlesquels un utilisateur peut s'inscrire.
+* @user_id: l'ID de l'utilisateur
+* @return la liste des groupes
+ */
+ func (g GroupModel) GetRecommandedGroups(user_id int) ([]Group, error) {
+	query := `
+	SELECT 
+		groups.id,
+		groups.title,
+		groups.description,
+		groups.created_at,
+		groups.image_url AS image_couverture,
+		users.id AS admin_id,
+		users.firstname || ' ' || users.lastname AS admin_name,
+		users.avatar AS admin_avatar, 
+		COALESCE(members.status, '') AS status
+	FROM groups 
+	INNER JOIN users On groups.admin_id = users.id
+	LEFT JOIN members ON groups.id = members.group_id 
+	WHERE members.user_id IS NULL`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+	rows, err := g.DB.QueryContext(ctx, query, user_id)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	groups := []Group{}
+	for rows.Next() {
+		var group Group
+		err = rows.Scan(
+			&group.ID,
+			&group.Title,
+			&group.Description,
+			&group.CreatedAt,
+			&group.ImageCouverture,
+			&group.AdminID,
+			&group.AdminName,
+			&group.AdminAvatar,
+			&group.Status)
+		if err != nil {
+			return nil, err
+		}
+
+		groups = append(groups, group)
+	}
+	return groups, nil
+}
+
 
 /*
 * Pour recupérer un groupe.
