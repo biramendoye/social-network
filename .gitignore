@@ -6,11 +6,11 @@ backend/images/*.png
 backend/images/*.gif
 backend/cmd/cli/img/*
 # frontend
-frontend/node_modules
+frontend/app/node_modules
 frontend/.pnp
 frontend/.pnp.js
 frontend/.yarn/install-state.gz
-frontend/.next/
+frontend/app/.next/
 frontend/out/
 frontend/build
 frontend/coverage
