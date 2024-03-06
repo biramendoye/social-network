@@ -6,6 +6,7 @@ import (
 	"social-network/internal/data"
 	"social-network/internal/validator"
 	"strconv"
+	"strings"
 )
 
 func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request) {
@@ -30,7 +31,7 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 	comment := &data.Comment{
-		Content:         html.EscapeString(input.Content),
+		Content:         strings.TrimSpace(html.EscapeString(input.Content)),
 		ImageURL:        input.ImageURL,
 		PostID:          int64(input.IDPost),
 		AuthorID:        user.ID,
