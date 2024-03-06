@@ -29,10 +29,17 @@ export default function Signup() {
       setError('Please fill in all required fields');
       return;
     }
+    const data = new FormData();
+    for (const key in formData) {
+      if (formData.hasOwnProperty(key)) {
+         data.append(key, formData[key]);
+      }
+     }
+
     try {
       const response = await fetch('http://localhost:11111/users/register', {
         method: 'POST',
-        body: formData,
+        body: data,
       });
 
       if (response.ok) {
@@ -75,7 +82,7 @@ export default function Signup() {
       {error && <div className="error">{error}</div>}
       {successMessage && <div className="success">{successMessage}</div>} {/* Display success message */}
 
-      <form onSubmit={registerSubmit} >
+      <form onSubmit={registerSubmit} enctype="multipart/form-data">
         <input
           type="email"
           name="email"

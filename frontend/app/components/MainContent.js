@@ -237,7 +237,7 @@ export default function MainContent() {
                       </div>
                       <div className="post-img">
                         <Image
-                          src={`${post.image}`}
+                          src={`http://${post.image}`}
                           width={700}
                           height={500}
                           alt="Picture of the author"

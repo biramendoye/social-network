@@ -26,6 +26,7 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 
 	file, header, err := r.FormFile("avatar")
 	isFileMissing = errors.Is(err, http.ErrMissingFile)
+	fmt.Println(isFileMissing)
 	if err != nil && !isFileMissing {
 		app.serverErrorResponse(w, r, err)
 		return
