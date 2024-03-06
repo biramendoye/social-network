@@ -12,6 +12,10 @@ import (
 
 func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Request) {
 	v := validator.New()
+	var (
+		isFileMissing bool
+		filename      string
+	)
 
 	err := r.ParseMultipartForm(10 << 20)
 	if err != nil {
@@ -21,30 +25,20 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 	}
 
 	file, header, err := r.FormFile("avatar")
-	if err != nil && !errors.Is(err, http.ErrMissingFile) {
+	isFileMissing = errors.Is(err, http.ErrMissingFile)
+	if err != nil && !isFileMissing {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-	withImage := errors.Is(err, http.ErrMissingFile)
-	filename := "" 
 
-	if !withImage {
-		err = image.ProcessImage(file)
+	if !isFileMissing {
+		filename, err = image.ProcessImage(file, header, app.config.imagesFolder)
 		if err != nil {
 			v.AddError("avatar", err.Error())
 			app.failedValidationResponse(w, r, v.Errors)
 			return
 		}
-		filename, err := image.RenameImage(header)
-		if err != nil {
-			app.serverErrorResponse(w, r, err)
-			return
-		}
-		err = image.SaveImage(filename, app.config.imagesFolder, file)
-		if err != nil {
-			app.serverErrorResponse(w, r, err)
-			return
-		}
+		defer file.Close()
 	}
 
 	dob, err := time.Parse("2006-01-02", r.PostFormValue("dob"))
@@ -60,12 +54,12 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		FirstName:   r.PostFormValue("firstname"),
 		LastName:    r.PostFormValue("lastname"),
 		DateOfBirth: dob,
-		// Avatar:      fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename),
-		Nickname: r.PostFormValue("nickname"),
-		Bio:      r.PostFormValue("bio"),
+		Nickname:    r.PostFormValue("nickname"),
+		Bio:         r.PostFormValue("bio"),
 	}
-	if !withImage {
-		user.Avatar = fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename)
+
+	if !isFileMissing {
+		user.Avatar = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
 	}
 
 	if data.ValidateUser(v, user); !v.Valid() {
@@ -92,8 +86,6 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
-
-	file.Close()
 }
 
 func (app *application) createAuthTokenHandler(w http.ResponseWriter, r *http.Request) {
