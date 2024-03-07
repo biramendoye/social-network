@@ -23,7 +23,7 @@ export default function MainContent() {
         if (response.ok) {
           setPosts(responseData.posts)
           console.log('Server response:', responseData.posts);
-
+          console.log('User :', responseData.user);
         } else {
           console.log('Error', responseData.error);
         }
