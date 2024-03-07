@@ -39,7 +39,8 @@ func (app *application) CreateGroupHandler(w http.ResponseWriter, r *http.Reques
 		app.serverErrorResponse(w, r, err)
 	}
 }
-//Pour rejoindre un group
+
+// Pour rejoindre un group
 func (app *application) DemandJoinGroupHandler(w http.ResponseWriter, r *http.Request) {
 	group_id, err := strconv.Atoi(r.URL.Query().Get("group-id"))
 	if err != nil {
@@ -52,7 +53,7 @@ func (app *application) DemandJoinGroupHandler(w http.ResponseWriter, r *http.Re
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
-	}	
+	}
 	err = app.models.Groups.SendRequest(group.ID, user.ID, "join")
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -63,7 +64,8 @@ func (app *application) DemandJoinGroupHandler(w http.ResponseWriter, r *http.Re
 		app.serverErrorResponse(w, r, err)
 	}
 }
-//Pour inviter un utilisateur à joindre le groupe
+
+// Pour inviter un utilisateur à joindre le groupe
 func (app *application) InviteJoinGroupHandler(w http.ResponseWriter, r *http.Request) {
 	group_id, err := strconv.Atoi(r.URL.Query().Get("group-id"))
 	if err != nil {
@@ -78,7 +80,7 @@ func (app *application) InviteJoinGroupHandler(w http.ResponseWriter, r *http.Re
 	user := app.contextGetUser(r)
 	//check if guess is a user
 	guess, err := app.models.Users.GetUserByID(guess_id)
-	if err != nil{
+	if err != nil {
 		app.notFoundResponse(w, r)
 		return
 	}
@@ -109,9 +111,10 @@ func (app *application) InviteJoinGroupHandler(w http.ResponseWriter, r *http.Re
 		app.serverErrorResponse(w, r, err)
 	}
 }
-//Pour accepter une demande 
-func (app *application) AcceptDemandGroupHandler(w http.ResponseWriter, r *http.Request) {
-	app.contextGetUser(r)
+
+// Pour accepter la demande d'un utilisateur par un admin du groupe.
+func (app *application) AcceptJoinByAdminHandler(w http.ResponseWriter, r *http.Request) {
+	user := app.contextGetUser(r)
 	guess_id, err := strconv.Atoi(r.URL.Query().Get("guess-id"))
 	if err != nil {
 		app.badRequestResponse(w, r, err)
@@ -119,7 +122,7 @@ func (app *application) AcceptDemandGroupHandler(w http.ResponseWriter, r *http.
 	}
 	//check if guess is a user
 	guess, err := app.models.Users.GetUserByID(guess_id)
-	if err != nil{
+	if err != nil {
 		app.notFoundResponse(w, r)
 		return
 	}
@@ -134,6 +137,11 @@ func (app *application) AcceptDemandGroupHandler(w http.ResponseWriter, r *http.
 		app.serverErrorResponse(w, r, err)
 		return
 	}
+	//check if user is a the admin of the group
+	if group.AdminID != user.ID {
+		app.notAutorizedAction(w, r)
+		return
+	}
 	// to check if this user is a member of the group
 	member, err := app.models.Groups.GetMember(group_id, int(guess.ID))
 	if err != nil {
@@ -146,6 +154,42 @@ func (app *application) AcceptDemandGroupHandler(w http.ResponseWriter, r *http.
 
 	}
 	err = app.models.Groups.UpdateStatus(group.ID, guess.ID, "accepted")
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	err = app.writeJSON(w, http.StatusCreated, envelope{"group": group}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+// Pour accepter la demande par un utilisateur.
+func (app *application) AcceptJoinByUserHandler(w http.ResponseWriter, r *http.Request) {
+	user := app.contextGetUser(r)
+	group_id, err := strconv.Atoi(r.URL.Query().Get("group-id"))
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+	//check if group exist
+	group, err := app.models.Groups.GetGroupInfo(group_id)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	// to check if this user is a member of the group
+	member, err := app.models.Groups.GetMember(group_id, int(user.ID))
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	// to check if the member is accepted
+	if member.Status == "accepted" {
+		app.notAutorizedAction(w, r)
+
+	}
+	err = app.models.Groups.UpdateStatus(group.ID, user.ID, "accepted")
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return

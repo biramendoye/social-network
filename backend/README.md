@@ -96,7 +96,10 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer KWUP4KIUQ27XI
 # pour inviter un utilisateur à rejoindre un groupe
 curl -H "Content-Type: application/json" -H "Authorization: Bearer KWUP4KIUQ27XIGEI4R4W6BY3MY" 'localhost:11111/groups/invite/member?group-id=1&guess-id=2'
 
-# demande pour accepter un groupe
-curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/accept/member?group-id=1'
+#Pour accepter um membre qui demande à inscrire à un groupe par l'admin
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/accept/admin?group-id=1&guess-id=1'
+
+#Pour qu'un utilisateur accepte la demande d'adhésion à un groupe
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/accept/user?group-id=1'
 ```
 
