@@ -20,13 +20,13 @@ curl -i -X POST \
 curl -i -X POST \
  -H "Content-Type: application/json" \
  -d '{
-"email": "birame@gmail.com",
-"password": "biramendoye",
-"firstname": "Birame",
-"lastname": "Ndoye",
+"email": "moussa@gmail.com",
+"password": "moussadiop",
+"firstname": "moussa",
+"lastname": "diop",
 "dob": "1996-01-01",
 "avatar": "http://example.com/avatar.jpg",
-"nickname": "bindoye",
+"nickname": "moudiop",
 "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
 }' \
  localhost:11111/users/register
@@ -35,8 +35,8 @@ curl -i -X POST \
 curl -i -X POST \
  -H "Content-Type: application/json" \
  -d '{
-"email": "birame@gmail.com",
-"password": "biramendoye"
+"email": "moussa@gmail.com",
+"password": "moussadiop"
 }' \
  localhost:11111/users/login
 
@@ -89,10 +89,14 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer J7T2XRYLJJB25
 
 # create new group 
 # NB: utiliser postMan pour pouvoir envoyer un formulaire
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer S5EUJXHUH2XOAQRTE4Y2ACLE6U" -d '{"title":"Les hacker","description":"Ici on ne partage que du piratage"}' localhost:11111/groups/create
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer UWRX7ISCSR44GXUYRLBJZU52WU" -d '{"title":"Groupe 1","description":"Ici on ne partage que du piratage"}' localhost:11111/groups/create
 
 # demande pour rejoindre un groupe
-curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/demand/member?group-id=1'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer KWUP4KIUQ27XIGEI4R4W6BY3MY" 'localhost:11111/groups/demand/member?group-id=1'
+# pour inviter un utilisateur à rejoindre un groupe
+curl -H "Content-Type: application/json" -H "Authorization: Bearer KWUP4KIUQ27XIGEI4R4W6BY3MY" 'localhost:11111/groups/invite/member?group-id=1&guess-id=2'
 
+# demande pour accepter un groupe
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/accept/member?group-id=1'
 ```
 

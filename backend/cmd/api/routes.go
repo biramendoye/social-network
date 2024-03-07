@@ -34,6 +34,8 @@ func (app *application) routes() http.Handler {
 	//GROUPS
 	router.HandleFunc("/groups/create", Chain(app.CreateGroupHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/groups/demand/member", Chain(app.DemandJoinGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/groups/invite/member", Chain(app.InviteJoinGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/groups/accept/member", Chain(app.AcceptDemandGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
 	// images files
 	fileServer := http.FileServer(http.Dir(app.config.imagesFolder))

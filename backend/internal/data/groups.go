@@ -3,6 +3,7 @@ package data
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"social-network/internal/validator"
 	"strings"
@@ -20,10 +21,10 @@ type Group struct {
 	AdminName       string    `json:"admin_name"`
 	AdminAvatar     string    `json:"admin_avatar"`
 }
-type Member struct{
+type Member struct {
 	GroupId int
-	UserId int
-	Status string
+	UserId  int
+	Status  string
 }
 
 type GroupModel struct {
@@ -73,7 +74,7 @@ func (f GroupModel) SendRequest(group_id, user_id int64, status string) error {
 * Pour accepter ou refuser une invitation.
  */
 func (group GroupModel) UpdateStatus(group_id, user_id int64, status string) error {
-	if strings.ToLower(status) != "accepted" || strings.ToLower(status) != "rejected" {
+	if strings.ToLower(status) != "accepted" && strings.ToLower(status) != "rejected" {
 		return fmt.Errorf("status not valid you must use accepted or rejected")
 	}
 	query := `
@@ -152,6 +153,52 @@ func (g GroupModel) ListDemandToJoin(group_id int64, is_membre bool) ([]User, er
 }
 
 /*
+* Liste tous les groupes existants.
+* @return la liste des groupes
+ */
+func (g GroupModel) GetAllGroups() ([]Group, error) {
+	query := `
+	SELECT 
+		groups.id,
+		groups.title,
+		groups.description,
+		groups.created_at,
+		groups.image_url AS image_couverture,
+		users.id AS member_id,
+		users.firstname || ' ' || users.lastname AS member_name,
+		users.avatar AS member_avatar, 
+	FROM groups 
+	INNER JOIN users On groups.admin_id = users.id`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+	rows, err := g.DB.QueryContext(ctx, query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	groups := []Group{}
+	for rows.Next() {
+		var group Group
+		err = rows.Scan(
+			&group.ID,
+			&group.Title,
+			&group.Description,
+			&group.CreatedAt,
+			&group.ImageCouverture,
+			&group.AdminID,
+			&group.AdminName,
+			&group.AdminAvatar)
+		if err != nil {
+			return nil, err
+		}
+
+		groups = append(groups, group)
+	}
+	return groups, nil
+}
+
+/*
 * Liste tous les groupes dans lequel se trouve un un utilisateur donné.
 * @user_id: l'ID de l'utilisateur
 * @return la liste des groupes
@@ -203,63 +250,11 @@ func (g GroupModel) GetGroups(user_id int) ([]Group, error) {
 }
 
 /*
-* Liste tous les groupes  pourlesquels un utilisateur peut s'inscrire.
-* @user_id: l'ID de l'utilisateur
-* @return la liste des groupes
- */
- func (g GroupModel) GetRecommandedGroups(user_id int) ([]Group, error) {
-	query := `
-	SELECT 
-		groups.id,
-		groups.title,
-		groups.description,
-		groups.created_at,
-		groups.image_url AS image_couverture,
-		users.id AS admin_id,
-		users.firstname || ' ' || users.lastname AS admin_name,
-		users.avatar AS admin_avatar, 
-		COALESCE(members.status, '') AS status
-	FROM groups 
-	INNER JOIN users On groups.admin_id = users.id
-	LEFT JOIN members ON groups.id = members.group_id 
-	WHERE members.user_id IS NULL`
-
-	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
-	defer cancel()
-	rows, err := g.DB.QueryContext(ctx, query, user_id)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	groups := []Group{}
-	for rows.Next() {
-		var group Group
-		err = rows.Scan(
-			&group.ID,
-			&group.Title,
-			&group.Description,
-			&group.CreatedAt,
-			&group.ImageCouverture,
-			&group.AdminID,
-			&group.AdminName,
-			&group.AdminAvatar,
-			&group.Status)
-		if err != nil {
-			return nil, err
-		}
-
-		groups = append(groups, group)
-	}
-	return groups, nil
-}
-
-
-/*
 * Pour recupérer un groupe.
 * @user_id: l'ID de l'utilisateur
 * @return la liste des groupes
  */
-func (g GroupModel) GetGroupInfo(group_id int) (Group, error) {
+func (g GroupModel) GetGroupInfo(group_id int) (*Group, error) {
 	query := `
 	SELECT 
 		groups.id,
@@ -272,7 +267,7 @@ func (g GroupModel) GetGroupInfo(group_id int) (Group, error) {
 		users.avatar AS admin_avatar
 	FROM groups 
 	INNER JOIN users
-	On groups.user_id = users.id
+	On groups.admin_id = users.id
 	WHERE groups.id = ?`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
@@ -288,25 +283,35 @@ func (g GroupModel) GetGroupInfo(group_id int) (Group, error) {
 		&group.AdminName,
 		&group.AdminAvatar)
 	if err != nil {
-		return Group{}, err
+		switch {
+		case errors.Is(err, sql.ErrNoRows):
+			return nil, ErrRecordNotFound
+		default:
+			return nil, err
+		}
 	}
-	return group, nil
+	return &group, nil
 }
 
-func (g GroupModel) GetMember(group_id, user_id int) (Member, error){
+func (g GroupModel) GetMember(group_id, user_id int) (*Member, error) {
 	query := `SELECT group_id, user_id, status from members 
 			  WHERE user_id = ? AND group_id= ?`
-			  ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
-			  defer cancel()
-			  var member Member
-			  err := g.DB.QueryRowContext(ctx, query, user_id, group_id).Scan(
-				&member.GroupId,
-				&member.UserId,
-				&member.Status)
-			  if err != nil {
-				  return Member{}, err
-			  }
-			  return member, nil
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+	var member Member
+	err := g.DB.QueryRowContext(ctx, query, user_id, group_id).Scan(
+		&member.GroupId,
+		&member.UserId,
+		&member.Status)
+	if err != nil {
+		switch {
+		case errors.Is(err, sql.ErrNoRows):
+			return nil, ErrRecordNotFound
+		default:
+			return nil, err
+		}
+	}
+	return &member, nil
 }
 
 func ValidateGroup(v *validator.Validator, group *Group) {
