@@ -29,25 +29,31 @@ The `Makefile` in the project root contains commands to easily create and work w
 
 > Hint: You can run `$ make help` at any time for a reminder of these commands.
 
-| ENDPOINTS                   | DESCRIPTION                                                                | METHOD       |
-| :-------------------------- | -------------------------------------------------------------------------- | ------------ |
-| `/users/register`           | Register a new user : return the user newly created                        | **_POST_**   |
-| `/users/login`              | Authenticate a user : return a new token                                   | **_POST_**   |
-| `/users/posts`              | List all post created by the authenticated user                            | **_GET_**    |
-| `/users/list`               | List all users in alphabetic order                                         | **_GET_**    |
-| `/posts/create`             | Create a new post                                                          | **_POST_**   |
-| `/posts/list`               | List all post with pagination                                              | **_GET_**    |
-| `/comments/create`          | Create a new comment                                                       | **_POST_**   |
-| `/comments/list`            | List comments of a post                                                    | **_GET_**    |
-| `/followers/follow`         | Send a request for Friendship                                              | **_POST_**   |
-| `/followers/status`         | Update the friendship status when the user accept or reject                | **_PUT_**    |
-| `/followers/list`           | Provide the users who follow your account                                  | **_GET_**    |
-| `/followers/list/followees` | Provide the list of users that you, as the account owner, choose to follow | **_GET_**    |
-| `/followers/unfollow`       | Unfollow a user                                                            | **_DELETE_** |
-| `/likes`                    | Like a post                                                                | **_POST_**   |
-| `/likes/list`               | List of posts liked by a user                                              | **_GET_**    |
-| `/groups/create`            | Create a new group of users                                                | **_POST_**   |
-| `/groups/demand/member`     | send request to join a group                                               | **_POST_**   |
+| ENDPOINTS                                | DESCRIPTION                                                                | METHOD       |
+| :--------------------------------------- | -------------------------------------------------------------------------- | ------------ |
+| `/users/register`                        | Register a new user : return the user newly created                        | **_POST_**   |
+| `/users/login`                           | Authenticate a user : return a new token                                   | **_POST_**   |
+| `/users/posts`                           | List all post created by the authenticated user                            | **_GET_**    |
+| `/users/list`                            | List all users in alphabetic order                                         | **_GET_**    |
+| `/posts/create`                          | Create a new post                                                          | **_POST_**   |
+| `/posts/list`                            | List all post with pagination                                              | **_GET_**    |
+| `/comments/create`                       | Create a new comment                                                       | **_POST_**   |
+| `/comments/list`                         | List comments of a post                                                    | **_GET_**    |
+| `/followers/follow`                      | Send a request for Friendship                                              | **_POST_**   |
+| `/followers/status`                      | Update the friendship status when the user accept or reject                | **_PUT_**    |
+| `/followers/list`                        | Provide the users who follow your account                                  | **_GET_**    |
+| `/followers/list/followees`              | Provide the list of users that you, as the account owner, choose to follow | **_GET_**    |
+| `/followers/unfollow`                    | Unfollow a user                                                            | **_DELETE_** |
+| `/likes`                                 | Like a post                                                                | **_POST_**   |
+| `/likes/list`                            | List of posts liked by a user                                              | **_GET_**    |
+| `/groups/create`                         | Create a new group of users                                                | **_POST_**   |
+| `/groups/demand/member?group-id`         | send request to join a group                                               | **_GET_**    |
+| `/groups/invite/member?group-id&user-id` | Send invitation                                                            | **_GET_**    |
+| `/groups/accept/admin?group-id&user-id`  | Accept a new member by admin                                               | **_GET_**    |
+| `/groups/accept/user?group-id`           | Accept an invitation from a group member                                   | **_POST_**   |
+| `/groups/list/accepted-group`            | list all groups where a member is accepted                                 | **_GET_**    |
+| `/groups/list/demand-group?group-id`     | list all groups requested to join                                          | **_GET_**    |
+| `/groups/list/suggested-group?group-id`  | list all groups where a user is not present                                | **_GET_**    |
 
 ## Code conventions
 

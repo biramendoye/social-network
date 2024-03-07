@@ -30,6 +30,13 @@ type AuthResponse struct {
 	} `json:"authentication_token"`
 }
 
+type Group struct {
+	Title           string `json:"title"`
+	Description     string `json:"decription"`
+	ImageCouverture string `json:"group_image"`
+	AdminID         int64  `json:"admin_id"`
+}
+
 func Authenticate(email, password string) string {
 	jsonData := fmt.Sprintf(`{"password": %q, "email": %q}`, password, email)
 	res, err := SendPostRequest("http://localhost:11111/users/login", "", []byte(jsonData))

@@ -167,3 +167,21 @@ func CreatePost(post Post, token string) {
 		fmt.Println("Post ✅")
 	}
 }
+
+func CreateGroup(group Group, token string) {
+	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/posts/create",
+		"-H", "Content-Type: multipart/form-data",
+		"-H", fmt.Sprintf("Authorization: Bearer %v", token),
+		"-F", fmt.Sprintf(`image=@%v`, group.ImageCouverture),
+		"-F", fmt.Sprintf("description=%v", group.Description),
+		"-F", fmt.Sprintf("admin_id=%v", group.AdminID),
+		"-F", fmt.Sprintf("title=%v", group.Title))
+
+	// Execute the command
+	_, err := cmd.CombinedOutput()
+	if err != nil {
+		fmt.Printf("❌Error %v\n", err)
+	} else {
+		fmt.Println("Post ✅")
+	}
+}
