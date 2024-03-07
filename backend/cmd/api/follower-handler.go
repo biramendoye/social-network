@@ -29,13 +29,13 @@ func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-    if follower.ProfileStatus == "public"{
+	if follower.ProfileStatus == "public" {
 
-	err = app.models.Followers.UpdateStatus(input.FollowerID, user.ID, "accepted")
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
+		err = app.models.Followers.UpdateStatus(input.FollowerID, user.ID, "accepted")
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
 
 	}
 	err = app.writeJSON(w, http.StatusCreated, envelope{"success": true}, nil)
@@ -69,7 +69,6 @@ func (app *application) updateFollowingStatusHandler(w http.ResponseWriter, r *h
 		return
 	}
 
-
 	err = app.models.Followers.UpdateStatus(follower.ID, user.ID, input.StatusAction)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -94,7 +93,6 @@ func (app *application) UnFollowHandler(w http.ResponseWriter, r *http.Request) 
 	}
 
 	user := app.contextGetUser(r)
-
 
 	follower, err := app.models.Users.GetUserByID(int(input.FolloweeID))
 	if err != nil {

@@ -75,7 +75,7 @@ func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
 		LEFT JOIN likes 
 		ON posts.id = likes.post_id 
 		GROUP BY posts.id 
-		ORDER BY posts.id ASC 
+		ORDER BY posts.created_at DESC 
 		LIMIT ? OFFSET ?`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
@@ -139,7 +139,7 @@ func (p PostModel) GetUserPosts(userID int, filters Filters) ([]*Post, Metadata,
 		JOIN users 
 		ON posts.user_id = users.id 
 		WHERE users.id = ? 
-		ORDER BY posts.id ASC 
+		ORDER BY posts.created_at DESC 
 		LIMIT ? OFFSET ?`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
@@ -212,4 +212,5 @@ func (p PostModel) Delete(id int) error {
 
 func ValidatePost(v *validator.Validator, post *Post) {
 	v.Check(post.Content != "", "content", "must be provided")
+	v.Check(validator.In(post.Status, "public", "private", "followers"), "status", "")
 }
