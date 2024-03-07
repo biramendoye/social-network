@@ -38,13 +38,13 @@ export default function MainContentAllFriend() {
                                 </div>
                                 <ul className="profile-link mt-7 mb-7 pb-7">
                                     <li>
-                                        <a href="friend-request.html" className="d-flex gap-4">
+                                        <a href="/friendrequest" className="d-flex gap-4">
                                             <i className="material-symbols-outlined mat-icon"> person </i>
                                             <span>Friend Request</span>
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="all-friend.html" className="d-flex gap-4 active">
+                                        <a href="/allfriend" className="d-flex gap-4 active">
                                             <i className="material-symbols-outlined mat-icon"> person </i>
                                             <span>All Friend</span>
                                         </a>

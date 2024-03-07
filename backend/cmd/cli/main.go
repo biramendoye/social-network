@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"os/exec"
 	"time"
 )
 
@@ -20,8 +21,8 @@ func main() {
 			Password:    "testinG321",
 			FirstName:   "Birame",
 			LastName:    "NDOYE",
-			DateOfBirth: time.Now().AddDate(-20, 0, 0),
-			Avatar:      "https://avatar.iran.liara.run/public/boy?username=Bin",
+			DateOfBirth: "2000-12-01",
+			Avatar:      "./cmd/cli/img/users/birame.png",
 			Nickname:    "bindoye",
 			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
 		},
@@ -30,8 +31,8 @@ func main() {
 			Password:    "testinG321",
 			FirstName:   "Amadou Tidiane",
 			LastName:    "DIALLO",
-			DateOfBirth: time.Now().AddDate(-43, -1, 3),
-			Avatar:      "https://avatar.iran.liara.run/public/boy?username=ama ",
+			DateOfBirth: "1997-03-11",
+			Avatar:      "./cmd/cli/img/users/amadou.jpg",
 			Nickname:    "amadoutidiallo",
 			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
 		},
@@ -40,8 +41,8 @@ func main() {
 			Password:    "testinG321",
 			FirstName:   "Mouhamed",
 			LastName:    "DIOUF",
-			DateOfBirth: time.Now().AddDate(-18, 9, 31),
-			Avatar:      "https://avatar.iran.liara.run/public/boy?username=mou",
+			DateOfBirth: "1968-05-11",
+			Avatar:      "./cmd/cli/img/users/mouhamed.jpg",
 			Nickname:    "mouhameddiouf",
 			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
 		},
@@ -50,54 +51,55 @@ func main() {
 	userposts := map[int][]Post{
 		1: {
 			{
-				Content: `Nullam mattis pellentesque tempor. Donec interdum dignissim porta. Proin sit amet efficitur odio, sed interdum magna.
-				Vestibulum semper tellus ut euismod eleifend. Duis fermentum sapien et scelerisque mollis.
-				Quisque egestas massa augue, sed interdum metus volutpat ut. Sed porttitor tincidunt malesuada.
-				Praesent bibendum varius enim sed sollicitudin. Mauris a placerat tellus. Etiam eu quam id nibh facilisis semper auctor a.`,
+				Content: `Africa, a continent rich in diversity and history, is home to a myriad of cultures, landscapes, and wildlife. 
+				From the majestic mountains of the Atlas to the sprawling savannahs, Africa's beauty is unparalleled. 
+				From the bustling cities of Lagos and Nairobi to the serene tranquility of the Sahara, Africa offers a unique blend of urban sophistication and natural wonders. 
+				This vibrant continent is a testament to human resilience, showcasing the strength and creativity of its people.`,
 				Status:   "public",
-				ImageURL: "https://avatar.iran.liara.run/public/boy?username=post",
+				ImageURL: "./cmd/cli/img/posts/africa.jpg",
 			},
 			{
-				Content: `Malcolm X, born Malcolm Little on May 19, 1925, in Omaha, Nebraska, was a pivotal figure 
-				in the African American civil rights movement and a prominent human rights activist. 
+				Content: `Malcolm X, born Malcolm Little on May 19, 1925, in Omaha, Nebraska, was a pivotal figure
+				in the African American civil rights movement and a prominent human rights activist.
 				He was known for his advocacy of Black empowerment and the promotion of Islam within the Black community. `,
 				Status:   "public",
-				ImageURL: "https://loremflickr.com/320/240/black,muslim",
+				ImageURL: "./cmd/cli/img/posts/malcolm.jpg",
 			},
 		},
 		2: {
 			{
-				Content: `
-				Ut varius eros ut dolor blandit, eget tristique mi scelerisque. Praesent ut enim a nisl accumsan ornare. Suspendisse rhoncus augue. `,
+				Content: `Senegal faces political turmoil with the postponement of the presidential election by President Macky Sall, sparking protests and clashes. 
+				Amidst fears of organized forces threatening the country, the government seeks to mediate, while opposition demands the restoration of the electoral timetable.
+				 `,
 				Status:   "public",
-				ImageURL: "https://loremflickr.com/320/240/africa",
+				ImageURL: "./cmd/cli/img/posts/senegal.jpg",
 			},
 			{
 				Content:  `Improving your Go programming skills involves understanding the language's unique features, employing best practices, and engaging with the Go community. Here are some strategies and examples to help you enhance your Go skills:`,
 				Status:   "private",
-				ImageURL: "https://loremflickr.com/320/240/coding",
+				ImageURL: "./cmd/cli/img/posts/gopher.jpg",
 			},
 			{
 				Content: `Jihadism is a term used to describe a subset of Sunni Islamists who advocate for violence to achieve their political and religious objectives. The term "jihadist" distinguishes these violent extremists from other Islamists who may advocate for non-violent means to establish Islamic governance.
 				`,
 				Status:   "private",
-				ImageURL: "https://loremflickr.com/320/240/mecca",
+				ImageURL: "./cmd/cli/img/posts/aqsa.jpg",
 			},
 		},
 		3: {
 			{
-				Content: `Nullam mattis pellentesque tempor. Donec interdum dignissim porta. Proin sit amet efficitur odio, sed interdum magna.
-				Vestibulum semper tellus ut euismod eleifend. Duis fermentum sapien et scelerisque mollis.
-				Quisque egestas massa augue, sed interdum metus volutpat ut. Sed porttitor tincidunt malesuada.
-				Praesent bibendum varius enim sed sollicitudin. Mauris a placerat tellus. Etiam eu quam id nibh facilisis semper auctor a.`,
+				Content: `The future of technology is promising but fraught with challenges. 
+				As we navigate through the rapid changes and convergences, 
+				the emergence of game-changers like ChatGPT and the growth of the bioeconomy with CRISPR gene editing are transforming our w`,
 				Status:   "public",
-				ImageURL: "https://avatar.iran.liara.run/public/boy?username=musk",
+				ImageURL: "./cmd/cli/img/posts/chatgpt.jpg",
 			},
 		},
 	}
 
 	for i, user := range users {
-		CreateUser(user)
+		RegisterUser(user)
+
 		token := Authenticate(user.Email, user.Password)
 
 		<-time.After(time.Second)
@@ -109,7 +111,6 @@ func main() {
 }
 
 func SendPostRequest(url, bearerToken string, jsonData []byte) (*http.Response, error) {
-	// Create a new request using http
 	req, err := http.NewRequest(http.MethodPost, url, bytes.NewBuffer(jsonData))
 	if err != nil {
 		return nil, err
@@ -120,7 +121,6 @@ func SendPostRequest(url, bearerToken string, jsonData []byte) (*http.Response, 
 		req.Header.Set("Authorization", "Bearer "+bearerToken)
 	}
 
-	// Send the request using the default HTTP client
 	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil {
@@ -128,4 +128,60 @@ func SendPostRequest(url, bearerToken string, jsonData []byte) (*http.Response, 
 	}
 
 	return resp, nil
+}
+
+func RegisterUser(user User) {
+	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/users/register",
+		"-H", "Content-Type: multipart/form-data",
+		"-F", fmt.Sprintf(`avatar=@%v`, user.Avatar),
+		"-F", fmt.Sprintf("email=%v", user.Email),
+		"-F", fmt.Sprintf("password=%v", user.Password),
+		"-F", fmt.Sprintf("firstname=%v", user.FirstName),
+		"-F", fmt.Sprintf("lastname=%v", user.LastName),
+		"-F", fmt.Sprintf("dob=%v", user.DateOfBirth),
+		"-F", fmt.Sprintf("nickname=%v", user.Nickname),
+		"-F", fmt.Sprintf("bio=%v", user.Bio))
+
+	// Execute the command
+	_, err := cmd.CombinedOutput()
+	if err != nil {
+		fmt.Printf("❌Error %v [%v]\n", err, user.Email)
+	} else {
+		fmt.Printf("%v ✅\n", user.Email)
+	}
+}
+
+func CreatePost(post Post, token string) {
+	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/posts/create",
+		"-H", "Content-Type: multipart/form-data",
+		"-H", fmt.Sprintf("Authorization: Bearer %v", token),
+		"-F", fmt.Sprintf(`image=@%v`, post.ImageURL),
+		"-F", fmt.Sprintf("content=%v", post.Content),
+		"-F", fmt.Sprintf("status=%v", post.Status))
+
+	// Execute the command
+	_, err := cmd.CombinedOutput()
+	if err != nil {
+		fmt.Printf("❌Error %v\n", err)
+	} else {
+		fmt.Println("Post ✅")
+	}
+}
+
+func CreateGroup(group Group, token string) {
+	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/posts/create",
+		"-H", "Content-Type: multipart/form-data",
+		"-H", fmt.Sprintf("Authorization: Bearer %v", token),
+		"-F", fmt.Sprintf(`image=@%v`, group.ImageCouverture),
+		"-F", fmt.Sprintf("description=%v", group.Description),
+		"-F", fmt.Sprintf("admin_id=%v", group.AdminID),
+		"-F", fmt.Sprintf("title=%v", group.Title))
+
+	// Execute the command
+	_, err := cmd.CombinedOutput()
+	if err != nil {
+		fmt.Printf("❌Error %v\n", err)
+	} else {
+		fmt.Println("Post ✅")
+	}
 }

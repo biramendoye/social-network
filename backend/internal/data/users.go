@@ -43,7 +43,7 @@ func (u UserModel) Insert(user *User) error {
 	query := `INSERT INTO users 
 	(email,password_hash,firstname,lastname,date_of_birth,avatar,nickname,bio) 
 	VALUES (?,?,?,?,?,?,?,?) 
-	RETURNING id, created_at`
+	RETURNING id, created_at, profile_status`
 	args := []interface{}{
 		user.Email,
 		string(pwdHash),
@@ -58,7 +58,7 @@ func (u UserModel) Insert(user *User) error {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	err = u.DB.QueryRowContext(ctx, query, args...).Scan(&user.ID, &user.CreatedAt)
+	err = u.DB.QueryRowContext(ctx, query, args...).Scan(&user.ID, &user.CreatedAt, &user.ProfileStatus)
 	if err != nil {
 		switch {
 		case err.Error() == "UNIQUE constraint failed: users.email":
@@ -97,6 +97,56 @@ func (u UserModel) GetUserByEmail(email string) (*User, error) {
 	WHERE email = ?`
 
 	err := u.DB.QueryRowContext(ctx, query, email).Scan(
+		&user.ID,
+		&user.Email,
+		&user.Password,
+		&user.FirstName,
+		&user.LastName,
+		&user.DateOfBirth,
+		&user.Avatar,
+		&user.Nickname,
+		&user.Bio,
+		&user.ProfileStatus,
+		&user.OnlineStatus,
+		&user.CreatedAt,
+	)
+
+	if err != nil {
+		switch {
+		case errors.Is(err, sql.ErrNoRows):
+			return nil, ErrRecordNotFound
+		default:
+			return nil, err
+		}
+	}
+
+	return &user, nil
+}
+
+func (u UserModel) GetUserByID(id int) (*User, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	var user User
+
+	query := `
+	SELECT 
+		id,
+		email,
+		password_hash,
+		firstname,
+		lastname,
+		date_of_birth,
+		avatar,
+		nickname,
+		bio,
+		profile_status,
+		isonline,
+		created_at 
+	FROM users 
+	WHERE id = ?`
+
+	err := u.DB.QueryRowContext(ctx, query, id).Scan(
 		&user.ID,
 		&user.Email,
 		&user.Password,
@@ -243,7 +293,7 @@ func ValidateUser(v *validator.Validator, user *User) {
 	v.Check(user.LastName != "", "lastname", "must be provided")
 
 	year := user.DateOfBirth.Year()
-	v.Check(year != 1, "date of birth", "must be provided")
+	v.Check(year != 1, "date of birth", "must be provided with the format yyyy-mm-dd")
 	v.Check(year >= 1960, "date of birth", "must born after 1960")
 	v.Check(year <= time.Now().Year()-18, "date of birth", "you must have 18 years old")
 

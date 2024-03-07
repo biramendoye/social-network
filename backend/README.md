@@ -1,52 +1,58 @@
-# Social-network backend
-
-## Project structure
-
-|               |                                                                                                                       |
-| ------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **`cmd/api`** | Your application-specific code (handlers, routing, middleware, helpers) for dealing with HTTP requests and responses. |
-
-|                      |                                                                                          |
-| -------------------- | ---------------------------------------------------------------------------------------- |
-| **`internal`**       | Contains various helper packages used by the application.                                |
-| `↳ internal/data/`   | Contains your database-related code (setup, connection and queries).                     |
-| `↳ internal/session` | Contains helper functions for reading configuration settings from environment variables. |
-
-## Managing SQL migrations
-
-The `Makefile` in the project root contains commands to easily create and work with database migrations:
-
-|                                                |                                                                                       |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `$ make migrations/new name=add_example_table` | Create a new database migration in the `assets/migrations` folder.                    |
-| `$ make migrations/up`                         | Apply all up migrations.                                                              |
-| `$ make migrations/down`                       | Apply all down migrations.                                                            |
-| `$ make migrations/goto version=N`             | Migrate up or down to a specific migration (where N is the migration version number). |
-| `$ make migrations/force version=N`            | Force the database to be specific version without running any migrations.             |
-| `$ make migrations/version`                    | Display the currently in-use migration version.                                       |
-
-Hint: You can run `$ make help` at any time for a reminder of these commands.
-
-## Admin tasks
-
-The `Makefile` in the project root contains commands to easily run common admin tasks:
-
-|                |                                                                                           |
-| -------------- | ----------------------------------------------------------------------------------------- |
-| `$ make tidy`  | Format all code using `go fmt` and tidy the `go.mod` file.                                |
-| `$ make audit` | Run `go vet`, `staticheck`, `govulncheck`, execute all tests and verify required modules. |
-| `$ make test`  | Run all tests.                                                                            |
-| `$ make build` | Build a binary for the `cmd/api` application and store it in the `/tmp/bin` folder.       |
-| `$ make run`   | Build and then run a binary for the `cmd/api` application.                                |
-
 ## Example of api requests
 
 ```bash
+
+# register
+curl -i -X POST \
+ -H "Content-Type: application/json" \
+ -d '{
+"email": "kassa@gmail.com",
+"password": "secretpassword",
+"firstname": "amadou",
+"lastname": "Diallo",
+"dob": "1990-01-01",
+"avatar": "http://example.com/avatar.jpg",
+"nickname": "tidiane",
+"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+}' \
+ localhost:11111/users/register
+
+curl -i -X POST \
+ -H "Content-Type: application/json" \
+ -d '{
+"email": "moussa@gmail.com",
+"password": "moussadiop",
+"firstname": "moussa",
+"lastname": "diop",
+"dob": "1996-01-01",
+"avatar": "http://example.com/avatar.jpg",
+"nickname": "moudiop",
+"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+}' \
+ localhost:11111/users/register
+
+# login
+curl -i -X POST \
+ -H "Content-Type: application/json" \
+ -d '{
+"email": "moussa@gmail.com",
+"password": "moussadiop"
+}' \
+ localhost:11111/users/login
+
+ curl -i -X POST \
+ -H "Content-Type: application/json" \
+ -d '{
+"email": "kassa@gmail.com",
+"password": "secretpassword"
+}' \
+ localhost:11111/users/login
+
 # new post
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer token_here" -d '{"content":"Ceci est un test","image":"image.jpg","status":"private"}' localhost:11111/posts/create
+ curl -X POST -H "Authorization: Bearer 5N4WC54E5JGHNMKF6AHOX46NFU" -F 'image=@../python.jpg' -F 'content=Ceci est un test' -F 'status=private' localhost:11111/posts/create
 
 # list all posts
-curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/posts/list?page=1'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer ZNHMKXB2RUFO2K3VDVVJY62BVM" 'localhost:11111/posts/list?page=1'
 
 # list all posts created by a user
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/posts'
@@ -66,4 +72,43 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MF
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY"  'localhost:11111/followers/list/followees'
 # unfollow
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"user":2}' 'localhost:11111/followers/unfollow'
+
+# like post
+curl -H "Content-Type: application/json" -H "Authorization: Bearer SZTAGWETZZGGVYLEWUF3TMMGGE" 'localhost:11111/like?post-id=1'
+
+# list all users that liked this post
+curl -H "Content-Type: application/json" -H "Authorization: Bearer SZTAGWETZZGGVYLEWUF3TMMGGE" 'localhost:11111/likes/list?post-id=1'
+
+# new comment
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer J7T2XRYLJJB25H76LBIVWVBG74" -d '{"content":"mon commentaire","image":"comment-image.jpg","post-id":1}' localhost:11111/comments/create
+# update status friendship
+curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
+
+ # list comment
+curl -H "Content-Type: application/json" -H "Authorization: Bearer J7T2XRYLJJB25H76LBIVWVBG74" 'localhost:11111/comments/list?post-id=1'
+
+# create new group 
+# NB: utiliser postMan pour pouvoir envoyer un formulaire
+ curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer UWRX7ISCSR44GXUYRLBJZU52WU" -d '{"title":"Groupe 1","description":"Ici on ne partage que du piratage"}' localhost:11111/groups/create
+
+# demande pour rejoindre un groupe
+curl -H "Content-Type: application/json" -H "Authorization: Bearer KWUP4KIUQ27XIGEI4R4W6BY3MY" 'localhost:11111/groups/demand/member?group-id=1'
+# pour inviter un utilisateur à rejoindre un groupe
+curl -H "Content-Type: application/json" -H "Authorization: Bearer KWUP4KIUQ27XIGEI4R4W6BY3MY" 'localhost:11111/groups/invite/member?group-id=1&guess-id=2'
+
+#Pour accepter um membre qui demande à inscrire à un groupe par l'admin
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/accept/admin?group-id=1&guess-id=1'
+
+#Pour qu'un utilisateur accepte la demande d'adhésion à un groupe
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/accept/user?group-id=1'
+
+#Pour lister les groupes suggérés par un utilisateur
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/suggested-group'
+
+#Pour lister les groupes en demand
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/demand-group'
+
+#Pour lister les groupes acceptés par un utilisateur
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/accepted-group'
 ```
+

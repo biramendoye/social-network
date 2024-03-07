@@ -1,35 +1,49 @@
 package main
 
 import (
+	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
+	"strings"
 )
 
 func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request) {
-	var input struct {
-		Content  string `json:"content"`
-		ImageURL string `json:"image"`
-		Status   string `json:"status"`
+	v := validator.New()
+
+	r.Body = http.MaxBytesReader(w, r.Body, app.config.maxFileSize)
+	if err := r.ParseMultipartForm(app.config.maxFileSize); err != nil {
+		switch {
+		case err.Error() == "http: request body too large":
+			v.AddError("image", "too big image : must be under 10MB")
+			app.failedValidationResponse(w, r, v.Errors)
+		default:
+			app.badRequestResponse(w, r, err)
+		}
+		return
 	}
 
-	err := app.readJSON(w, r, &input)
+	filename, err := app.handleFileUpload(r, "image")
 	if err != nil {
-		app.badRequestResponse(w, r, err)
+		v.AddError("image", err.Error())
+		app.failedValidationResponse(w, r, v.Errors)
 		return
 	}
 
 	user := app.contextGetUser(r)
 
 	post := &data.Post{
-		Content:    input.Content,
-		ImageURL:   input.ImageURL,
-		Status:     input.Status,
+		Status:     r.PostFormValue("status"),
+		Content:    strings.TrimSpace(html.EscapeString(r.PostFormValue("content"))),
 		AuthorID:   user.ID,
 		AuthorName: user.FirstName + user.LastName,
 	}
 
-	v := validator.New()
+	if filename != "" {
+		post.ImageURL = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
+	}
+
 	if data.ValidatePost(v, post); !v.Valid() {
 		app.failedValidationResponse(w, r, v.Errors)
 		return
@@ -68,7 +82,7 @@ func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"user": app.contextGetUser(r), "posts": posts, "metadata": metadata}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}

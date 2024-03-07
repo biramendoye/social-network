@@ -1,0 +1,2 @@
+1) in the file "components" i added "CommentairePost.js"
+2) in the file "pages" i added "commentaireost" et inside "index.js"
