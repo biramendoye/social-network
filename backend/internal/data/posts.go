@@ -9,13 +9,14 @@ import (
 )
 
 type Post struct {
-	ID         int64     `json:"id"`
-	Content    string    `json:"content"`
-	ImageURL   string    `json:"image"`
-	Status     string    `json:"status"`
-	CreatedAt  time.Time `json:"createdat"`
-	AuthorID   int64     `json:"author_id"`
-	AuthorName string    `json:"author_name"`
+	ID          int64     `json:"id"`
+	Content     string    `json:"content"`
+	ImageURL    string    `json:"image"`
+	Status      string    `json:"status"`
+	CreatedAt   time.Time `json:"createdat"`
+	AuthorID    int64     `json:"author_id"`
+	AuthorName  string    `json:"author_name"`
+	AuthorImage string    `json:"author_image"`
 }
 
 type PostModel struct {
@@ -64,7 +65,8 @@ func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
 			posts.image_url,
 			posts.created_at,
 			posts.user_id,
-			users.firstname || ' ' || users.lastname AS full_name 
+			users.firstname || ' ' || users.lastname AS full_name,
+			users.avatar 
 		FROM posts 
 		JOIN users 
 		ON posts.user_id = users.id 
@@ -96,6 +98,7 @@ func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
 			&post.CreatedAt,
 			&post.AuthorID,
 			&post.AuthorName,
+			&post.AuthorImage,
 		)
 		if err != nil {
 			return nil, Metadata{}, err
