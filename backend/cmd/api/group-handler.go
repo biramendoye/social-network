@@ -199,3 +199,72 @@ func (app *application) AcceptJoinByUserHandler(w http.ResponseWriter, r *http.R
 		app.serverErrorResponse(w, r, err)
 	}
 }
+
+// Pour lister les groupes pour lesquelles un utilisateur est membre.
+func (app *application) ListAcceptedGroupHandler(w http.ResponseWriter, r *http.Request) {
+	user := app.contextGetUser(r)
+
+	listGroup, err := app.models.Groups.GetGroups(int(user.ID))
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	var acceptedGroups []data.Group
+	for _, group := range listGroup{
+		if group.Status == "accepted"{
+			acceptedGroups = append(acceptedGroups, group)
+		}
+	}
+	err = app.writeJSON(w, http.StatusCreated, envelope{"accepted_groups": acceptedGroups}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+// Pour lister les groupes pour lesquelles un utilisateur a une demande.
+func (app *application) ListDemandGroupHandler(w http.ResponseWriter, r *http.Request) {
+	user := app.contextGetUser(r)
+
+	listGroup, err := app.models.Groups.GetGroups(int(user.ID))
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	var demandGroups []data.Group
+	for _, group := range listGroup{
+		if group.Status == "join" || group.Status == "invitation"{
+			demandGroups = append(demandGroups, group)
+		}
+	}
+	err = app.writeJSON(w, http.StatusCreated, envelope{"demand_groups": demandGroups}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+// Pour lister les groupes pour lesquelles un utilisateur peut faire une demande.
+func (app *application) ListSuggestedGroupHandler(w http.ResponseWriter, r *http.Request) {
+	user := app.contextGetUser(r)
+	allGroup, err := app.models.Groups.GetAllGroups()
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	listGroup, err := app.models.Groups.GetGroups(int(user.ID))
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	var suggestedGroups []data.Group
+	for _, groupe := range allGroup{
+		for _, groupe1 := range listGroup{
+			if groupe.ID != groupe1.ID{
+				suggestedGroups = append(suggestedGroups, groupe)
+			}
+		}
+	}
+	err = app.writeJSON(w, http.StatusCreated, envelope{"suggested_groups": suggestedGroups}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}

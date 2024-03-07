@@ -166,7 +166,7 @@ func (g GroupModel) GetAllGroups() ([]Group, error) {
 		groups.image_url AS image_couverture,
 		users.id AS member_id,
 		users.firstname || ' ' || users.lastname AS member_name,
-		users.avatar AS member_avatar, 
+		users.avatar AS member_avatar
 	FROM groups 
 	INNER JOIN users On groups.admin_id = users.id`
 

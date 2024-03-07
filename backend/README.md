@@ -101,5 +101,14 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZ
 
 #Pour qu'un utilisateur accepte la demande d'adhésion à un groupe
 curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/accept/user?group-id=1'
+
+#Pour lister les groupes suggérés par un utilisateur
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/suggested-group'
+
+#Pour lister les groupes en demand
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/demand-group'
+
+#Pour lister les groupes acceptés par un utilisateur
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/accepted-group'
 ```
 
