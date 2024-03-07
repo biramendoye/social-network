@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash TEXT NOT NULL,
     firstname TEXT NOT NULL,
     lastname TEXT NOT NULL,
-    date_of_birth DATETIME NOT NULL,
+    date_of_birth DATE NOT NULL,
     avatar TEXT,
     nickname TEXT NOT NULL UNIQUE,
     bio TEXT,

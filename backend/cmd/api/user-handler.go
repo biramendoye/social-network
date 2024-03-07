@@ -3,63 +3,46 @@ package main
 import (
 	"errors"
 	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
-	"social-network/internal/image"
 	"social-network/internal/validator"
+	"strings"
 	"time"
 )
 
 func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Request) {
 	v := validator.New()
-	var (
-		isFileMissing bool
-		filename      string
-	)
 
-	err := r.ParseMultipartForm(10 << 20)
-	if err != nil {
-		v.AddError("avatar", "too big image :  must be under 10MB")
-		app.failedValidationResponse(w, r, v.Errors)
-		return
-	}
-
-	file, header, err := r.FormFile("avatar")
-	isFileMissing = errors.Is(err, http.ErrMissingFile)
-	fmt.Println(isFileMissing)
-	if err != nil && !isFileMissing {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
-	if !isFileMissing {
-		filename, err = image.ProcessImage(file, header, app.config.imagesFolder)
-		if err != nil {
-			v.AddError("avatar", err.Error())
+	r.Body = http.MaxBytesReader(w, r.Body, app.config.maxFileSize)
+	if err := r.ParseMultipartForm(app.config.maxFileSize); err != nil {
+		switch {
+		case err.Error() == "http: request body too large":
+			v.AddError("avatar", "too big image : must be under 10MB")
 			app.failedValidationResponse(w, r, v.Errors)
-			return
+		default:
+			app.badRequestResponse(w, r, err)
 		}
-		defer file.Close()
+		return
 	}
 
-	dob, err := time.Parse("2006-01-02", r.PostFormValue("dob"))
+	filename, err := app.handleFileUpload(r, "avatar")
 	if err != nil {
-		v.AddError("date of birth", err.Error())
+		v.AddError("avatar", err.Error())
 		app.failedValidationResponse(w, r, v.Errors)
 		return
 	}
 
 	user := &data.User{
-		Email:       r.PostFormValue("email"),
-		Password:    r.PostFormValue("password"),
-		FirstName:   r.PostFormValue("firstname"),
-		LastName:    r.PostFormValue("lastname"),
-		DateOfBirth: dob,
-		Nickname:    r.PostFormValue("nickname"),
-		Bio:         r.PostFormValue("bio"),
+		Email:     strings.TrimSpace(html.EscapeString(r.PostFormValue("email"))),
+		Password:  r.PostFormValue("password"),
+		FirstName: strings.TrimSpace(html.EscapeString(r.PostFormValue("firstname"))),
+		LastName:  strings.TrimSpace(html.EscapeString(r.PostFormValue("lastname"))),
+		Nickname:  strings.TrimSpace(html.EscapeString(r.PostFormValue("nickname"))),
+		Bio:       strings.TrimSpace(html.EscapeString(r.PostFormValue("bio"))),
 	}
-
-	if !isFileMissing {
+	user.DateOfBirth, _ = time.Parse("2006-01-02", r.PostFormValue("dob"))
+	if filename != "" {
 		user.Avatar = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
 	}
 

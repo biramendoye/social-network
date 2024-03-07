@@ -1,53 +1,47 @@
 package main
 
 import (
-	"errors"
 	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
-	"social-network/internal/image"
 	"social-network/internal/validator"
+	"strings"
 )
 
 func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request) {
 	v := validator.New()
-	var (
-		isFileMissing bool
-		filename      string
-	)
 
-	err := r.ParseMultipartForm(10 << 20)
+	r.Body = http.MaxBytesReader(w, r.Body, app.config.maxFileSize)
+	if err := r.ParseMultipartForm(app.config.maxFileSize); err != nil {
+		switch {
+		case err.Error() == "http: request body too large":
+			v.AddError("image", "too big image : must be under 10MB")
+			app.failedValidationResponse(w, r, v.Errors)
+		default:
+			app.badRequestResponse(w, r, err)
+		}
+		return
+	}
+
+	filename, err := app.handleFileUpload(r, "image")
 	if err != nil {
-		v.AddError("image", "too big image :  must be under 10MB")
+		v.AddError("image", err.Error())
 		app.failedValidationResponse(w, r, v.Errors)
 		return
-	}
-
-	file, header, err := r.FormFile("image")
-	isFileMissing = errors.Is(err, http.ErrMissingFile)
-	if err != nil && !isFileMissing {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
-	if !isFileMissing {
-		filename, err = image.ProcessImage(file, header, app.config.imagesFolder)
-		if err != nil {
-			v.AddError("image", err.Error())
-			app.failedValidationResponse(w, r, v.Errors)
-			return
-		}
-		defer file.Close()
 	}
 
 	user := app.contextGetUser(r)
 
 	post := &data.Post{
-		Content:    r.PostFormValue("content"),
-		ImageURL:   fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename),
 		Status:     r.PostFormValue("status"),
+		Content:    strings.TrimSpace(html.EscapeString(r.PostFormValue("content"))),
 		AuthorID:   user.ID,
 		AuthorName: user.FirstName + user.LastName,
+	}
+
+	if filename != "" {
+		post.ImageURL = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
 	}
 
 	if data.ValidatePost(v, post); !v.Valid() {
