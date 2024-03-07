@@ -1,57 +1,47 @@
 package main
 
 import (
-	"errors"
 	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
-	"social-network/internal/image"
 	"social-network/internal/validator"
+	"strings"
 )
 
 func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request) {
 	v := validator.New()
 
-	err := r.ParseMultipartForm(10 << 20)
-	if err != nil {
-		v.AddError("image", "too big image :  must be under 10MB")
-		app.failedValidationResponse(w, r, v.Errors)
+	r.Body = http.MaxBytesReader(w, r.Body, app.config.maxFileSize)
+	if err := r.ParseMultipartForm(app.config.maxFileSize); err != nil {
+		switch {
+		case err.Error() == "http: request body too large":
+			v.AddError("image", "too big image : must be under 10MB")
+			app.failedValidationResponse(w, r, v.Errors)
+		default:
+			app.badRequestResponse(w, r, err)
+		}
 		return
 	}
 
-	file, header, err := r.FormFile("image")
-	if err != nil && !errors.Is(err, http.ErrMissingFile) {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
-	err = image.ProcessImage(file)
+	filename, err := app.handleFileUpload(r, "image")
 	if err != nil {
 		v.AddError("image", err.Error())
 		app.failedValidationResponse(w, r, v.Errors)
 		return
 	}
 
-	filename, err := image.RenameImage(header)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
-	err = image.SaveImage(filename, app.config.imagesFolder, file)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
 	user := app.contextGetUser(r)
 
 	post := &data.Post{
-		Content:    r.PostFormValue("content"),
-		ImageURL:   fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename),
 		Status:     r.PostFormValue("status"),
+		Content:    strings.TrimSpace(html.EscapeString(r.PostFormValue("content"))),
 		AuthorID:   user.ID,
 		AuthorName: user.FirstName + user.LastName,
+	}
+
+	if filename != "" {
+		post.ImageURL = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
 	}
 
 	if data.ValidatePost(v, post); !v.Valid() {
@@ -69,8 +59,6 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
-
-	file.Close()
 }
 
 func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request) {

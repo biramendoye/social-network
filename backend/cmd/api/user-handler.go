@@ -3,58 +3,47 @@ package main
 import (
 	"errors"
 	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
-	"social-network/internal/image"
 	"social-network/internal/validator"
+	"strings"
 	"time"
 )
 
 func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Request) {
 	v := validator.New()
 
-	err := r.ParseMultipartForm(10 << 20)
-	if err != nil {
-		v.AddError("avatar", "too big image :  must be under 10MB")
-		app.failedValidationResponse(w, r, v.Errors)
+	r.Body = http.MaxBytesReader(w, r.Body, app.config.maxFileSize)
+	if err := r.ParseMultipartForm(app.config.maxFileSize); err != nil {
+		switch {
+		case err.Error() == "http: request body too large":
+			v.AddError("avatar", "too big image : must be under 10MB")
+			app.failedValidationResponse(w, r, v.Errors)
+		default:
+			app.badRequestResponse(w, r, err)
+		}
 		return
 	}
 
-	file, header, err := r.FormFile("avatar")
-	if err != nil && !errors.Is(err, http.ErrMissingFile) {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
-	err = image.ProcessImage(file)
+	filename, err := app.handleFileUpload(r, "avatar")
 	if err != nil {
 		v.AddError("avatar", err.Error())
 		app.failedValidationResponse(w, r, v.Errors)
 		return
 	}
 
-	filename, err := image.RenameImage(header)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
-	dob, err := time.Parse("2006-01-02", r.PostFormValue("dob"))
-	if err != nil {
-		v.AddError("date of birth", err.Error())
-		app.failedValidationResponse(w, r, v.Errors)
-		return
-	}
-
 	user := &data.User{
-		Email:       r.PostFormValue("email"),
-		Password:    r.PostFormValue("password"),
-		FirstName:   r.PostFormValue("firstname"),
-		LastName:    r.PostFormValue("lastname"),
-		DateOfBirth: dob,
-		Avatar:      fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename),
-		Nickname:    r.PostFormValue("nickname"),
-		Bio:         r.PostFormValue("bio"),
+		Email:     strings.TrimSpace(html.EscapeString(r.PostFormValue("email"))),
+		Password:  r.PostFormValue("password"),
+		FirstName: strings.TrimSpace(html.EscapeString(r.PostFormValue("firstname"))),
+		LastName:  strings.TrimSpace(html.EscapeString(r.PostFormValue("lastname"))),
+		Nickname:  strings.TrimSpace(html.EscapeString(r.PostFormValue("nickname"))),
+		Bio:       strings.TrimSpace(html.EscapeString(r.PostFormValue("bio"))),
+	}
+	user.DateOfBirth, _ = time.Parse("2006-01-02", r.PostFormValue("dob"))
+	if filename != "" {
+		user.Avatar = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
 	}
 
 	if data.ValidateUser(v, user); !v.Valid() {
@@ -77,18 +66,10 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	err = image.SaveImage(filename, app.config.imagesFolder, file)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
 	err = app.writeJSON(w, http.StatusCreated, envelope{"user": user}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
-
-	file.Close()
 }
 
 func (app *application) createAuthTokenHandler(w http.ResponseWriter, r *http.Request) {
@@ -153,7 +134,7 @@ func (app *application) createAuthTokenHandler(w http.ResponseWriter, r *http.Re
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusCreated, envelope{"authentication_token": token}, nil)
+	err = app.writeJSON(w, http.StatusCreated, envelope{"authentication_token": token, "user": user}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}

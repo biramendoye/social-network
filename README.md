@@ -44,6 +44,10 @@ The `Makefile` in the project root contains commands to easily create and work w
 | `/followers/list`           | Provide the users who follow your account                                  | **_GET_**    |
 | `/followers/list/followees` | Provide the list of users that you, as the account owner, choose to follow | **_GET_**    |
 | `/followers/unfollow`       | Unfollow a user                                                            | **_DELETE_** |
+| `/likes`                    | Like a post                                                                | **_POST_**   |
+| `/likes/list`               | List of posts liked by a user                                              | **_GET_**    |
+| `/groups/create`            | Create a new group of users                                                | **_POST_**   |
+| `/groups/demand/member`     | send request to join a group                                               | **_POST_**   |
 
 ## Code conventions
 

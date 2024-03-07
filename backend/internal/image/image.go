@@ -45,19 +45,27 @@ func RenameImage(fileHeader *multipart.FileHeader) (string, error) {
 	return fmt.Sprintf("%s.%s", filename, fileExtension), nil
 }
 
-func ProcessImage(file multipart.File) error {
+func ProcessImage(file multipart.File, fileHeader *multipart.FileHeader, folder string) (string, error) {
 	buf := make([]byte, 512)
 	_, err := file.Read(buf)
 	if err != nil {
-		return ErrUnprocessableImage
+		return "", ErrUnprocessableImage
 	}
 
 	mimeType := http.DetectContentType(buf)
 	if ok := validator.In(mimeType, "image/jpeg", "image/jpg", "image/gif", "image/png"); !ok {
-		return ErrInvalidImageType
+		return "", ErrInvalidImageType
 	}
 
 	file.Seek(0, io.SeekStart)
 
-	return nil
+	filename, err := RenameImage(fileHeader)
+	if err != nil {
+		return "", err
+	}
+
+	err = SaveImage(filename, folder, file)
+
+	return filename, err
+
 }

@@ -12,6 +12,7 @@ type config struct {
 	dbName       string
 	imagesFolder string
 	hostname     string
+	maxFileSize  int64
 }
 
 // Define a new application
@@ -31,6 +32,7 @@ func main() {
 	flag.StringVar(&cfg.dbName, "db", "socialnetwork.db", "Sqlite3 database dsn")
 	flag.StringVar(&cfg.imagesFolder, "images", "./images/", "images uploaded folder")
 	flag.StringVar(&cfg.hostname, "host", "localhost", "server hostname")
+	flag.Int64Var(&cfg.maxFileSize, "files", 10<<20, "maximum image uploaded size") //10MB
 	flag.Parse()
 
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
