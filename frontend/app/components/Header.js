@@ -3,7 +3,7 @@ import image1 from "../assets/images/avatar-1.png"
 import { useRouter } from 'next/router';
 
 
-export default function Header(){
+export default function Header({user}){
   const router = useRouter();
   const handleSignout = () => {
     localStorage.removeItem('token');
@@ -17,7 +17,7 @@ export default function Header(){
       <div className="container-fluid">
         <nav className="navbar w-100 navbar-expand-lg justify-content-betweenm">
           <a href="/profilabout" className="navbar-brand">
-            <Image src={image1} className="logo" alt="logo" />
+          <Image src={user.avatar} className="logo" alt="logo" width={50} height={50}  style={{ borderRadius: '10px' }}/>
           </a>
           <button className="button search-active d-block d-md-none">
             <i className="d-center material-symbols-outlined fs-xxl mat-icon">
@@ -201,6 +201,7 @@ export default function Header(){
                         src={image1}
                         alt="avatar"
                       />
+
                     </div>
                     <div className="text-area">
                       <h6 className="m-0 mb-1">Jacob Jones</h6>
@@ -352,8 +353,10 @@ export default function Header(){
                 <span className="avatar cmn-head active-status">
                   <Image
                     className="avatar-img max-un"
-                    src={image1}
+                    src={user.avatar}
                     alt="avatar"
+                    width={50}
+                    height={50}
                   />
                 </span>
               </div>
@@ -363,12 +366,14 @@ export default function Header(){
                     <div className="avatar-item">
                       <Image
                         className="avatar-img max-un"
-                        src={image1}
+                        src={user.avatar}
                         alt="avatar"
+                        width={50}
+                        height={50}
                       />
                     </div>
                     <div className="text-area">
-                      <h6 className="m-0 mb-1">Lori Ferguson</h6>
+                      <h6 className="m-0 mb-1">{user.firstname}</h6>
                       <p className="mdtxt">Web Developer</p>
                     </div>
                   </div>

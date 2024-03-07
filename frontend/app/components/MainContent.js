@@ -1,39 +1,10 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
 import AddIcon from "../assets/images/add.png"
-import { useEffect, useState } from "react";
 
 
-export default function MainContent() {
-  const [posts, setPosts] = useState([]);
-  
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    const fetchData = async () => {
-      try {
-        // http://localhost:11111/posts/list?page=1&page_size=3
-        const response = await fetch('http://localhost:11111/posts/list', {
-          method: 'GET', // or 'POST'
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + token
-          }
-        })
-        const responseData = await response.json();
-        if (response.ok) {
-          setPosts(responseData.posts)
-          console.log('Server response:', responseData.posts);
-          console.log('User :', responseData.user);
-        } else {
-          console.log('Error', responseData.error);
-        }
-      } catch (error) {
-        console.error('Error during data:', error);
-      }
-    }
-    fetchData();
-  }, [])
-
+export default function MainContent({posts,user}) {
+ 
   return (
     <>
       {/* Main Content start */}
@@ -63,15 +34,17 @@ export default function MainContent() {
                   <div className="avatar position-relative">
                     <Image
                       className="avatar-img max-un"
-                      src={image1}
+                      src={user.avatar}
                       alt="avatar"
+                      width={50}
+                      height={50}
                     />
                   </div>
                   <div className="text-area">
                     <h6 className="m-0 mb-1">
-                      <a href="profile-post.html">Lerio Mao</a>
+                      <a href="profile-post.html">{user.firstname} {user.lastname}</a>
                     </h6>
-                    <p className="mdtxt">@maolio</p>
+                    <p className="mdtxt">@{user.nickname}</p>
                   </div>
                 </div>
                 <ul className="profile-link mt-7 mb-7 pb-7">
