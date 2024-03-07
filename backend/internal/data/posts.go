@@ -17,6 +17,7 @@ type Post struct {
 	AuthorID    int64     `json:"author_id"`
 	AuthorName  string    `json:"author_name"`
 	AuthorImage string    `json:"author_image"`
+	NumLikes    int       `json:"likes"`
 }
 
 type PostModel struct {
@@ -66,10 +67,14 @@ func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
 			posts.created_at,
 			posts.user_id,
 			users.firstname || ' ' || users.lastname AS full_name,
-			users.avatar 
+			users.avatar,
+			COUNT(likes.post_id) AS num_likes
 		FROM posts 
 		JOIN users 
 		ON posts.user_id = users.id 
+		LEFT JOIN likes 
+		ON posts.id = likes.post_id 
+		GROUP BY posts.id 
 		ORDER BY posts.id ASC 
 		LIMIT ? OFFSET ?`
 
@@ -99,6 +104,7 @@ func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
 			&post.AuthorID,
 			&post.AuthorName,
 			&post.AuthorImage,
+			&post.NumLikes,
 		)
 		if err != nil {
 			return nil, Metadata{}, err
