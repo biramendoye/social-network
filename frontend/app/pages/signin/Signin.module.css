@@ -63,6 +63,12 @@
 .signinContainer .signin-error-message {
     margin-bottom: 5px;
 }
+.signinLink {
+    text-align: center;
+    margin-top: 20px; 
+    color: #0070f3;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
 
 .signinContainer .signup-link {
     text-align: center;
@@ -83,11 +89,11 @@
     font-weight: 600;
 }
 
-.signinContainer .signup-link a:hover {
+.signinContainer .signin-link a:hover {
     text-decoration: underline;
 }
 
-.signinContainer .signup-link a:focus {
+.signinContainer .signin-link a:focus {
     outline: 2px solid #0070f3;
     outline-offset: 2px;
 }

@@ -86,7 +86,7 @@ export default function Signin() {
         />
         <button type="submit">Login</button>
       </form>
-      <p >Don't have an account? <Link className={styles.signupLink} href="/signup">Sign up here</Link>.</p>
+      <p >Don't have an account? <Link className={styles.signinLink} href="/signup">Sign up here</Link>.</p>
     </div>
  );
 }
