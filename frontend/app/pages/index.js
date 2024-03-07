@@ -8,11 +8,13 @@ import VideoPopup from '@/components/VideoPopup';
 import ScrollToTop from '@/components/ScrollToTop';
 import GoLivePopup2 from '@/components/GoLivePopup2';
 import AllScript from '@/components/AllScript';
+import { userinfo } from './signin';
+
 
 export default function Home() {
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-
+console.log(userinfo)
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) {

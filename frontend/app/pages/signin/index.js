@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
+export let userinfo ={}
+
 export default function Signin() {
   const [error, setError] = useState([]);
 
@@ -28,7 +30,8 @@ export default function Signin() {
       if (response.ok) {
         const responseData = await response.json();
         console.log('Server response:', responseData); 
-        
+        // console.log(responseData.user);
+        userinfo=responseData.user
         const token = responseData.authentication_token.token;      
         
         localStorage.setItem('token', token);
