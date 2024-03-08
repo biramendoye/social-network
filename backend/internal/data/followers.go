@@ -9,22 +9,46 @@ type Follower struct {
 	Status string `json:"status"`
 	Name   string `json:"name"`
 	ID     int64  `json:"id"`
+	Avatar string `json:"avatar"`
 }
 
 type FollowerModel struct {
 	DB *sql.DB
 }
 
-func (f FollowerModel) SendRequest(initiator, target int64) error {
-	query := `INSERT INTO followers (initiator_id,target_id) VALUES (?,?)`
+func (f FollowerModel) SendRequest(initiator, target int64, userProfileStatus string) error {
+	var friendshipStatus string
+
+	query := `
+		INSERT INTO followers (initiator_id,target_id,status) 
+		SELECT ?, users.id, ? FROM users WHERE users.id = ?`
+
+	if userProfileStatus == "public" {
+		friendshipStatus = "accepted"
+	} else {
+		friendshipStatus = "pending"
+	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{initiator, target}
+	args := []interface{}{initiator, friendshipStatus, target}
 
-	_, err := f.DB.ExecContext(ctx, query, args...)
-	return err
+	result, err := f.DB.ExecContext(ctx, query, args...)
+	if err != nil {
+		return err
+	}
+
+	numRows, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if numRows == 0 {
+		return ErrRecordNotFound
+	}
+
+	return nil
 }
 
 // UpdateStatus update the friendship status when the user accept or reject
@@ -61,6 +85,7 @@ func (f FollowerModel) ListFollowingUsers(userID int64) ([]*Follower, error) {
 		SELECT 
 			followers.target_id,
 			users.firstname || ' ' || users.lastname AS full_name,
+			users.avatar,
 			followers.status 
 		FROM followers 
 		JOIN users 
@@ -82,7 +107,7 @@ func (f FollowerModel) ListFollowingUsers(userID int64) ([]*Follower, error) {
 	for rows.Next() {
 		var follower Follower
 
-		err = rows.Scan(&follower.ID, &follower.Name, &follower.Status)
+		err = rows.Scan(&follower.ID, &follower.Name, &follower.Avatar, &follower.Status)
 		if err != nil {
 			return nil, err
 		}
@@ -99,6 +124,7 @@ func (f FollowerModel) ListFollowers(userID int64) ([]*Follower, error) {
 		SELECT 
 			followers.initiator_id,
 			users.firstname || ' ' || users.lastname AS full_name,
+			users.avatar,
 			followers.status 
 		FROM followers 
 		JOIN users 
@@ -120,7 +146,7 @@ func (f FollowerModel) ListFollowers(userID int64) ([]*Follower, error) {
 	for rows.Next() {
 		var follower Follower
 
-		err = rows.Scan(&follower.ID, &follower.Name, &follower.Status)
+		err = rows.Scan(&follower.ID, &follower.Name, &follower.Avatar, &follower.Status)
 		if err != nil {
 			return nil, err
 		}
@@ -135,7 +161,7 @@ func (f FollowerModel) UnFollow(initiator, target int64) error {
 	query := `
 		DELETE 
 		FROM followers 
-		WHERE initiator_id = ? AND target_id = ?`
+		WHERE initiator_id = ? AND target_id = ? AND status = 'accepted'`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()

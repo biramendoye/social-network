@@ -2,7 +2,9 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"os/exec"
@@ -45,6 +47,36 @@ func main() {
 			Avatar:      "./cmd/cli/img/users/mouhamed.jpg",
 			Nickname:    "mouhameddiouf",
 			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
+		},
+		{
+			Email:       "amadouhampate@test.com",
+			Password:    "testinG321",
+			FirstName:   "Amadou Hampaté",
+			LastName:    "BA",
+			DateOfBirth: "1979-11-14",
+			Avatar:      "",
+			Nickname:    "hampate",
+			Bio:         "",
+		},
+		{
+			Email:       "abdoulaye@test.com",
+			Password:    "testinG321",
+			FirstName:   "Abdoulaye",
+			LastName:    "DIALLO",
+			DateOfBirth: "1990-07-28",
+			Avatar:      "",
+			Nickname:    "abdoulaye",
+			Bio:         "",
+		},
+		{
+			Email:       "amadouhampate@test.com",
+			Password:    "testinG321",
+			FirstName:   "Ahmadou",
+			LastName:    "BARRY",
+			DateOfBirth: "1999-11-14",
+			Avatar:      "",
+			Nickname:    "ahbarry",
+			Bio:         "",
 		},
 	}
 
@@ -184,4 +216,25 @@ func CreateGroup(group Group, token string) {
 	} else {
 		fmt.Println("Post ✅")
 	}
+}
+
+func Authenticate(email, password string) string {
+	jsonData := fmt.Sprintf(`{"password": %q, "email": %q}`, password, email)
+	res, err := SendPostRequest("http://localhost:11111/users/login", "", []byte(jsonData))
+	if err != nil {
+		panic(err)
+	}
+	defer res.Body.Close()
+	body, err := io.ReadAll(res.Body)
+	if err != nil {
+		panic(err)
+	}
+
+	var response AuthResponse
+	err = json.Unmarshal(body, &response)
+	if err != nil {
+		panic(err)
+	}
+
+	return response.AuthenticationToken.Token
 }

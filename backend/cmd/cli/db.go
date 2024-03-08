@@ -1,11 +1,5 @@
 package main
 
-import (
-	"encoding/json"
-	"fmt"
-	"io"
-)
-
 type User struct {
 	Email       string `json:"email"`
 	Password    string `json:"password"`
@@ -35,25 +29,4 @@ type Group struct {
 	Description     string `json:"decription"`
 	ImageCouverture string `json:"group_image"`
 	AdminID         int64  `json:"admin_id"`
-}
-
-func Authenticate(email, password string) string {
-	jsonData := fmt.Sprintf(`{"password": %q, "email": %q}`, password, email)
-	res, err := SendPostRequest("http://localhost:11111/users/login", "", []byte(jsonData))
-	if err != nil {
-		panic(err)
-	}
-	defer res.Body.Close()
-	body, err := io.ReadAll(res.Body)
-	if err != nil {
-		panic(err)
-	}
-
-	var response AuthResponse
-	err = json.Unmarshal(body, &response)
-	if err != nil {
-		panic(err)
-	}
-
-	return response.AuthenticationToken.Token
 }

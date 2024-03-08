@@ -61,10 +61,10 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MF
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/list'
 
 #request friendship
-curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"follower":2}' 'localhost:11111/followers'
+curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":29}' 'localhost:11111/followers/follow'
 
 # update status friendship
-curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
+curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
 
 # followers
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY"  'localhost:11111/followers/list'

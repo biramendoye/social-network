@@ -1,8 +1,10 @@
 package main
 
 import (
+	"errors"
 	"net/http"
 	"social-network/internal/data"
+	"strings"
 )
 
 func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.Request) {
@@ -18,26 +20,17 @@ func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.
 
 	user := app.contextGetUser(r)
 
-	follower, err := app.models.Users.GetUserByID(int(input.FollowerID))
+	err = app.models.Followers.SendRequest(user.ID, input.FollowerID, user.ProfileStatus)
 	if err != nil {
-		app.notFoundResponse(w, r)
-		return
-	}
-
-	err = app.models.Followers.SendRequest(input.FollowerID, user.ID)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-	if follower.ProfileStatus == "public" {
-
-		err = app.models.Followers.UpdateStatus(input.FollowerID, user.ID, "accepted")
-		if err != nil {
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			app.notFoundResponse(w, r)
+		default:
 			app.serverErrorResponse(w, r, err)
-			return
 		}
-
+		return
 	}
+
 	err = app.writeJSON(w, http.StatusCreated, envelope{"success": true}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -56,22 +49,22 @@ func (app *application) updateFollowingStatusHandler(w http.ResponseWriter, r *h
 		return
 	}
 
-	if input.StatusAction != "accepted" && input.StatusAction != "rejected" {
+	status := strings.ToLower(strings.TrimSpace(input.StatusAction))
+	if status != "accepted" && status != "rejected" {
 		app.badRequestResponse(w, r, data.ErrInvalidFollowerStatus)
 		return
 	}
 
 	user := app.contextGetUser(r)
 
-	follower, err := app.models.Users.GetUserByID(int(input.FollowerID))
+	err = app.models.Followers.UpdateStatus(input.FollowerID, user.ID, status)
 	if err != nil {
-		app.notFoundResponse(w, r)
-		return
-	}
-
-	err = app.models.Followers.UpdateStatus(follower.ID, user.ID, input.StatusAction)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			app.notFoundResponse(w, r)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
 		return
 	}
 
@@ -94,15 +87,14 @@ func (app *application) UnFollowHandler(w http.ResponseWriter, r *http.Request) 
 
 	user := app.contextGetUser(r)
 
-	follower, err := app.models.Users.GetUserByID(int(input.FolloweeID))
+	err = app.models.Followers.UnFollow(user.ID, input.FolloweeID)
 	if err != nil {
-		app.notFoundResponse(w, r)
-		return
-	}
-
-	err = app.models.Followers.UnFollow(user.ID, follower.ID)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			app.notFoundResponse(w, r)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
 		return
 	}
 
@@ -114,6 +106,7 @@ func (app *application) UnFollowHandler(w http.ResponseWriter, r *http.Request) 
 
 func (app *application) ListFollowersHandler(w http.ResponseWriter, r *http.Request) {
 	user := app.contextGetUser(r)
+
 	followers, err := app.models.Followers.ListFollowers(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -128,6 +121,7 @@ func (app *application) ListFollowersHandler(w http.ResponseWriter, r *http.Requ
 
 func (app *application) ListFolloweesHandler(w http.ResponseWriter, r *http.Request) {
 	user := app.contextGetUser(r)
+
 	followees, err := app.models.Followers.ListFollowingUsers(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
