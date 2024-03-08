@@ -24,7 +24,6 @@ export default function profilpost(){
     }
     const fetchData = async () => {
       try {
-        // http://localhost:11111/posts/list?page=1&page_size=3
         const response = await fetch('http://localhost:11111/users/posts', {
           method: 'GET', // or 'POST'
           headers: {
