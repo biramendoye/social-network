@@ -78,7 +78,6 @@ func (app *application) createAuthTokenHandler(w http.ResponseWriter, r *http.Re
 		Password string `json:"password"`
 	}
 	err := app.readJSON(w, r, &input)
-	fmt.Println("input:", input)
 
 	if err != nil {
 		app.badRequestResponse(w, r, err)

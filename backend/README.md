@@ -52,7 +52,7 @@ curl -i -X POST \
  curl -X POST -H "Authorization: Bearer 5N4WC54E5JGHNMKF6AHOX46NFU" -F 'image=@../python.jpg' -F 'content=Ceci est un test' -F 'status=private' localhost:11111/posts/create
 
 # list all posts
-curl -H "Content-Type: application/json" -H "Authorization: Bearer ZNHMKXB2RUFO2K3VDVVJY62BVM" 'localhost:11111/posts/list?page=1'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer CW4WRU6NF5T6FSTXZONJNFWZRM" 'localhost:11111/posts/list?page=1'
 
 # list all posts created by a user
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/posts'

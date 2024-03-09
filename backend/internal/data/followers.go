@@ -16,14 +16,17 @@ type FollowerModel struct {
 	DB *sql.DB
 }
 
-func (f FollowerModel) SendRequest(initiator, target int64, userProfileStatus string) error {
+// SendRequest add a new friendship between the user who initiate the request and the target  user.
+// If the target user profile is public the friendship is definitely accept.
+// Otherwise the target user must "accept" or "decline" the request
+func (f FollowerModel) SendRequest(initiator, target int64, targetUserProfileStatus string) error {
 	var friendshipStatus string
 
 	query := `
 		INSERT INTO followers (initiator_id,target_id,status) 
 		SELECT ?, users.id, ? FROM users WHERE users.id = ?`
 
-	if userProfileStatus == "public" {
+	if targetUserProfileStatus == "public" {
 		friendshipStatus = "accepted"
 	} else {
 		friendshipStatus = "pending"
@@ -157,6 +160,7 @@ func (f FollowerModel) ListFollowers(userID int64) ([]*Follower, error) {
 	return followers, nil
 }
 
+// UnFollow unfollow a user you have to follow earlier
 func (f FollowerModel) UnFollow(initiator, target int64) error {
 	query := `
 		DELETE 

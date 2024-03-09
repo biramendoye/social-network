@@ -19,6 +19,7 @@ func main() {
 	}
 	users := []User{
 		{
+			ID:          1,
 			Email:       "bindoye@test.com",
 			Password:    "testinG321",
 			FirstName:   "Birame",
@@ -29,6 +30,7 @@ func main() {
 			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
 		},
 		{
+			ID:          2,
 			Email:       "amadoutidiallo@test.com",
 			Password:    "testinG321",
 			FirstName:   "Amadou Tidiane",
@@ -39,6 +41,7 @@ func main() {
 			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
 		},
 		{
+			ID:          3,
 			Email:       "mouhameddiouf@test.com",
 			Password:    "testinG321",
 			FirstName:   "Mouhamed",
@@ -49,33 +52,36 @@ func main() {
 			Bio:         "Nam sit amet elit ut enim tempor cursus quis sit amet purus.",
 		},
 		{
-			Email:       "amadouhampate@test.com",
+			ID:          4,
+			Email:       "mongom@test.com",
 			Password:    "testinG321",
-			FirstName:   "Amadou Hampaté",
-			LastName:    "BA",
+			FirstName:   "Mouhamed",
+			LastName:    "NGOM",
 			DateOfBirth: "1979-11-14",
 			Avatar:      "",
-			Nickname:    "hampate",
+			Nickname:    "mohngom",
 			Bio:         "",
 		},
 		{
-			Email:       "abdoulaye@test.com",
+			ID:          5,
+			Email:       "ialimoud@test.com",
 			Password:    "testinG321",
-			FirstName:   "Abdoulaye",
-			LastName:    "DIALLO",
+			FirstName:   "Alimoudine",
+			LastName:    "IDRISSOU",
 			DateOfBirth: "1990-07-28",
 			Avatar:      "",
-			Nickname:    "abdoulaye",
+			Nickname:    "ialimoud",
 			Bio:         "",
 		},
 		{
-			Email:       "amadouhampate@test.com",
+			ID:          6,
+			Email:       "sdakodo@test.com",
 			Password:    "testinG321",
-			FirstName:   "Ahmadou",
-			LastName:    "BARRY",
+			FirstName:   "Abel",
+			LastName:    "SDAKODO",
 			DateOfBirth: "1999-11-14",
 			Avatar:      "",
-			Nickname:    "ahbarry",
+			Nickname:    "sdakodo",
 			Bio:         "",
 		},
 	}
@@ -83,9 +89,9 @@ func main() {
 	userposts := map[int][]Post{
 		1: {
 			{
-				Content: `Africa, a continent rich in diversity and history, is home to a myriad of cultures, landscapes, and wildlife. 
-				From the majestic mountains of the Atlas to the sprawling savannahs, Africa's beauty is unparalleled. 
-				From the bustling cities of Lagos and Nairobi to the serene tranquility of the Sahara, Africa offers a unique blend of urban sophistication and natural wonders. 
+				Content: `Africa, a continent rich in diversity and history, is home to a myriad of cultures, landscapes, and wildlife.
+				From the majestic mountains of the Atlas to the sprawling savannahs, Africa's beauty is unparalleled.
+				From the bustling cities of Lagos and Nairobi to the serene tranquility of the Sahara, Africa offers a unique blend of urban sophistication and natural wonders.
 				This vibrant continent is a testament to human resilience, showcasing the strength and creativity of its people.`,
 				Status:   "public",
 				ImageURL: "./cmd/cli/img/posts/africa.jpg",
@@ -100,7 +106,7 @@ func main() {
 		},
 		2: {
 			{
-				Content: `Senegal faces political turmoil with the postponement of the presidential election by President Macky Sall, sparking protests and clashes. 
+				Content: `🌴Senegal🌴 faces political turmoil with the postponement of the presidential election by President Macky Sall, sparking protests and clashes.
 				Amidst fears of organized forces threatening the country, the government seeks to mediate, while opposition demands the restoration of the electoral timetable.
 				 `,
 				Status:   "public",
@@ -120,24 +126,54 @@ func main() {
 		},
 		3: {
 			{
-				Content: `The future of technology is promising but fraught with challenges. 
-				As we navigate through the rapid changes and convergences, 
+				Content: `The future of technology 🌍 is promising but fraught with challenges.
+				As we navigate through the rapid changes and convergences,
 				the emergence of game-changers like ChatGPT and the growth of the bioeconomy with CRISPR gene editing are transforming our w`,
 				Status:   "public",
 				ImageURL: "./cmd/cli/img/posts/chatgpt.jpg",
 			},
+			{
+				Content: `The genocide in Namibia, known as the Herero and Namaqua Genocide, was a tragic event where approximately 50,000 to 65,000 Herero and 10,000 Nama people were massacred by German military forces between 1904 and 1907.
+				This horrific act was committed in German South West Africa, now known as Namibia, during the early 20th century.`,
+				Status:   "private",
+				ImageURL: "",
+			},
+			{
+				Content: `🦁 African entrepreneurs can leverage innovative real estate investment models to address the housing shortage,
+				creating wealth by developing affordable properties and rental income opportunities.
+				This approach not only meets a critical need but also opens up a lucrative market for retail and small-scale investors.`,
+				Status:   "followers",
+				ImageURL: "",
+			},
 		},
 	}
 
-	for i, user := range users {
+	userFollowers := map[int][]int{
+		1: {2},
+		2: {3},
+		3: {2, 1},
+		6: {1, 2, 3},
+	}
+
+	for _, user := range users {
 		RegisterUser(user)
 
 		token := Authenticate(user.Email, user.Password)
 
 		<-time.After(time.Second)
 
-		for _, post := range userposts[i+1] {
-			CreatePost(post, token)
+		if posts, ok := userposts[user.ID]; ok {
+			for _, post := range posts {
+				CreatePost(post, token)
+				<-time.After(time.Millisecond * 100)
+			}
+		}
+
+		if users, ok := userFollowers[user.ID]; ok {
+			for _, userID := range users {
+				Follow(userID, token)
+				<-time.After(time.Millisecond * 100)
+			}
 		}
 	}
 }
@@ -165,7 +201,6 @@ func SendPostRequest(url, bearerToken string, jsonData []byte) (*http.Response, 
 func RegisterUser(user User) {
 	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/users/register",
 		"-H", "Content-Type: multipart/form-data",
-		"-F", fmt.Sprintf(`avatar=@%v`, user.Avatar),
 		"-F", fmt.Sprintf("email=%v", user.Email),
 		"-F", fmt.Sprintf("password=%v", user.Password),
 		"-F", fmt.Sprintf("firstname=%v", user.FirstName),
@@ -174,12 +209,16 @@ func RegisterUser(user User) {
 		"-F", fmt.Sprintf("nickname=%v", user.Nickname),
 		"-F", fmt.Sprintf("bio=%v", user.Bio))
 
+	if user.Avatar != "" {
+		cmd.Args = append(cmd.Args, "-F", fmt.Sprintf(`avatar=@%v`, user.Avatar))
+	}
+
 	// Execute the command
-	_, err := cmd.CombinedOutput()
+	output, err := cmd.CombinedOutput()
 	if err != nil {
-		fmt.Printf("❌Error %v [%v]\n", err, user.Email)
+		fmt.Printf("Register Error %v [%v] => %v\n", err, user.Email, string(output))
 	} else {
-		fmt.Printf("%v ✅\n", user.Email)
+		fmt.Printf("✅ %v \n", user.Email)
 	}
 }
 
@@ -187,14 +226,17 @@ func CreatePost(post Post, token string) {
 	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/posts/create",
 		"-H", "Content-Type: multipart/form-data",
 		"-H", fmt.Sprintf("Authorization: Bearer %v", token),
-		"-F", fmt.Sprintf(`image=@%v`, post.ImageURL),
 		"-F", fmt.Sprintf("content=%v", post.Content),
 		"-F", fmt.Sprintf("status=%v", post.Status))
 
+	if post.ImageURL != "" {
+		cmd.Args = append(cmd.Args, "-F", fmt.Sprintf(`image=@%v`, post.ImageURL))
+	}
+
 	// Execute the command
-	_, err := cmd.CombinedOutput()
+	output, err := cmd.CombinedOutput()
 	if err != nil {
-		fmt.Printf("❌Error %v\n", err)
+		fmt.Printf("❌Post Error %v =>  %v\n", err, string(output))
 	} else {
 		fmt.Println("Post ✅")
 	}
@@ -237,4 +279,19 @@ func Authenticate(email, password string) string {
 	}
 
 	return response.AuthenticationToken.Token
+}
+
+func Follow(followerID int, token string) {
+	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/followers/follow",
+		"-H", "Content-Type: application/json",
+		"-H", fmt.Sprintf("Authorization: Bearer %v", token),
+		"-d", fmt.Sprintf(`{"follower":%v}`, followerID))
+
+	// Execute the command
+	output, err := cmd.CombinedOutput()
+	if err != nil {
+		fmt.Printf("❌ Follow Error %v=>  %v\n", err, string(output))
+	} else {
+		fmt.Println("Follow ✅")
+	}
 }
