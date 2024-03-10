@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"social-network/internal/data"
+	"social-network/internal/validator"
 	"strings"
 )
 
@@ -19,6 +20,12 @@ func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.
 	}
 
 	user := app.contextGetUser(r)
+
+	v := validator.New()
+	if data.ValidateFollower(v, user.ID, input.FollowerID); !v.Valid() {
+		app.failedValidationResponse(w, r, v.Errors)
+		return
+	}
 
 	err = app.models.Followers.SendRequest(user.ID, input.FollowerID, user.ProfileStatus)
 	if err != nil {

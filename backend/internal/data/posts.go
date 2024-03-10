@@ -60,7 +60,7 @@ func (p PostModel) Exist(id int) (bool, error) {
 func (p PostModel) GetPublicPosts(filters Filters) ([]*Post, Metadata, error) {
 	query := `
 		SELECT 
-			(SELECT COUNT(*) FROM posts WHERE posts.status = 'public') AS  total_posts,
+			(SELECT COUNT(*) FROM posts WHERE posts.status = 'public') AS total_posts,
 			posts.id,
 			posts.content,
 			posts.status,
@@ -111,84 +111,6 @@ func (p PostModel) GetPublicPosts(filters Filters) ([]*Post, Metadata, error) {
 		if err != nil {
 			return nil, Metadata{}, err
 		}
-
-		posts = append(posts, &post)
-	}
-
-	if err = rows.Err(); err != nil {
-		return nil, Metadata{}, err
-	}
-
-	metadata := calculateMetadata(totalRecords, filters.Page, filters.PageSize)
-
-	return posts, metadata, nil
-}
-
-// GetFollowersPrivatePost retrieve all private posts of users you follow
-func (p PostModel) GetFollowersPrivatePost(userID int64, filters Filters) ([]*Post, Metadata, error) {
-	query := `
-	SELECT (
-		SELECT COUNT(*) 
-		FROM posts 
-		WHERE posts.status = 'private' AND posts.user_id IN (
-				SELECT followers.target_id 
-				FROM followers 
-				WHERE followers.status = 'accepted' AND followers.initiator_id = ?)
-		) AS total_posts,
-		posts.id,
-		posts.content,
-		posts.status,
-		posts.image_url,
-		posts.created_at,
-		posts.user_id,
-		users.firstname || ' ' || users.lastname AS full_name,
-		users.avatar,
-		COUNT(likes.post_id) AS num_likes 
-	FROM posts 
-	JOIN users 
-	ON posts.user_id = users.id 
-	LEFT JOIN likes 
-	ON posts.id = likes.post_id 
-	WHERE posts.status = 'private' AND posts.user_id IN (
-		SELECT followers.target_id 
-		FROM followers 
-		WHERE followers.status = 'accepted' AND followers.initiator_id = ?) 
-	GROUP BY posts.id 
-	ORDER BY posts.created_at DESC 
-	LIMIT ? OFFSET ?`
-
-	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
-	defer cancel()
-
-	args := []interface{}{userID, userID, filters.limit(), filters.offset()}
-
-	rows, err := p.DB.QueryContext(ctx, query, args...)
-	if err != nil {
-		return nil, Metadata{}, err
-	}
-	defer rows.Close()
-
-	totalRecords := 0
-	posts := []*Post{}
-
-	for rows.Next() {
-		var post Post
-		err := rows.Scan(
-			&totalRecords,
-			&post.ID,
-			&post.Content,
-			&post.Status,
-			&post.ImageURL,
-			&post.CreatedAt,
-			&post.AuthorID,
-			&post.AuthorName,
-			&post.AuthorImage,
-			&post.NumLikes,
-		)
-		if err != nil {
-			return nil, Metadata{}, err
-		}
-
 		posts = append(posts, &post)
 	}
 
@@ -291,4 +213,89 @@ func (p PostModel) Delete(id int) error {
 func ValidatePost(v *validator.Validator, post *Post) {
 	v.Check(post.Content != "", "content", "must be provided")
 	v.Check(validator.In(post.Status, "public", "private", "followers"), "status", "invalid post status")
+}
+
+// GetFeedPosts is a combination of all public posts, posts that are not public created by the specified user
+// and private posts created by user you follow
+func (p PostModel) GetFeedPosts(userID int64, filters Filters) ([]*Post, Metadata, error) {
+	query := `
+		SELECT 
+		posts.id,
+		posts.content,
+		posts.status,
+		posts.image_url,
+		posts.created_at,
+		posts.user_id,
+		users.firstname || ' ' || users.lastname AS full_name,
+		users.avatar,
+		COUNT(likes.post_id) AS num_likes 
+		FROM posts 
+		JOIN users ON posts.user_id = users.id 
+		LEFT JOIN likes ON posts.id = likes.post_id 
+		WHERE 
+		posts.status = 'public' 
+		OR (
+			posts.user_id = ? 
+			AND 
+			posts.status != 'public'
+		) 
+		OR (
+			posts.status = 'private' 
+			AND 
+			posts.user_id IN (
+				SELECT 
+				followers.target_id 
+				FROM followers 
+				WHERE 
+				followers.status = 'accepted' 
+				AND 
+				followers.initiator_id = ?
+			)
+		) 
+		GROUP BY posts.id 
+		ORDER BY posts.created_at DESC 
+		LIMIT ? OFFSET ?`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	args := []interface{}{userID, userID, filters.limit(), filters.offset()}
+
+	rows, err := p.DB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, Metadata{}, err
+	}
+	defer rows.Close()
+
+	posts := []*Post{}
+	totalPosts := 0
+
+	for rows.Next() {
+		var post Post
+		err := rows.Scan(
+			&post.ID,
+			&post.Content,
+			&post.Status,
+			&post.ImageURL,
+			&post.CreatedAt,
+			&post.AuthorID,
+			&post.AuthorName,
+			&post.AuthorImage,
+			&post.NumLikes,
+		)
+		if err != nil {
+			return nil, Metadata{}, err
+		}
+
+		totalPosts++
+		posts = append(posts, &post)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, Metadata{}, err
+	}
+
+	metadata := calculateMetadata(totalPosts, filters.Page, filters.PageSize)
+
+	return posts, metadata, nil
 }

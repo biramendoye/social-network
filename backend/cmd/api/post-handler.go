@@ -76,21 +76,15 @@ func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	// posts, metadata, err := app.models.Posts.GetPublicPosts(inputFilters)
-	// if err != nil {
-	// 	app.serverErrorResponse(w, r, err)
-	// 	return
-	// }
-
 	user := app.contextGetUser(r)
 
-	posts, metadata, err := app.models.Posts.GetFollowersPrivatePost(user.ID, inputFilters)
+	posts, metadata, err := app.models.Posts.GetFeedPosts(user.ID, inputFilters)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"metadata": metadata, "posts": posts}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}

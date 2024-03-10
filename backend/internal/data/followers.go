@@ -3,6 +3,7 @@ package data
 import (
 	"context"
 	"database/sql"
+	"social-network/internal/validator"
 )
 
 type Follower struct {
@@ -187,4 +188,8 @@ func (f FollowerModel) UnFollow(initiator, target int64) error {
 	}
 
 	return nil
+}
+
+func ValidateFollower(v *validator.Validator, initiator, target int64) {
+	v.Check(initiator == target, "follower", "yourselfcannot follow ")
 }
