@@ -65,16 +65,17 @@ export default function Signin() {
  }
 
  return (
-    <div className={styles.signinContainer}>
+  <>
+       <div className={styles.signinContainer}>
       <h2>Sign in</h2>
       {error.length > 0 && (
-        <div className={styles.signin-error-container}>
+        <div className="signin-error-container">
           {error.map((errorMsg, index) => (
-            <p key={index} className={styles.signin-error-message}>{errorMsg}</p>
+            <p key={index} className="signin-error-message">{errorMsg}</p>
           ))}
         </div>
       )}
-      <form onSubmit={loginSubmit} className={styles.signinForm}>
+      <form onSubmit={loginSubmit} className="signin-form">
         <input
           type="email"
           name="email"
@@ -89,7 +90,8 @@ export default function Signin() {
         />
         <button type="submit">Login</button>
       </form>
-      <p >Don't have an account? <Link className={styles.signinLink} href="/signup">Sign up here</Link>.</p>
+      <p className="signup-link">Don't have an account? <Link href="/signup">Sign up here</Link>.</p>
     </div>
- );
+  </>
+);
 }
