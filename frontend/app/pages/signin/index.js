@@ -1,15 +1,17 @@
-// pages/signin/index.js
-
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
+import styles from './Signin.module.css'; 
+import useBodyStyling from './bodyStyling'; 
+
 
 export let userinfo ={}
 
 export default function Signin() {
-  const [error, setError] = useState([]);
+ const [error, setError] = useState([]);
+ useBodyStyling(); 
 
-  async function loginSubmit(event) {
+
+ async function loginSubmit(event) {
     event.preventDefault();
   
     const formData = new FormData(event.currentTarget);
@@ -60,37 +62,34 @@ export default function Signin() {
     } catch (error) {
       console.error('Error during login:', error);
     }
-  }
-  
+ }
 
-  return (
-    <>
-      <div className="signin-container">
-        <h2>Sign in</h2>
-        {error.length > 0 && (
-          <div className="signin-error-container">
-            {error.map((errorMsg, index) => (
-              <p key={index} className="signin-error-message">{errorMsg}</p>
-            ))}
-          </div>
-        )}
-        <form onSubmit={loginSubmit} className="signin-form">
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            required
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            required
-          />
-          <button type="submit">Login</button>
-        </form>
-        <p className="signup-link">Don't have an account? <Link href="/signup">Sign up here</Link>.</p>
-      </div>
-    </>
-  );
+ return (
+    <div className={styles.signinContainer}>
+      <h2>Sign in</h2>
+      {error.length > 0 && (
+        <div className={styles.signin-error-container}>
+          {error.map((errorMsg, index) => (
+            <p key={index} className={styles.signin-error-message}>{errorMsg}</p>
+          ))}
+        </div>
+      )}
+      <form onSubmit={loginSubmit} className={styles.signinForm}>
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          required
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+        <button type="submit">Login</button>
+      </form>
+      <p >Don't have an account? <Link className={styles.signinLink} href="/signup">Sign up here</Link>.</p>
+    </div>
+ );
 }
