@@ -1,4 +1,0 @@
-1) dans les dossier "components" j'ai ajouté le fichier "CommentairePost"
-2) dans les dossier "pages" j'ai ajouté le fichier "commentairepost" avec à l'intérieur "index.js"
-
-3) pour créer le lien vers la page créée j'ai ajouté une balise "a" dans le bouton "Comments"

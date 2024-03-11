@@ -8,7 +8,7 @@ export default function publicprofilpost(){
         <AllScript/>
         <Header/>
         <AllScript/>
-        <MainContentPublicProfilPost/>
+        <MainContentPublicProfilPost posts={posts} user={user}/>
         </>
     )
 }
