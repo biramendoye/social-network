@@ -1,8 +1,13 @@
 import Image from "next/image";
-import { useState } from 'react';
+import { useState } from "react";
 
-export default function MainContentProfilPost({ posts, user }) {
-    const [showForm, setShowForm] = useState(false);
+export default function MainContentProfilPost({
+  posts,
+  user,
+  followers,
+  followees,
+}) {
+  const [showForm, setShowForm] = useState(false);
 
   const handleButtonClick = () => {
     setShowForm(true);
@@ -48,9 +53,9 @@ export default function MainContentProfilPost({ posts, user }) {
                           {user.firstname} {user.lastname}
                         </h4>
                         <div className="friends-list d-flex flex-wrap gap-2 align-items-center text-center">
-                          <span className="mdtxt d-center">0 Followers</span>
+                          <span className="mdtxt d-center">{followers.length} Followers</span>
                           <span className="mdtxt d-center following">
-                            0 Following
+                            {followees.length} Following
                           </span>
                         </div>
                       </div>
@@ -131,30 +136,31 @@ export default function MainContentProfilPost({ posts, user }) {
                   </div>
                   <p className="mdtxt descript">{user.bio} </p>
                   <a
-        href="#"
-        className="cmn-btn w-100 mt-5 alt third d-center gap-1"
-        onClick={handleButtonClick}
-      >
-        <i className="material-symbols-outlined mat-icon fs-2">edit_note</i>
-        Change profile status
-      </a>
+                    href="#"
+                    className="cmn-btn w-100 mt-5 alt third d-center gap-1"
+                    onClick={handleButtonClick}
+                  >
+                    <i className="material-symbols-outlined mat-icon fs-2">
+                      edit_note
+                    </i>
+                    Change profile status
+                  </a>
 
-      {showForm && (
-        <div className="overlay">
-          <div className="form-container">
-            <select>
-              <option value="option1">public</option>
-              <option value="option2">private</option>
-            </select>
+                  {showForm && (
+                    <div className="overlay">
+                      <div className="form-container">
+                        <select>
+                          <option value="option1">public</option>
+                          <option value="option2">private</option>
+                        </select>
 
-            <div className="button-container">
-              <button onClick={handleValidate}>Validate</button>
-              <button onClick={handleCancel}>Cancel</button>
-            </div>
-          </div>
-        </div>
-      )}
-
+                        <div className="button-container">
+                          <button onClick={handleValidate}>Validate</button>
+                          <button onClick={handleCancel}>Cancel</button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <div className="sidebar-area mt-5">
                   <div className="mb-2">
@@ -389,174 +395,32 @@ export default function MainContentProfilPost({ posts, user }) {
                         <h6 className="d-inline-flex">Followers</h6>
                       </div>
                       <div className="d-flex flex-column gap-6">
-                        <div className="profile-area d-center position-relative align-items-center justify-content-between">
-                          <div className="avatar-item d-flex gap-3 align-items-center">
-                            <div className="avatar-item">
-                              <img
-                                className="avatar-img max-un"
-                                src="assets/images/avatar-6.png"
-                                alt="avatar"
-                              />
-                            </div>
-                            <div className="info-area">
-                              <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
-                                  className="mdtxt"
-                                >
-                                  Piter Maio
-                                </a>
-                              </h6>
-                            </div>
-                          </div>
-                          <span className="mdtxt abs-area d-center position-absolute end-0">
-                            5
-                          </span>
-                        </div>
-                        <div className="profile-area d-center justify-content-between">
-                          <div className="avatar-item d-flex gap-3 align-items-center">
-                            <div className="avatar-item">
-                              <img
-                                className="avatar-img max-un"
-                                src="assets/images/avatar-7.png"
-                                alt="avatar"
-                              />
-                            </div>
-                            <div className="info-area">
-                              <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
-                                  className="mdtxt"
-                                >
-                                  Floyd Miles
-                                </a>
-                              </h6>
+                        {followers.map((follower, index) => (
+                          <div className="profile-area d-center position-relative align-items-center justify-content-between">
+                            <div className="avatar-item d-flex gap-3 align-items-center">
+                              <div className="avatar-item">
+                                <img
+                                  className="avatar-img max-un"
+                                  src={follower.avatar}
+                                  alt="avatar"
+                                  width={50}
+                                  height={50}
+                                />
+                              </div>
+                              <div className="info-area">
+                                <h6 className="m-0">
+                                  <a
+                                    href="public-profile-post.html"
+                                    className="mdtxt"
+                                  >
+                                    {follower.name}
+                                  </a>
+                                </h6>
+                              </div>
                             </div>
                           </div>
-                          <div className="btn-group cus-dropdown dropend">
-                            <button
-                              type="button"
-                              className="dropdown-btn"
-                              data-bs-toggle="dropdown"
-                              aria-expanded="false"
-                            >
-                              <i className="material-symbols-outlined fs-xxl m-0">
-                                {" "}
-                                more_horiz{" "}
-                              </i>
-                            </button>
-                            <ul className="dropdown-menu p-4 pt-2">
-                              <li>
-                                <a
-                                  className="droplist d-flex align-items-center gap-2"
-                                  href="#"
-                                >
-                                  <i className="material-symbols-outlined mat-icon">
-                                    {" "}
-                                    person_remove{" "}
-                                  </i>
-                                  <span>Unfollow</span>
-                                </a>
-                              </li>
-                              <li>
-                                <a
-                                  className="droplist d-flex align-items-center gap-2"
-                                  href="#"
-                                >
-                                  <i className="material-symbols-outlined mat-icon">
-                                    {" "}
-                                    hide_source{" "}
-                                  </i>
-                                  <span>Hide Contact</span>
-                                </a>
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                        <div className="profile-area d-center position-relative align-items-center justify-content-between">
-                          <div className="avatar-item d-flex gap-3 align-items-center">
-                            <div className="avatar-item">
-                              <img
-                                className="avatar-img max-un"
-                                src="assets/images/avatar-6.png"
-                                alt="avatar"
-                              />
-                            </div>
-                            <div className="info-area">
-                              <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
-                                  className="mdtxt"
-                                >
-                                  Piter Maio
-                                </a>
-                              </h6>
-                            </div>
-                          </div>
-                          <span className="mdtxt abs-area d-center position-absolute end-0">
-                            5
-                          </span>
-                        </div>
-                        <div className="profile-area d-center justify-content-between">
-                          <div className="avatar-item d-flex gap-3 align-items-center">
-                            <div className="avatar-item">
-                              <img
-                                className="avatar-img max-un"
-                                src="assets/images/avatar-7.png"
-                                alt="avatar"
-                              />
-                            </div>
-                            <div className="info-area">
-                              <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
-                                  className="mdtxt"
-                                >
-                                  Floyd Miles
-                                </a>
-                              </h6>
-                            </div>
-                          </div>
-                          <div className="btn-group cus-dropdown dropend">
-                            <button
-                              type="button"
-                              className="dropdown-btn"
-                              data-bs-toggle="dropdown"
-                              aria-expanded="false"
-                            >
-                              <i className="material-symbols-outlined fs-xxl m-0">
-                                {" "}
-                                more_horiz{" "}
-                              </i>
-                            </button>
-                            <ul className="dropdown-menu p-4 pt-2">
-                              <li>
-                                <a
-                                  className="droplist d-flex align-items-center gap-2"
-                                  href="#"
-                                >
-                                  <i className="material-symbols-outlined mat-icon">
-                                    {" "}
-                                    person_remove{" "}
-                                  </i>
-                                  <span>Unfollow</span>
-                                </a>
-                              </li>
-                              <li>
-                                <a
-                                  className="droplist d-flex align-items-center gap-2"
-                                  href="#"
-                                >
-                                  <i className="material-symbols-outlined mat-icon">
-                                    {" "}
-                                    hide_source{" "}
-                                  </i>
-                                  <span>Hide Contact</span>
-                                </a>
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
+                        ))}
+                        
                       </div>
                     </div>
                     <div className="sidebar-area p-5">
@@ -564,174 +428,32 @@ export default function MainContentProfilPost({ posts, user }) {
                         <h6 className="d-inline-flex">Following</h6>
                       </div>
                       <div className="d-flex flex-column gap-6">
-                        <div className="profile-area d-center position-relative align-items-center justify-content-between">
-                          <div className="avatar-item d-flex gap-3 align-items-center">
-                            <div className="avatar-item">
-                              <img
-                                className="avatar-img max-un"
-                                src="assets/images/avatar-6.png"
-                                alt="avatar"
-                              />
-                            </div>
-                            <div className="info-area">
-                              <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
-                                  className="mdtxt"
-                                >
-                                  Piter Maio
-                                </a>
-                              </h6>
-                            </div>
-                          </div>
-                          <span className="mdtxt abs-area d-center position-absolute end-0">
-                            5
-                          </span>
-                        </div>
-                        <div className="profile-area d-center justify-content-between">
-                          <div className="avatar-item d-flex gap-3 align-items-center">
-                            <div className="avatar-item">
-                              <img
-                                className="avatar-img max-un"
-                                src="assets/images/avatar-7.png"
-                                alt="avatar"
-                              />
-                            </div>
-                            <div className="info-area">
-                              <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
-                                  className="mdtxt"
-                                >
-                                  Floyd Miles
-                                </a>
-                              </h6>
+                        {followees.map((followee, index) => (
+                          <div className="profile-area d-center position-relative align-items-center justify-content-between">
+                            <div className="avatar-item d-flex gap-3 align-items-center">
+                              <div className="avatar-item">
+                                <img
+                                  className="avatar-img max-un"
+                                  src={followee.avatar}
+                                  alt="avatar"
+                                  width={50}
+                                  height={50}
+                                  style={{ borderRadius: "10px" }}
+                                />
+                              </div>
+                              <div className="info-area">
+                                <h6 className="m-0">
+                                  <a
+                                    href="public-profile-post.html"
+                                    className="mdtxt"
+                                  >
+                                    {followee.name}
+                                  </a>
+                                </h6>
+                              </div>
                             </div>
                           </div>
-                          <div className="btn-group cus-dropdown dropend">
-                            <button
-                              type="button"
-                              className="dropdown-btn"
-                              data-bs-toggle="dropdown"
-                              aria-expanded="false"
-                            >
-                              <i className="material-symbols-outlined fs-xxl m-0">
-                                {" "}
-                                more_horiz{" "}
-                              </i>
-                            </button>
-                            <ul className="dropdown-menu p-4 pt-2">
-                              <li>
-                                <a
-                                  className="droplist d-flex align-items-center gap-2"
-                                  href="#"
-                                >
-                                  <i className="material-symbols-outlined mat-icon">
-                                    {" "}
-                                    person_remove{" "}
-                                  </i>
-                                  <span>Unfollow</span>
-                                </a>
-                              </li>
-                              <li>
-                                <a
-                                  className="droplist d-flex align-items-center gap-2"
-                                  href="#"
-                                >
-                                  <i className="material-symbols-outlined mat-icon">
-                                    {" "}
-                                    hide_source{" "}
-                                  </i>
-                                  <span>Hide Contact</span>
-                                </a>
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                        <div className="profile-area d-center position-relative align-items-center justify-content-between">
-                          <div className="avatar-item d-flex gap-3 align-items-center">
-                            <div className="avatar-item">
-                              <img
-                                className="avatar-img max-un"
-                                src="assets/images/avatar-6.png"
-                                alt="avatar"
-                              />
-                            </div>
-                            <div className="info-area">
-                              <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
-                                  className="mdtxt"
-                                >
-                                  Piter Maio
-                                </a>
-                              </h6>
-                            </div>
-                          </div>
-                          <span className="mdtxt abs-area d-center position-absolute end-0">
-                            5
-                          </span>
-                        </div>
-                        <div className="profile-area d-center justify-content-between">
-                          <div className="avatar-item d-flex gap-3 align-items-center">
-                            <div className="avatar-item">
-                              <img
-                                className="avatar-img max-un"
-                                src="assets/images/avatar-7.png"
-                                alt="avatar"
-                              />
-                            </div>
-                            <div className="info-area">
-                              <h6 className="m-0">
-                                <a
-                                  href="public-profile-post.html"
-                                  className="mdtxt"
-                                >
-                                  Floyd Miles
-                                </a>
-                              </h6>
-                            </div>
-                          </div>
-                          <div className="btn-group cus-dropdown dropend">
-                            <button
-                              type="button"
-                              className="dropdown-btn"
-                              data-bs-toggle="dropdown"
-                              aria-expanded="false"
-                            >
-                              <i className="material-symbols-outlined fs-xxl m-0">
-                                {" "}
-                                more_horiz{" "}
-                              </i>
-                            </button>
-                            <ul className="dropdown-menu p-4 pt-2">
-                              <li>
-                                <a
-                                  className="droplist d-flex align-items-center gap-2"
-                                  href="#"
-                                >
-                                  <i className="material-symbols-outlined mat-icon">
-                                    {" "}
-                                    person_remove{" "}
-                                  </i>
-                                  <span>Unfollow</span>
-                                </a>
-                              </li>
-                              <li>
-                                <a
-                                  className="droplist d-flex align-items-center gap-2"
-                                  href="#"
-                                >
-                                  <i className="material-symbols-outlined mat-icon">
-                                    {" "}
-                                    hide_source{" "}
-                                  </i>
-                                  <span>Hide Contact</span>
-                                </a>
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
+                        ))}
                       </div>
                     </div>
                   </div>

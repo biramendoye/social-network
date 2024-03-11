@@ -82,8 +82,11 @@ export default function MainContent({posts,user}) {
                         src={AddIcon}
                         className="max-un"
                         width={35}
+                        height={35}
                         alt="icon"
-                        style={{ filter: 'invert(1)' }}
+                        style={{ filter: 'invert(1)', maxHeight: '500px', objectFit: 'cover' }}
+                        
+
                       />
                       
                       <span>Create Post</span>
@@ -110,15 +113,17 @@ export default function MainContent({posts,user}) {
                           <div className="avatar position-relative">
                             <Image
                               className="avatar-img max-un"
-                              src={image1}
+                              src={post.author_image}
                               alt="avatar"
+                              width={50}
+                              height={50}
                             />
                           </div>
                           <div className="info-area">
                             <h6 className="m-0">
                               <a href="/publicprofilepost" >{post.author_name}</a>
                             </h6>
-                            <span className="mdtxt status">Active</span>
+                            {/* <span className="mdtxt status">Active</span> */}
                           </div>
                         </div>
                         <div className="btn-group cus-dropdown">
@@ -204,6 +209,7 @@ export default function MainContent({posts,user}) {
                         </p>
                       </div>
                       <div className="post-img">
+
                         <Image
                           src={`${post.image}`}
                           width={700}
