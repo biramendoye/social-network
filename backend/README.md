@@ -52,7 +52,7 @@ curl -i -X POST \
  curl -X POST -H "Authorization: Bearer 5N4WC54E5JGHNMKF6AHOX46NFU" -F 'image=@../python.jpg' -F 'content=Ceci est un test' -F 'status=private' localhost:11111/posts/create
 
 # list all posts
-curl -H "Content-Type: application/json" -H "Authorization: Bearer ZNHMKXB2RUFO2K3VDVVJY62BVM" 'localhost:11111/posts/list?page=1'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer UXLWUQCF3WWAN4ZVLCHN2RPIME" 'localhost:11111/posts/list'
 
 # list all posts created by a user
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/posts'
@@ -61,10 +61,10 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MF
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/list'
 
 #request friendship
-curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"follower":2}' 'localhost:11111/followers'
+curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":29}' 'localhost:11111/followers/follow'
 
 # update status friendship
-curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
+curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
 
 # followers
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY"  'localhost:11111/followers/list'
