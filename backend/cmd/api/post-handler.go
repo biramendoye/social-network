@@ -34,7 +34,7 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	user := app.contextGetUser(r)
 
 	post := &data.Post{
-		Status:     r.PostFormValue("status"),
+		Status:     strings.ToLower(strings.TrimSpace(r.PostFormValue("status"))),
 		Content:    strings.TrimSpace(html.EscapeString(r.PostFormValue("content"))),
 		AuthorID:   user.ID,
 		AuthorName: user.FirstName + user.LastName,
@@ -76,13 +76,15 @@ func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	posts, metadata, err := app.models.Posts.GetAll(inputFilters)
+	user := app.contextGetUser(r)
+
+	posts, metadata, err := app.models.Posts.GetFeedPosts(user.ID, inputFilters)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"user": app.contextGetUser(r), "posts": posts, "metadata": metadata}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"metadata": metadata, "posts": posts, "user": user}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
@@ -105,7 +107,7 @@ func (app *application) getUserPostsHandler(w http.ResponseWriter, r *http.Reque
 
 	user := app.contextGetUser(r)
 
-	posts, metadata, err := app.models.Posts.GetUserPosts(int(user.ID), inputFilters)
+	posts, metadata, err := app.models.Posts.GetUserPosts(user.ID, inputFilters)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return

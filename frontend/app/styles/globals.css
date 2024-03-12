@@ -2573,3 +2573,19 @@ li {
   }
 }
 
+.postCommentaire{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar-area {
+  max-height: 50vh; /* Limite la hauteur à 50% de la hauteur de l'écran */
+  overflow-y: auto; /* Active le défilement vertical si nécessaire */
+ }
+ 
+ .file-input {
+  width: 30px; /* Ajustez la largeur selon vos besoins */
+  height: 30px; /* Ajustez la hauteur selon vos besoins */
+ }
+ 
