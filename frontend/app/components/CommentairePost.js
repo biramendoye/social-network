@@ -9,6 +9,9 @@ export default function CommentairePost({posts,id,comments}) {
       <div className="postCommentaire">
         <div className="col-xxl-5 col-xl-6 col-lg-8 d-flex flex-column gap-7 mt-0 mt-lg-12 mt-xl-0">
           {/* *** Posts* */}
+          <div></div>
+          <div></div>
+          <div></div>
           {posts.map(
             (post, index) =>
               post.id == id && (
@@ -29,7 +32,7 @@ export default function CommentairePost({posts,id,comments}) {
                           <div className="info-area">
                             <h6 className="m-0">
                               <a href="/publicprofilepost">
-                                {post.author_name}
+                                {post.author_name} 
                               </a>
                             </h6>
                             <span className="mdtxt status">Active</span>
@@ -167,8 +170,8 @@ export default function CommentairePost({posts,id,comments}) {
 
                   {/* COMMENTAIRE DÉBUT */}
 
-                  {comments.map( (comment, index) =>
                   <div className="comments-area mt-5">
+                  {comments.map( (comment, index) =>
                     <div className="single-comment-area ms-1 ms-xxl-15">
                       <div className="parent-comment d-flex gap-2 gap-sm-4">
                         <div className="avatar-item d-center align-items-baseline">
@@ -200,8 +203,9 @@ export default function CommentairePost({posts,id,comments}) {
                         </div>
                       </div>
                     </div>
-                  </div>
                   )}
+                 </div>
+                 
                             
                             {/* COMMENTAIRE FIN  */}
                 </div>

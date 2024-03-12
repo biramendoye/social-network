@@ -1,0 +1,6 @@
+1) lister la liste des groupes
+2) envoyer les invitations pour rejoindre un groupe 
+3) pouvoir entrer dans un groupe
+
+4) envoie des invitations
+5) lister la liste des invitations requests/reçus
