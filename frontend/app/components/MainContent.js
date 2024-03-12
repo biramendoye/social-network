@@ -3,8 +3,93 @@ import image1 from "../assets/images/avatar-1.png";
 import AddIcon from "../assets/images/add.png";
 import NextLink from "next/link";
 import { MdPhotoLibrary } from 'react-icons/md';
+import { useRouter } from "next/router";
+import { useState,useEffect } from "react";
 
-export default function MainContent({ posts, user, comments }) {
+export default function MainContent() {
+
+  const [selectedPostId, setSelectedPostId] = useState(null); // État pour suivre la publication sélectionnée
+
+  const router = useRouter();
+  const { id } = router.query;
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [posts, setPosts] = useState([]);
+  const [user, setUser] = useState({});
+  const [comments, setComments] = useState([]);
+ const [token, setToken] = useState(localStorage.getItem("token"));
+  useEffect(() => {
+    setToken(localStorage.getItem("token"));
+    if (token) {
+      setIsAuthenticated(true);
+    } else {
+      router.push("/signin");
+    }
+
+    const userposts = fetch("http://localhost:11111/posts/list", {
+      method: "GET", // or 'POST'
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+    });
+      
+
+    const fetchData = async () => {
+      Promise.all([userposts])
+        .then((responses) =>
+          Promise.all(responses.map((response) => response.json()))
+        )
+        .then(([data1]) => {
+          // Process the data from both requests
+          setPosts(data1.posts)
+          setUser(data1.user)
+          console.log("Donnée1: ", data1.posts);
+        })
+        .catch((error) => {
+          // Handle any errors
+          console.error(error);
+        });
+    };
+    
+    fetchData();
+  }, []);
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  const handleCommentsClick = (postId) => {
+    setSelectedPostId(postId)
+    const postcomments = fetch(`http://localhost:11111/comments/list?id-post=${postId}`, {
+      method: "GET", // or 'POST'
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+    });
+
+  
+    const fetchData = async () => {
+      Promise.all([postcomments])
+        .then((responses) =>
+          Promise.all(responses.map((response) => response.json()))
+        )
+        .then(([data1]) => {
+
+           if (Array.isArray(data1.comments)) {
+                setComments(data1.comments);
+            }
+          
+          console.log("Donnée2: ", data1.comments);
+        })
+        .catch((error) => {
+          // Handle any errors
+          console.error(error);
+        });
+    };
+    
+    fetchData();
+ };
   return (
     <>
       {/* Main Content start */}
@@ -243,7 +328,7 @@ export default function MainContent({ posts, user, comments }) {
                         </i>
                         12
                       </button>
-                      <NextLink href={`/posts/${post.id}`}>
+                      <a id={post.id} onClick={() => handleCommentsClick(post.id)}>
                         <button className="d-center gap-1 gap-sm-2 mdtxt">
                           <i className="material-symbols-outlined mat-icon">
                             {" "}
@@ -251,7 +336,7 @@ export default function MainContent({ posts, user, comments }) {
                           </i>
                           Comments
                         </button>
-                      </NextLink>
+                      </a>
                     </div>
 
                     <form action="#">
@@ -273,7 +358,17 @@ export default function MainContent({ posts, user, comments }) {
                         </div>
                         <div className="form-content input-area py-1 d-flex gap-2 align-items-center w-100">
                           <input placeholder="Write a comment.." />
-                          <input type="file" className="file-input" />
+                          <div className="file-upload">
+                            <label className="file">
+                              <input type="file" />
+                              <span className="file-custom border-0 d-grid text-center">
+                                <span className="material-symbols-outlined mat-icon m-0 xxltxt">
+                                  {" "}
+                                  perm_media{" "}
+                                </span>
+                              </span>
+                            </label>
+                          </div>
                         </div>
 
                         <div className="btn-area d-flex">
@@ -288,7 +383,7 @@ export default function MainContent({ posts, user, comments }) {
                     </form>
 
                  <div className="comments-area mt-5">
-                  
+                
                  {comments.map( (comment, index) =>
                    <div className="single-comment-area ms-1 ms-xxl-15">
                      <div className="parent-comment d-flex gap-2 gap-sm-4">
@@ -323,7 +418,7 @@ export default function MainContent({ posts, user, comments }) {
                      </div>
                    </div>
                  )}
-               
+                  
                 </div>
                   </div>
                 </div>
