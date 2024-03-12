@@ -1,13 +1,57 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png";
 import { useRouter } from "next/router";
+import { useState,useEffect } from "react";
 
-export default function Header({ user }) {
+
+
+export default function Header() {
   const router = useRouter();
   const handleSignout = () => {
     localStorage.removeItem("token");
     router.push("/signin");
   };
+
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState({});
+
+ 
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      setIsAuthenticated(true);
+    } else {
+      router.push("/signin");
+    }
+
+    const userposts = fetch("http://localhost:11111/posts/list", {
+      method: "GET", // or 'POST'
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+    });
+      
+    const fetchData = async () => {
+      Promise.all([userposts])
+        .then((responses) =>
+          Promise.all(responses.map((response) => response.json()))
+        )
+        .then(([data1]) => {
+          setUser(data1.user)
+        })
+        .catch((error) => {
+         
+          console.error(error);
+        });
+    };
+    fetchData();
+  }, []);
+
+  if (!isAuthenticated) {
+    return null;
+  }
+  
   return (
     <>
       {/* header-section start */}
