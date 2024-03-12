@@ -382,10 +382,11 @@ export default function MainContent() {
                       </div>
                     </form>
 
-                 <div className="comments-area mt-5">
-                
+                 <div className="comments-area mt-5" style={{ maxHeight: "30vh", overflowY: "auto" }} >
                  {comments.map( (comment, index) =>
-                   <div className="single-comment-area ms-1 ms-xxl-15">
+                 post.id === comment.post_id && (
+                  
+                   <div className="single-comment-area ms-1 ms-xxl-15"  style={{ marginBottom: "10px" }}>
                      <div className="parent-comment d-flex gap-2 gap-sm-4">
                        <div className="avatar-item d-center align-items-baseline">
                          <img
@@ -417,8 +418,7 @@ export default function MainContent() {
                        </div>
                      </div>
                    </div>
-                 )}
-                  
+                 ))}
                 </div>
                   </div>
                 </div>
