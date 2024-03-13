@@ -30,7 +30,7 @@ export default function MainContent() {
     }
 
     const userposts = fetch("http://localhost:11111/posts/list", {
-      method: "GET", // or 'POST'
+      method: "GET", 
       headers: {
         "Content-Type": "application/json",
         Authorization: "Bearer " + token,
@@ -64,15 +64,15 @@ export default function MainContent() {
     const postData = {
       content: comment,
       image: file ? file.name : null,
-      "post-id": 1 // Assurez-vous de récupérer dynamiquement l'ID du post
+      "post-id": 1 
     };
   
     try {
       const response = await fetch("http://localhost:11111/comments/create", {
         method: "POST",
-        body: JSON.stringify(postData), // Convert postData to JSON
+        body: JSON.stringify(postData), 
         headers: {
-          "Content-Type": "application/json", // Indiquez que le contenu est au format JSON
+          "Content-Type": "application/json", 
           Authorization: `Bearer ${token}`
         },
       });
