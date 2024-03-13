@@ -10,7 +10,11 @@ import (
 	"strings"
 )
 
+<<<<<<< HEAD
 func (app *application) createGroupHandler(w http.ResponseWriter, r *http.Request) {
+=======
+func (app *application) CreateGroupHandler(w http.ResponseWriter, r *http.Request) {
+>>>>>>> sdakodo
 	v := validator.New()
 
 	r.Body = http.MaxBytesReader(w, r.Body, app.config.maxFileSize)

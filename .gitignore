@@ -6,7 +6,7 @@ backend/images/*.png
 backend/images/*.gif
 backend/cmd/cli/img/*
 # frontend
-frontend/app/node_modules/
+frontend/app/node_modules
 frontend/.pnp
 frontend/.pnp.js
 frontend/.yarn/install-state.gz

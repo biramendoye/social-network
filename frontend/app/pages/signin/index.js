@@ -1,15 +1,31 @@
+<<<<<<< HEAD
 // pages/signin/index.js
 
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+=======
+import React, { useState } from 'react';
+import Link from 'next/link';
+import styles from './Signin.module.css'; 
+import useBodyStyling from './bodyStyling'; 
+
+>>>>>>> sdakodo
 
 export let userinfo ={}
 
 export default function Signin() {
+<<<<<<< HEAD
   const [error, setError] = useState([]);
 
   async function loginSubmit(event) {
+=======
+ const [error, setError] = useState([]);
+ useBodyStyling(); 
+
+
+ async function loginSubmit(event) {
+>>>>>>> sdakodo
     event.preventDefault();
   
     const formData = new FormData(event.currentTarget);
@@ -60,6 +76,7 @@ export default function Signin() {
     } catch (error) {
       console.error('Error during login:', error);
     }
+<<<<<<< HEAD
   }
   
 
@@ -93,4 +110,38 @@ export default function Signin() {
       </div>
     </>
   );
+=======
+ }
+
+ return (
+  <>
+       <div className={styles.signinContainer}>
+      <h2>Sign in</h2>
+      {error.length > 0 && (
+        <div className="signin-error-container">
+          {error.map((errorMsg, index) => (
+            <p key={index} className="signin-error-message">{errorMsg}</p>
+          ))}
+        </div>
+      )}
+      <form onSubmit={loginSubmit} className="signin-form">
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          required
+        />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+        <button type="submit">Login</button>
+      </form>
+      <p className="signup-link">Don't have an account? <Link href="/signup">Sign up here</Link>.</p>
+    </div>
+  </>
+);
+>>>>>>> sdakodo
 }

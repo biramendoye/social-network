@@ -32,7 +32,7 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/followers/unfollow", Chain(app.UnFollowHandler, app.MustAuth(), app.Method(http.MethodDelete)))
 
 	//GROUPS
-	router.HandleFunc("/groups/create", Chain(app.createGroupHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/groups/create", Chain(app.CreateGroupHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/groups/demand/member", Chain(app.DemandJoinGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/invite/member", Chain(app.InviteJoinGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/accept/admin", Chain(app.AcceptJoinByAdminHandler, app.MustAuth(), app.Method(http.MethodGet)))
