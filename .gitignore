@@ -1,37 +1,25 @@
-*.db
-*.sqlite
-
-# dependencies
-frontend/node_modules
+#backend
+backend/socialnetwork.db
+backend/images/*.jpg
+backend/images/*.jpeg
+backend/images/*.png
+backend/images/*.gif
+backend/cmd/cli/img/*
+# frontend
+frontend/app/node_modules
 frontend/.pnp
 frontend/.pnp.js
 frontend/.yarn/install-state.gz
-
-# testing
-/coverage
-
-# next.js
-frontend/.next/
+frontend/app/.next/
 frontend/out/
-
-# production
 frontend/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# local env files
-.env*.local
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+frontend/coverage
+frontend/.DS_Store
+frontend/*.pem
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.env*.local
+frontend/.vercel
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts

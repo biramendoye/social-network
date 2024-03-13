@@ -16,20 +16,20 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/posts/create", Chain(app.createPostHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/posts/list", Chain(app.listPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
-	//COMMENTS
+	// COMMENTS
 	router.HandleFunc("/comments/create", Chain(app.addCommentHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/comments/list", Chain(app.listCommentHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
-	//Likes
+	// Likes
 	router.HandleFunc("/likes", Chain(app.LikePostHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/likes/list", Chain(app.ListLikeHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
 	// FOLLOWERS
-	router.HandleFunc("/followers", Chain(app.requestFriendshipHandler, app.MustAuth(), app.Method(http.MethodPost)))
-	router.HandleFunc("/followers/status", Chain(app.updateFollowingStatusHandler, app.MustAuth(), app.Method(http.MethodPut)))
+	router.HandleFunc("/followers/follow", Chain(app.requestFriendshipHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/followers/status", Chain(app.updateFollowingStatusHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/followers/list", Chain(app.ListFollowersHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/followers/list/followees", Chain(app.ListFolloweesHandler, app.MustAuth(), app.Method(http.MethodGet)))
-	router.HandleFunc("/followers/unfollow", Chain(app.UnFollowHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/followers/unfollow", Chain(app.UnFollowHandler, app.MustAuth(), app.Method(http.MethodDelete)))
 
 	//GROUPS
 	router.HandleFunc("/groups/create", Chain(app.CreateGroupHandler, app.MustAuth(), app.Method(http.MethodPost)))
@@ -40,6 +40,9 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/groups/list/accepted-group", Chain(app.ListAcceptedGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/list/demand-group", Chain(app.ListDemandGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/list/suggested-group", Chain(app.ListSuggestedGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
+
+	// NOTIFICATIONS
+	router.HandleFunc("/notifications", Chain(app.getNotificationHandler, app.Method(http.MethodGet)))
 
 	// images files
 	fileServer := http.FileServer(http.Dir(app.config.imagesFolder))

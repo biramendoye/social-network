@@ -1,22 +1,49 @@
 package main
 
 import (
+	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
 	"strconv"
+	"strings"
 )
 
 func (app *application) CreateGroupHandler(w http.ResponseWriter, r *http.Request) {
 	v := validator.New()
+
+	r.Body = http.MaxBytesReader(w, r.Body, app.config.maxFileSize)
+	if err := r.ParseMultipartForm(app.config.maxFileSize); err != nil {
+		switch {
+		case err.Error() == "http: request body too large":
+			v.AddError("image", "too big image : must be under 10MB")
+			app.failedValidationResponse(w, r, v.Errors)
+		default:
+			app.badRequestResponse(w, r, err)
+		}
+		return
+	}
+
+	filename, err := app.handleFileUpload(r, "image")
+	if err != nil {
+		v.AddError("image", err.Error())
+		app.failedValidationResponse(w, r, v.Errors)
+		return
+	}
+
 	user := app.contextGetUser(r)
 
 	group := &data.Group{
-		Title:       r.PostFormValue("title"),
-		Description: r.PostFormValue("description"),
+		Title:       strings.TrimSpace(html.EscapeString(r.PostFormValue("title"))),
+		Description: strings.TrimSpace(html.EscapeString(r.PostFormValue("description"))),
 		AdminID:     user.ID,
 		AdminName:   user.FirstName + user.LastName,
 		AdminAvatar: user.Avatar,
+	}
+
+	if filename != "" {
+		group.ImageCouverture = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
 	}
 
 	if data.ValidateGroup(v, group); !v.Valid() {
@@ -24,11 +51,12 @@ func (app *application) CreateGroupHandler(w http.ResponseWriter, r *http.Reques
 		return
 	}
 
-	err := app.models.Groups.Insert(group)
+	err = app.models.Groups.Insert(group)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
+
 	err = app.models.Groups.SendRequest(group.ID, user.ID, "accepted")
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -210,8 +238,8 @@ func (app *application) ListAcceptedGroupHandler(w http.ResponseWriter, r *http.
 		return
 	}
 	var acceptedGroups []data.Group
-	for _, group := range listGroup{
-		if group.Status == "accepted"{
+	for _, group := range listGroup {
+		if group.Status == "accepted" {
 			acceptedGroups = append(acceptedGroups, group)
 		}
 	}
@@ -231,8 +259,8 @@ func (app *application) ListDemandGroupHandler(w http.ResponseWriter, r *http.Re
 		return
 	}
 	var demandGroups []data.Group
-	for _, group := range listGroup{
-		if group.Status == "join" || group.Status == "invitation"{
+	for _, group := range listGroup {
+		if group.Status == "join" || group.Status == "invitation" {
 			demandGroups = append(demandGroups, group)
 		}
 	}
@@ -256,9 +284,9 @@ func (app *application) ListSuggestedGroupHandler(w http.ResponseWriter, r *http
 		return
 	}
 	var suggestedGroups []data.Group
-	for _, groupe := range allGroup{
-		for _, groupe1 := range listGroup{
-			if groupe.ID != groupe1.ID{
+	for _, groupe := range allGroup {
+		for _, groupe1 := range listGroup {
+			if groupe.ID != groupe1.ID {
 				suggestedGroups = append(suggestedGroups, groupe)
 			}
 		}
