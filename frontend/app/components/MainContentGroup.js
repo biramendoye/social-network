@@ -144,43 +144,7 @@ export default function MainContentGroup() {
                           />
                           <div className="abs-area w-100 position-absolute top-0 p-3 d-center justify-content-end">
                             <div className="btn-group cus-dropdown dropend">
-                              <button
-                                type="button"
-                                className="dropdown-btn d-center px-2"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false"
-                              >
-                                <i className="material-symbols-outlined fs-xxl m-0">
-                                  {" "}
-                                  more_horiz{" "}
-                                </i>
-                              </button>
-                              <ul className="dropdown-menu p-4 pt-2">
-                                <li>
-                                  <a
-                                    className="droplist d-flex align-items-center gap-2"
-                                    href="#"
-                                  >
-                                    <i className="material-symbols-outlined mat-icon">
-                                      {" "}
-                                      person_remove{" "}
-                                    </i>
-                                    <span>Unfollow</span>
-                                  </a>
-                                </li>
-                                <li>
-                                  <a
-                                    className="droplist d-flex align-items-center gap-2"
-                                    href="#"
-                                  >
-                                    <i className="material-symbols-outlined mat-icon">
-                                      {" "}
-                                      hide_source{" "}
-                                    </i>
-                                    <span>Hide</span>
-                                  </a>
-                                </li>
-                              </ul>
+
                             </div>
                           </div>
                         </div>
@@ -191,7 +155,7 @@ export default function MainContentGroup() {
                             alt="avatar"
                           />
                         </div>
-                        <a href="group-details.html">
+                        <a href="/groupdetail">
                           <h6 className="m-0 mb-2 mt-3">Fashion Hop</h6>
                         </a>
                         <p className="smtxt public-group">Public Group</p>
@@ -235,43 +199,7 @@ export default function MainContentGroup() {
                           />
                           <div className="abs-area w-100 position-absolute top-0 p-3 d-center justify-content-end">
                             <div className="btn-group cus-dropdown dropend">
-                              <button
-                                type="button"
-                                className="dropdown-btn d-center px-2"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false"
-                              >
-                                <i className="material-symbols-outlined fs-xxl m-0">
-                                  {" "}
-                                  more_horiz{" "}
-                                </i>
-                              </button>
-                              <ul className="dropdown-menu p-4 pt-2">
-                                <li>
-                                  <a
-                                    className="droplist d-flex align-items-center gap-2"
-                                    href="#"
-                                  >
-                                    <i className="material-symbols-outlined mat-icon">
-                                      {" "}
-                                      person_remove{" "}
-                                    </i>
-                                    <span>Unfollow</span>
-                                  </a>
-                                </li>
-                                <li>
-                                  <a
-                                    className="droplist d-flex align-items-center gap-2"
-                                    href="#"
-                                  >
-                                    <i className="material-symbols-outlined mat-icon">
-                                      {" "}
-                                      hide_source{" "}
-                                    </i>
-                                    <span>Hide</span>
-                                  </a>
-                                </li>
-                              </ul>
+
                             </div>
                           </div>
                         </div>
@@ -282,7 +210,7 @@ export default function MainContentGroup() {
                             alt="avatar"
                           />
                         </div>
-                        <a href="group-details.html">
+                        <a href="/groupdetail">
                           <h6 className="m-0 mb-2 mt-3">Travel Africa</h6>
                         </a>
                         <p className="smtxt public-group">Public Group</p>
@@ -327,43 +255,7 @@ export default function MainContentGroup() {
                           />
                           <div className="abs-area w-100 position-absolute top-0 p-3 d-center justify-content-end">
                             <div className="btn-group cus-dropdown dropend">
-                              <button
-                                type="button"
-                                className="dropdown-btn d-center px-2"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false"
-                              >
-                                <i className="material-symbols-outlined fs-xxl m-0">
-                                  {" "}
-                                  more_horiz{" "}
-                                </i>
-                              </button>
-                              <ul className="dropdown-menu p-4 pt-2">
-                                <li>
-                                  <a
-                                    className="droplist d-flex align-items-center gap-2"
-                                    href="#"
-                                  >
-                                    <i className="material-symbols-outlined mat-icon">
-                                      {" "}
-                                      person_remove{" "}
-                                    </i>
-                                    <span>Unfollow</span>
-                                  </a>
-                                </li>
-                                <li>
-                                  <a
-                                    className="droplist d-flex align-items-center gap-2"
-                                    href="#"
-                                  >
-                                    <i className="material-symbols-outlined mat-icon">
-                                      {" "}
-                                      hide_source{" "}
-                                    </i>
-                                    <span>Hide</span>
-                                  </a>
-                                </li>
-                              </ul>
+
                             </div>
                           </div>
                         </div>
@@ -374,7 +266,7 @@ export default function MainContentGroup() {
                             alt="avatar"
                           />
                         </div>
-                        <a href="group-details.html">
+                        <a href="/groupdetail">
                           <h6 className="m-0 mb-2 mt-3">Beatty Community</h6>
                         </a>
                         <p className="smtxt public-group">Public Group</p>
