@@ -60,7 +60,10 @@ export default function Home() {
           console.log("Donnée2: ", data2.comments);
         })
         .catch((error) => {
+<<<<<<< HEAD
           // Handle any errors
+=======
+>>>>>>> origin/sdakodo
           console.error(error);
         });
     };
