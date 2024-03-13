@@ -11,52 +11,6 @@ import AllScript from '@/components/AllScript';
 
 export default function Home() {
   const router = useRouter();
-<<<<<<< HEAD
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [posts, setPosts] = useState([]);
-  const [user, setUser] = useState({});
-
-
-  
-
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      setIsAuthenticated(true);
-    } else {
-      router.push('/signin');
-    }
-    const fetchData = async () => {
-      try {
-        // http://localhost:11111/posts/list?page=1&page_size=3
-        const response = await fetch('http://localhost:11111/posts/list', {
-          method: 'GET', // or 'POST'
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + token
-          }
-        })
-        const responseData = await response.json();
-        if (response.ok) {
-          setPosts(responseData.posts)
-          console.log('Server response:', responseData.posts);
-          console.log('User :', responseData.user);
-          setUser(responseData.user)
-        } else {
-          console.log('Error', responseData.error);
-        }
-      } catch (error) {
-        console.error('Error during data:', error);
-      }
-    }
-    fetchData();
-  }, [])
-
-  if (!isAuthenticated) {
-    return null; 
-  }
-  
-=======
   const { id } = router.query;
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [posts, setPosts] = useState([]);
@@ -115,21 +69,14 @@ export default function Home() {
   if (!isAuthenticated) {
     return null;
   }
->>>>>>> sdakodo
 
   return (
     <>
       <AllScript />
       <ScrollToTop />
-<<<<<<< HEAD
-      <Header user={user}/>
-      <BottomMenu />
-      <MainContent posts={posts} user={user}/>
-=======
       <Header />
       <BottomMenu />
       <MainContent posts={posts} user={user} comments={comments}/>
->>>>>>> sdakodo
       <GoLivePopup />
       <GoLivePopup2 />
       <VideoPopup />

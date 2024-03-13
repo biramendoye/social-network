@@ -1,4 +1,60 @@
+import Image from "next/image";
+import image1 from "../assets/images/avatar-1.png";
+import { useRouter } from "next/router";
+import { useState,useEffect } from "react";
+
 export default function MainContentAllFriend() {
+  console.log("pppp");
+  const [users, setUsers] = useState([]);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+
+  const router = useRouter();
+  const handleSignout = () => {
+    localStorage.removeItem("token");
+    router.push("/signin");
+  };
+
+
+
+ 
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      setIsAuthenticated(true);
+    } else {
+      router.push("/signin");
+    }
+
+    const userposts = fetch("http://localhost:11111/users/list", {
+      method: "GET", // or 'POST'
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+    });
+    
+    const fetchData = async () => {
+      Promise.all([userposts])
+        .then((responses) =>
+          Promise.all(responses.map((response) => response.json()))
+        )
+        .then(([data1]) => {
+          setUsers(data1.users)
+         
+        })
+        .catch((error) => {
+         
+          console.error(error);
+        });
+    };
+    fetchData();
+  }, []);
+
+  if (!isAuthenticated) {
+    return null;
+  }
+  
     return (
         <>
 
@@ -570,278 +626,25 @@ export default function MainContentAllFriend() {
                         </div>
                         <div className="col-xl-9 col-lg-8">
                             <div className="row cus-mar friend-request">
+                            {users.map((user, index) => (
                                 <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
                                     <div className="single-box p-5">
                                         <div className="avatar">
                                             <img
                                                 className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-1.png"
+                                                src={user.avatar}
                                                 alt="avatar"
                                             />
                                         </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Guy Hawkins</h6>
+                                        <a href={user.firstname}>
+                                            <h6 className="m-0 mb-2 mt-3">{user.firstname} {user.lastname}</h6>
                                         </a>
                                         <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
+                                            <button className="cmn-btn">Follow</button>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-2.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Jerome Bell</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-3.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Arlene McCoy</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-4.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Darlene Robertson</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-5.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Bessie Cooper</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-6.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Courtney Henry</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-7.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Cody Fisher</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-8.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Ronald Richards</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-9.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Kristin Watson</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-10.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Darrell Steward</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-11.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Annette Black</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-12.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Devon Lane</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-13.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Kathryn Murphy</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-14.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Ralph Edwards</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-15.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Eleanor Pena</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xxl-3 col-md-5 col-sm-6 col-8">
-                                    <div className="single-box p-5">
-                                        <div className="avatar">
-                                            <img
-                                                className="avatar-img w-100"
-                                                src="assets/images/all-friend-img-16.png"
-                                                alt="avatar"
-                                            />
-                                        </div>
-                                        <a href="public-profile-post.html">
-                                            <h6 className="m-0 mb-2 mt-3">Esther Howard</h6>
-                                        </a>
-                                        <div className="btn-area mt-3">
-                                            <button className="cmn-btn">Request</button>
-                                        </div>
-                                    </div>
-                                </div>
+))}
                             </div>
                         </div>
                     </div>
