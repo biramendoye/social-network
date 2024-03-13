@@ -1,0 +1,81 @@
+index2.html                     --> index.js (dans pages)
+Home (Page d'accueil)
+Composé de:
+      <ScrollToTop />
+      <Header />
+      <BottomMenu />
+      <MainContent />
+      <GoLivePopup />
+      <GoLivePopup2 />
+      <VideoPopup />
+      <AllScript/>
+      
+*************************************************************************************************************    
+
+group.html                      --> Group.js (dans components) et group.js (dans pages)
+Group (tous les groupes de publication)
+Composé de:
+
+group-details.html              --> GroupDetails.js (dans components) et groupdetails.js
+(lorsqu'on clique sur un groupe)
+Composé de:
+
+*************************************************************************************************************
+
+public-profile-post.html        --> PublicProfilePost.js (dans components) et publicprofilepost.js (dans pages)
+(lorsque tu cliques sur un utilisateur)
+Composé de:
+
+public-profile-about.html       --> PublicProfileAbout.js (dans components) et publicprofileabout.js (dans pages)
+(lorsque tu cliques sur About)
+Composé de:
+
+public-profile-photo.html       --> PublicProfilePhoto.js (dans components) et publicprofilephoto.js (dans pages)
+(les publication du user)
+Composé de:
+
+public-profile-group.html       --> PublicProfileGroup.js (dans components) et publicprofilegroup.js (dans pages)
+(les groupes du user)
+Composé de:
+
+*************************************************************************************************************
+
+profile-post.html               --> ProfilePost.js (dans components) et profilepost.js (dans pages)
+(mon profil)
+Composé de:
+
+profile-about.html              --> ProfileAbout.js (dans components) et profileabout.js (dans pages)
+(À propos de moi)
+Composé de:
+
+profile-photo.html              --> ProfilePhoto.js (dans components) et profilephoto.js (dans pages)
+(ses publication)
+Composé de:
+
+profile-group.html              --> ProfileGroup.js (dans components) et profilegroup.js (dans pages)
+(mes groupes)
+Composé de:
+
+profile-edit.html               --> ProfileEdit.js (dans components) et profileedit.js (dans pages)
+Settings & Privacy (mon profil)
+Composé de:
+
+profile-notification.html       --> ProfileNotification.js (dans components) et profilenotification.js (dans pages)
+See all notification (mon profil)
+Composé de:
+
+profile-chat.html               --> ProfileChat.js (dans components) et profilechat.js (dans pages)
+See all inbox (mon profil)
+Composé de:
+
+*************************************************************************************************************
+
+all-friend.html                 --> AllFriend.js (dans components) et allfriend.js (dans pages)
+(la liste de tous les amis)
+Composé de:  
+
+friend-request.html             --> FriendRequest.js (dans components) et people.js (dans pages)
+People (Les demandes d'amis)
+Composé de:
+
+*************************************************************************************************************

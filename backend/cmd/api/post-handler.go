@@ -1,63 +1,47 @@
 package main
 
 import (
-	"errors"
 	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
-	"social-network/internal/image"
 	"social-network/internal/validator"
+	"strings"
 )
 
 func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request) {
 	v := validator.New()
 
-	err := r.ParseMultipartForm(10 << 20)
-	if err != nil {
-		v.AddError("image", "too big image :  must be under 10MB")
-		app.failedValidationResponse(w, r, v.Errors)
-		return
-	}
-
-	file, header, err := r.FormFile("image")
-	if err != nil {
+	r.Body = http.MaxBytesReader(w, r.Body, app.config.maxFileSize)
+	if err := r.ParseMultipartForm(app.config.maxFileSize); err != nil {
 		switch {
-		case errors.Is(err, http.ErrMissingFile):
-			v.AddError("image", err.Error())
+		case err.Error() == "http: request body too large":
+			v.AddError("image", "too big image : must be under 10MB")
 			app.failedValidationResponse(w, r, v.Errors)
 		default:
-			app.serverErrorResponse(w, r, err)
+			app.badRequestResponse(w, r, err)
 		}
 		return
 	}
 
-	err = image.ProcessImage(file)
+	filename, err := app.handleFileUpload(r, "image")
 	if err != nil {
 		v.AddError("image", err.Error())
 		app.failedValidationResponse(w, r, v.Errors)
 		return
 	}
 
-	filename, err := image.RenameImage(header)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
-	err = image.SaveImage(filename, app.config.imagesFolder, file)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
-	}
-
 	user := app.contextGetUser(r)
 
 	post := &data.Post{
-		Content:    r.PostFormValue("content"),
-		ImageURL:   fmt.Sprintf("%s:%v/static/%s", app.config.hostname, app.config.port, filename),
-		Status:     r.PostFormValue("status"),
+		Status:     strings.ToLower(strings.TrimSpace(r.PostFormValue("status"))),
+		Content:    strings.TrimSpace(html.EscapeString(r.PostFormValue("content"))),
 		AuthorID:   user.ID,
 		AuthorName: user.FirstName + user.LastName,
+	}
+
+	if filename != "" {
+		post.ImageURL = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
 	}
 
 	if data.ValidatePost(v, post); !v.Valid() {
@@ -75,8 +59,6 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
-
-	file.Close()
 }
 
 func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request) {
@@ -94,13 +76,15 @@ func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	posts, metadata, err := app.models.Posts.GetAll(inputFilters)
+	user := app.contextGetUser(r)
+
+	posts, metadata, err := app.models.Posts.GetFeedPosts(user.ID, inputFilters)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"metadata": metadata, "posts": posts}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
@@ -123,13 +107,13 @@ func (app *application) getUserPostsHandler(w http.ResponseWriter, r *http.Reque
 
 	user := app.contextGetUser(r)
 
-	posts, metadata, err := app.models.Posts.GetUserPosts(int(user.ID), inputFilters)
+	posts, metadata, err := app.models.Posts.GetUserPosts(user.ID, inputFilters)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata, "user": user}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
