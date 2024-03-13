@@ -87,9 +87,11 @@ curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQ
  # list comment
 curl -H "Content-Type: application/json" -H "Authorization: Bearer J7T2XRYLJJB25H76LBIVWVBG74" 'localhost:11111/comments/list?post-id=1'
 
-# create new group 
+# create new group
 # NB: utiliser postMan pour pouvoir envoyer un formulaire
- curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer UWRX7ISCSR44GXUYRLBJZU52WU" -d '{"title":"Groupe 1","description":"Ici on ne partage que du piratage"}' localhost:11111/groups/create
+
+ curl -X POST -H "Authorization: Bearer DLQ2PBOUL5VHTMXG7QZB4IUEDU" -F 'image=@./om.png' -F 'title=Groupe 1' -F 'description=Ici on ne partage que du piratage' localhost:11111/groups/create
+
 
 # demande pour rejoindre un groupe
 curl -H "Content-Type: application/json" -H "Authorization: Bearer KWUP4KIUQ27XIGEI4R4W6BY3MY" 'localhost:11111/groups/demand/member?group-id=1'
@@ -111,4 +113,3 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZ
 #Pour lister les groupes acceptés par un utilisateur
 curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/accepted-group'
 ```
-
