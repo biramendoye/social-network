@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
@@ -51,6 +52,7 @@ func (app *application) updateFollowingStatusHandler(w http.ResponseWriter, r *h
 	}
 
 	err := app.readJSON(w, r, &input)
+	fmt.Println("==============", input)
 	if err != nil {
 		app.badRequestResponse(w, r, err)
 		return
@@ -68,6 +70,7 @@ func (app *application) updateFollowingStatusHandler(w http.ResponseWriter, r *h
 	if err != nil {
 		switch {
 		case errors.Is(err, data.ErrRecordNotFound):
+			fmt.Println("++++++++++++++++++")
 			app.notFoundResponse(w, r)
 		default:
 			app.serverErrorResponse(w, r, err)
