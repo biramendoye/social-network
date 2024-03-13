@@ -3,6 +3,7 @@ package data
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"time"
 )
 
@@ -221,4 +222,49 @@ func (m MessageModel) ListGroups(groudID int64) ([]*Group, error) {
 	}
 
 	return groups, nil
+}
+
+func (m MessageModel) UsersAndGroups() {
+	query := `
+		SELECT id, name, last_message_time
+		FROM (
+			SELECT 
+				u.id,
+				u.nickname AS name,
+				MAX(m.created_at) AS last_message_time
+			FROM users AS u
+			JOIN private_messages m ON u.id = m.sender OR u.id = m.receiver 
+			WHERE 
+				m.sender = ? OR m.receiver = ? 
+			GROUP BY u.id, u.nickname
+		
+			UNION ALL 
+	
+			SELECT 
+				g.id,
+				g.name, 
+				MAX(gm.created_at) AS last_message_time
+			FROM groups g 
+			JOIN group_messages gm ON g.id = gm.group_id
+			WHERE 
+				gm.sender_id = ?
+			GROUP BY g.id, g.name
+		) combined_result
+		ORDER BY last_message_time DESC;`
+
+	fmt.Println(query)
+}
+
+func (m MessageModel) MostActiveGroups() {
+	query := `
+		SELECT 
+			u.id,
+			u.nickname,
+			COUNT(m.id) AS num_messages 
+		FROM groups g 
+		JOIN group_messages gm ON g.id = gm.group_id 
+		GROUP BY g.id, g.name 
+		ORDER BY num_messages DESC`
+
+	fmt.Println(query)
 }
