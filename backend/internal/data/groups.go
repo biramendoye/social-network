@@ -66,8 +66,21 @@ func (f GroupModel) SendRequest(group_id, user_id int64, status string) error {
 
 	args := []interface{}{group_id, user_id, status}
 
-	_, err := f.DB.ExecContext(ctx, query, args...)
-	return err
+	result, err := f.DB.ExecContext(ctx, query, args...)
+	if err != nil {
+		return err
+	}
+
+	numRows, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if numRows == 0 {
+		return ErrRecordNotFound
+	}
+
+	return nil
 }
 
 /*

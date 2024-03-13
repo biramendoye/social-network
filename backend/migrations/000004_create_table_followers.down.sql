@@ -1,1 +1,1 @@
-DELETE FROM posts;
+DROP TABLE IF EXISTS followers;

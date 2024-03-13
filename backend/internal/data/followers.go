@@ -84,7 +84,7 @@ func (f FollowerModel) UpdateStatus(initiator, target int64, status string) erro
 }
 
 // ListFollowingUsers generate the list of users that you, as the account owner, choose to follow
-func (f FollowerModel) ListFollowers(userID int64) ([]*Follower, error) {
+func (f FollowerModel) ListFollowingUsers(userID int64) ([]*Follower, error) {
 	query := `
 		SELECT 
 			followers.target_id,
@@ -123,7 +123,7 @@ func (f FollowerModel) ListFollowers(userID int64) ([]*Follower, error) {
 }
 
 // ListFollowers get the users who follow your account
-func (f FollowerModel) ListFollowingUsers(userID int64) ([]*Follower, error) {
+func (f FollowerModel) ListFollowers(userID int64) ([]*Follower, error) {
 	query := `
 		SELECT 
 			followers.initiator_id,
@@ -191,5 +191,5 @@ func (f FollowerModel) UnFollow(initiator, target int64) error {
 }
 
 func ValidateFollower(v *validator.Validator, initiator, target int64) {
-	v.Check(initiator != target, "follower", "yourselfcannot follow ")
+	v.Check(initiator != target, "follower", "cannot follow yourself")
 }
