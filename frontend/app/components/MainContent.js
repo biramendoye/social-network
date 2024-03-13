@@ -19,6 +19,9 @@ export default function MainContent() {
   const [token, setToken] = useState(localStorage.getItem("token"));
   const [comment, setComment] = useState('');
   const [file, setFile] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
 
   useEffect(() => {
     setToken(localStorage.getItem("token"));
@@ -57,41 +60,52 @@ export default function MainContent() {
   }, []);
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    setIsLoading(true);
+    setError("");
+  
     const formData = new FormData();
-      formData.append('content', comment);
-      formData.append('image', file);
-      formData.append('author_id', user.id);
-      formData.append('author_last_name', "toto");
-      formData.append('post-id', 6);
-      formData.append('image_author', "");
-
-    console.log("send: ", formData);
+    formData.append("content", comment); 
+    
+    formData.append("image", file ? file : ''); 
+    formData.append("post-id", 6); 
+  console.log(typeof formData)
     try {
-      const response = await fetch('http://localhost:11111/comments/create', {
-        method: 'POST',
-        body: formData,
+      const response = await fetch("http://localhost:11111/comments/create", {
+        method: "POST",
+        body: JSON.stringify({
+          "content": comment,
+          "post-id": 1,
+          "image": ""
+        }),
         headers: {
-          Authorization: `Bearer ` + "QJ255OMW6HOD2XWKFT3DHZKHLM", // Include the token in the Authorization header
+          Authorization: `Bearer ${token}`, 
         },
       });
-      const data = await response.json();
-      console.log("datat:", data);
-
-      if (!response.ok) {
-        throw new Error('Error during sending comment');
+  
+      if (response.ok) {
+        setComment("");
+        setFile(null);
+        console.log("Commentaire envoyé avec succès");
+      } else {
+        const data = await response.json();
+        setError(data.error || "Erreur lors de l'envoi du commentaire");
+        console.error(data.error || "Erreur lors de l'envoi du commentaire");
       }
-
-      
-      console.log('Commentaire envoyé avec succès :', data);
-      // Réinitialiser le formulaire ou effectuer une autre action
-      setComment('');
-      setFile(null);
     } catch (error) {
-      console.error('Erreur lors de l\'envoi du commentaire :', error);
+      setError("Une erreur s'est produite lors de l'envoi du commentaire");
+      console.error("Une erreur s'est produite lors de l'envoi du commentaire :", error);
     }
+  
+    setIsLoading(false);
+  };
+  
+  
+  
 
-  }
+
+
+   
+   
   if (!isAuthenticated) {
     return null;
   }

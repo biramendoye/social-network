@@ -42,7 +42,7 @@ export default function GoLivePopup2() {
         method: "POST",
         body: formData,
         headers: {
-          Authorization: `Bearer ` + tokend, // Include the token in the Authorization header
+          Authorization: `Bearer ` + tokend, 
         },
       });
 
