@@ -41,6 +41,9 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/groups/list/demand-group", Chain(app.ListDemandGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/list/suggested-group", Chain(app.ListSuggestedGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
+	// NOTIFICATIONS
+	router.HandleFunc("/notifications", Chain(app.getNotificationHandler, app.Method(http.MethodGet)))
+
 	// images files
 	fileServer := http.FileServer(http.Dir(app.config.imagesFolder))
 	router.Handle("/static/", http.StripPrefix("/static", fileServer))
