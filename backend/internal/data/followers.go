@@ -40,7 +40,12 @@ func (f FollowerModel) SendRequest(initiator, target int64, targetUserProfileSta
 
 	result, err := f.DB.ExecContext(ctx, query, args...)
 	if err != nil {
-		return err
+		switch {
+		case err.Error() == "UNIQUE constraint failed: followers.initiator_id, followers.target_id":
+			return ErrDuplicateRelationship
+		default:
+			return err
+		}
 	}
 
 	numRows, err := result.RowsAffected()
@@ -191,5 +196,5 @@ func (f FollowerModel) UnFollow(initiator, target int64) error {
 }
 
 func ValidateFollower(v *validator.Validator, initiator, target int64) {
-	v.Check(initiator != target, "follower", "yourselfcannot follow ")
+	v.Check(initiator != target, "follower", "cannot follow yourself")
 }

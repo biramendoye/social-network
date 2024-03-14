@@ -33,6 +33,8 @@ func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.
 		switch {
 		case errors.Is(err, data.ErrRecordNotFound):
 			app.notFoundResponse(w, r)
+		case errors.Is(err, data.ErrDuplicateRelationship):
+			app.badRequestResponse(w, r, err)
 		default:
 			app.serverErrorResponse(w, r, err)
 		}

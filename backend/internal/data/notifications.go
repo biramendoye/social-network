@@ -20,13 +20,14 @@ type NotificationModel struct {
 
 func (n NotificationModel) Insert(notification *notification) error {
 	query := `INSERT INTO notifications (content,gotat,sourceid,sourcetype) VALUES (?,?,?,?)`
+	
 	args := []interface{}{notification.Content, notification.GotAt, notification.SourceId, notification.SourceType}
+	
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
-
+	
 	return n.DB.QueryRowContext(ctx, query, args...).Scan(&notification.ID)
 }
-
 func ValidateNotification(v *validator.Validator, notification *notification) {
 	v.Check(notification.Content != "", "content", "must be provided")
 }

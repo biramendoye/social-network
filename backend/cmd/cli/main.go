@@ -155,26 +155,58 @@ func main() {
 		6: {1, 2, 3},
 	}
 
+	groups := map[int]Group{
+		1: {
+			Title:           "Droit Au But OM",
+			Description:     "Ce groupe réunit les supporters de l'Oluympique de Marseille. On craint dégun !",
+			ImageCouverture: "./cmd/cli/img/groups/om.png",
+		},
+		4: {
+			Title:           "IT Fellows",
+			Description:     "A group for IT enthusiasts to share knowledge and discuss latest tech trends.",
+			ImageCouverture: "./cmd/cli/img/groups/it.jpeg",
+		},
+		3: {
+			Title:           "Panafricanism Tribune",
+			Description:     "A forum for discussing the ideals and struggles of Pan-Africanism, inspired by the Fifth Pan-African Congress held in Manchester in 1945. This group aims to foster dialogue on the future of Africa, the importance of unity among African diaspora, and the fight against imperialism and neocolonialism.",
+			ImageCouverture: "./cmd/cli/img/groups/pan.jpeg",
+		},
+	}
+
 	for _, user := range users {
 		RegisterUser(user)
 
 		token := Authenticate(user.Email, user.Password)
 
-		<-time.After(time.Second)
-
 		if posts, ok := userposts[user.ID]; ok {
 			for _, post := range posts {
 				CreatePost(post, token)
-				<-time.After(time.Millisecond * 100)
+				<-time.After(time.Millisecond * 500)
 			}
+		}
+		<-time.After(time.Second)
+	}
+
+	for _, user := range users {
+		token := Authenticate(user.Email, user.Password)
+
+		if ids, ok := userFollowers[user.ID]; ok {
+			for _, i := range ids {
+				Follow(i, token)
+				<-time.After(time.Millisecond * 500)
+			}
+		}
+		<-time.After(time.Second)
+	}
+
+	for _, user := range users {
+		token := Authenticate(user.Email, user.Password)
+
+		if group, ok := groups[user.ID]; ok {
+			CreateGroup(group, token)
 		}
 
-		if users, ok := userFollowers[user.ID]; ok {
-			for _, userID := range users {
-				Follow(userID, token)
-				<-time.After(time.Millisecond * 100)
-			}
-		}
+		<-time.After(time.Second)
 	}
 }
 
@@ -243,20 +275,19 @@ func CreatePost(post Post, token string) {
 }
 
 func CreateGroup(group Group, token string) {
-	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/posts/create",
+	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/groups/create",
 		"-H", "Content-Type: multipart/form-data",
 		"-H", fmt.Sprintf("Authorization: Bearer %v", token),
 		"-F", fmt.Sprintf(`image=@%v`, group.ImageCouverture),
 		"-F", fmt.Sprintf("description=%v", group.Description),
-		"-F", fmt.Sprintf("admin_id=%v", group.AdminID),
 		"-F", fmt.Sprintf("title=%v", group.Title))
 
 	// Execute the command
-	_, err := cmd.CombinedOutput()
+	output, err := cmd.CombinedOutput()
 	if err != nil {
-		fmt.Printf("❌Error %v\n", err)
+		fmt.Printf("GROup Error %v =>  %v\n", err, string(output))
 	} else {
-		fmt.Println("Post ✅")
+		fmt.Println("Group ✅")
 	}
 }
 
