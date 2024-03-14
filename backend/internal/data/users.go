@@ -22,6 +22,8 @@ type User struct {
 	ProfileStatus string    `json:"status"`
 	OnlineStatus  int       `json:"isonline"`
 	CreatedAt     time.Time `json:"createdat"`
+	// Relationship will help us to know the relationship between two users
+	Relationship int `json:"relationship"`
 }
 
 var AnonymousUser = &User{}
@@ -228,27 +230,71 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 	return &user, nil
 }
 
-func (u UserModel) ListUsers() ([]*User, error) {
+func (u UserModel) ListUsers(userID int64) ([]*User, error) {
 	query := `
-		SELECT 
-			id,
-			email,
-			firstname,
-			lastname,
-			date_of_birth,
-			avatar,
-			nickname,
-			bio,
-			profile_status,
-			isonline,
-			created_at 
-		FROM users 
-		ORDER BY firstname, lastname`
+	SELECT 
+	relationship,
+    id,
+	email,
+	firstname,
+	lastname,
+	date_of_birth,
+	avatar,
+	nickname,
+	bio,
+	profile_status,
+	isonline  
+FROM (
+    SELECT DISTINCT 
+		1 AS relationship,
+        u.id,
+        u.email,
+        u.firstname,
+        u.lastname,
+        u.date_of_birth,
+        u.avatar,
+        u.nickname,
+        u.bio,
+        u.profile_status,
+        u.isonline 
+        FROM users AS u 
+        JOIN followers AS f 
+        ON f.initiator_id = u.id OR f.target_id = u.id
+        WHERE 
+            (f.initiator_id = ? OR f.target_id = ?)
+            AND 
+            u.id != ?
+
+    UNION ALL
+
+    SELECT DISTINCT 
+		0 AS relationship,
+        u.id,
+        u.email,
+        u.firstname,
+        u.lastname,
+        u.date_of_birth,
+        u.avatar,
+        u.nickname,
+        u.bio,
+        u.profile_status,
+        u.isonline 
+        FROM users AS u 
+    WHERE u.id NOT IN(
+        SELECT u.id 
+        FROM users AS u
+        JOIN followers AS f 
+        ON f.initiator_id = u.id OR f.target_id = u.id
+        WHERE f.initiator_id != ? AND f.target_id != ?
+    )
+    AND u.id != ?
+) AS results
+ORDER BY firstname,lastname`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{}
+	args := []interface{}{userID, userID, userID, userID, userID, userID}
 
 	rows, err := u.DB.QueryContext(ctx, query, args...)
 	if err != nil {
@@ -261,6 +307,7 @@ func (u UserModel) ListUsers() ([]*User, error) {
 	for rows.Next() {
 		var user User
 		err := rows.Scan(
+			&user.Relationship,
 			&user.ID,
 			&user.Email,
 			&user.FirstName,
@@ -271,7 +318,6 @@ func (u UserModel) ListUsers() ([]*User, error) {
 			&user.Bio,
 			&user.ProfileStatus,
 			&user.OnlineStatus,
-			&user.CreatedAt,
 		)
 		if err != nil {
 			return nil, err

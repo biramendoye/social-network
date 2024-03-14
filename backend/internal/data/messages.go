@@ -3,6 +3,7 @@ package data
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"time"
 )
 
@@ -165,60 +166,47 @@ func (m MessageModel) GetGroupMessages(sender, receiver int64) ([]*Message, erro
 	return messages, nil
 }
 
-func (m MessageModel) ListUsers(userID int64) ([]*User, error) {
-	query := ``
+func (m MessageModel) ListUsersAndGroups() {
+	query := `
+		SELECT id, name, last_message_time
+		FROM (
+			SELECT 
+				u.id,
+				u.nickname AS name,
+				MAX(m.created_at) AS last_message_time
+			FROM users AS u
+			JOIN private_messages m ON u.id = m.sender OR u.id = m.receiver 
+			WHERE 
+				m.sender = ? OR m.receiver = ? 
+			GROUP BY u.id, u.nickname
+		
+			UNION ALL 
+	
+			SELECT 
+				g.id,
+				g.name, 
+				MAX(gm.created_at) AS last_message_time
+			FROM groups g 
+			JOIN group_messages gm ON g.id = gm.group_id
+			WHERE 
+				gm.sender_id = ?
+			GROUP BY g.id, g.name
+		) combined_result
+		ORDER BY last_message_time DESC;`
 
-	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
-	defer cancel()
-
-	rows, err := m.DB.QueryContext(ctx, query)
-	if err != nil {
-		return nil, err
-	}
-
-	users := []*User{}
-
-	for rows.Next() {
-		var user User
-		err := rows.Scan(&user.ID, &user.Nickname, &user.Avatar)
-		if err != nil {
-			return nil, err
-		}
-		users = append(users, &user)
-	}
-
-	if err = rows.Err(); err != nil {
-		return nil, err
-	}
-
-	return users, nil
+	fmt.Println(query)
 }
 
-func (m MessageModel) ListGroups(groudID int64) ([]*Group, error) {
-	query := ``
+func (m MessageModel) MostActiveGroups() {
+	query := `
+		SELECT 
+			u.id,
+			u.nickname,
+			COUNT(m.id) AS num_messages 
+		FROM groups g 
+		JOIN group_messages gm ON g.id = gm.group_id 
+		GROUP BY g.id, g.name 
+		ORDER BY num_messages DESC`
 
-	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
-	defer cancel()
-
-	rows, err := m.DB.QueryContext(ctx, query)
-	if err != nil {
-		return nil, err
-	}
-
-	groups := []*Group{}
-
-	for rows.Next() {
-		var group Group
-		err := rows.Scan(&group.ID, &group.Title, &group.ImageCouverture)
-		if err != nil {
-			return nil, err
-		}
-		groups = append(groups, &group)
-	}
-
-	if err = rows.Err(); err != nil {
-		return nil, err
-	}
-
-	return groups, nil
+	fmt.Println(query)
 }

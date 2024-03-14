@@ -11,7 +11,8 @@ import (
 
 func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.Request) {
 	var input struct {
-		FollowerID int64 `json:"follower"`
+		FollowerID     int64  `json:"follower"`
+		FollowerStatus string `json:"status"`
 	}
 
 	err := app.readJSON(w, r, &input)
@@ -28,11 +29,13 @@ func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.
 		return
 	}
 
-	err = app.models.Followers.SendRequest(user.ID, input.FollowerID, user.ProfileStatus)
+	err = app.models.Followers.SendRequest(user.ID, input.FollowerID, input.FollowerStatus)
 	if err != nil {
 		switch {
 		case errors.Is(err, data.ErrRecordNotFound):
 			app.notFoundResponse(w, r)
+		case errors.Is(err, data.ErrDuplicateRelationship):
+			app.badRequestResponse(w, r, err)
 		default:
 			app.serverErrorResponse(w, r, err)
 		}
