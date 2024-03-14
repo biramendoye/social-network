@@ -480,9 +480,8 @@ export default function MainContent() {
                                         className="avatar-img max-un"
                                         src={comment.image_comment}
                                         alt="avatar"
-                                        width={50}
-                                        height={50}
-                                        style={{ borderRadius: "50px" }}
+                                        width={400}
+                                        height={400}
                                       />
                                     )}
                                   </div>
