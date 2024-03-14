@@ -58,7 +58,7 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer UXLWUQCF3WWAN
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/posts'
 
 # list all user
-curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/list'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer B3UGOA5LOGBXXTBU2DZBZMGTCA" 'localhost:11111/users/list'
 
 #request friendship
 curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer B3UGOA5LOGBXXTBU2DZBZMGTCA" -d '{"follower":2}' 'localhost:11111/followers/follow'

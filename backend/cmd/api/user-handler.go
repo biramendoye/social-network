@@ -140,7 +140,9 @@ func (app *application) createAuthTokenHandler(w http.ResponseWriter, r *http.Re
 }
 
 func (app *application) listUsersHandlers(w http.ResponseWriter, r *http.Request) {
-	users, err := app.models.Users.ListUsers()
+	user := app.contextGetUser(r)
+	
+	users, err := app.models.Users.ListUsers(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
