@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"html"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
@@ -35,7 +34,7 @@ func (app *application) addCommentHandler(w http.ResponseWriter, r *http.Request
 	user := app.contextGetUser(r)
 
 	comment := &data.Comment{
-		Content:         strings.TrimSpace(html.EscapeString(r.PostFormValue("content"))),
+		Content:         strings.TrimSpace(r.PostFormValue("content")),
 		AuthorID:        user.ID,
 		AuthorFirstName: user.FirstName,
 		AuthorLastName:  user.LastName,

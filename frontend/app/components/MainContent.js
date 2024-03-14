@@ -30,7 +30,7 @@ export default function MainContent() {
     }
 
     const userposts = fetch("http://localhost:11111/posts/list", {
-      method: "GET", 
+      method: "GET",
       headers: {
         "Content-Type": "application/json",
         Authorization: "Bearer " + token,
@@ -56,27 +56,28 @@ export default function MainContent() {
 
     fetchData();
   }, []);
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e, postId) => {
+    console.log(postId);
     e.preventDefault();
     setIsLoading(true);
+    setSelectedPostId(postId);
     setError("");
-  
-    const postData = {
-      content: comment,
-      image: file ? file.name : null,
-      "post-id": 1 
-    };
-  
+
+    // Create a FormData object
+    const formData = new FormData();
+    formData.append("content", comment);
+    formData.append("image", file);
+    formData.append("post-id", postId); // Add the post-id to the form data
+
     try {
       const response = await fetch("http://localhost:11111/comments/create", {
         method: "POST",
-        body: JSON.stringify(postData), 
+        body: formData,
         headers: {
-          "Content-Type": "application/json", 
-          Authorization: `Bearer ${token}`
+          Authorization: `Bearer ${token}`,
         },
       });
-  
+
       if (response.ok) {
         setComment("");
         setFile(null);
@@ -88,14 +89,14 @@ export default function MainContent() {
       }
     } catch (error) {
       setError("Une erreur s'est produite lors de l'envoi du commentaire");
-      console.error("Une erreur s'est produite lors de l'envoi du commentaire :", error);
+      console.error(
+        "Une erreur s'est produite lors de l'envoi du commentaire :",
+        error
+      );
     }
-  
+
     setIsLoading(false);
   };
-  
-  
-   
 
   if (!isAuthenticated) {
     return null;
@@ -107,7 +108,7 @@ export default function MainContent() {
     const postcomments = fetch(
       `http://localhost:11111/comments/list?id-post=${postId}`,
       {
-        method: "GET", // or 'POST'
+        method: "GET",
         headers: {
           "Content-Type": "application/json",
           Authorization: "Bearer " + token,
@@ -387,7 +388,7 @@ export default function MainContent() {
                       </a>
                     </div>
 
-                    <form onSubmit={handleSubmit}>
+                    <form onSubmit={(e) => handleSubmit(e, post.id)}>
                       <div className="d-flex mt-5 gap-3">
                         <div className="profile-box d-none d-xxl-block">
                           <a href="#">
@@ -465,28 +466,28 @@ export default function MainContent() {
                                   />
                                 </div>
                                 <div className="info-item">
-                                  <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
-                                    <div className="title-area">
-                                      <h6 className="m-0 mb-3">
-                                        <a href="public-profile-post.html">
-                                          {comment.author_first_name}{" "}
-                                          {comment.author_last_name}
-                                        </a>
-                                      </h6>
-                                      <p className="mdtxt">{comment.content}</p>
-                                      {comment.image_comment && (
-                                        <img
-                                          className="avatar-img max-un"
-                                          src={comment.image_comment}
-                                          alt="avatar"
-                                          width={50}
-                                          height={50}
-                                          style={{ borderRadius: "50px" }}
-                                        />
-                                      )}
-                                    </div>
+                                <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
+                                  <div className="title-area">
+                                    <h6 className="m-0 mb-3">
+                                      <a href="public-profile-post.html">
+                                        {decodeURIComponent(comment.author_first_name)}{" "}
+                                        {decodeURIComponent(comment.author_last_name)}
+                                      </a>
+                                    </h6>
+                                    <p className="mdtxt">{decodeURIComponent(comment.content)}</p>
+                                    {comment.image_comment && (
+                                      <img
+                                        className="avatar-img max-un"
+                                        src={comment.image_comment}
+                                        alt="avatar"
+                                        width={50}
+                                        height={50}
+                                        style={{ borderRadius: "50px" }}
+                                      />
+                                    )}
                                   </div>
                                 </div>
+                              </div>
                               </div>
                             </div>
                           )
