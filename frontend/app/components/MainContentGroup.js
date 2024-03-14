@@ -7,10 +7,23 @@ export default function MainContentGroup() {
   const [groups, setGroups] = useState([]); // État pour stocker la liste des groupes
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    console.log(token);
     async function fetchGroups() {
       try {
-        const response = await axios.get('http://localhost:11111/groups/list/suggested-group'); // Faites un appel API pour récupérer les groupes
-        setGroups(response.data.suggested_groups); // Mettez à jour l'état avec les groupes récupérés depuis le serveur
+        const response = await fetch('http://localhost:11111/groups/list/suggested-group', {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+        });
+        if (response.ok){
+          const datagroup = await response.json()
+          console.log("ABEL",datagroup.suggested_groups);
+          setGroups(datagroup.suggested_groups);
+        }
+        
       } catch (error) {
         console.error("Error fetching groups:", error);
       }
@@ -137,87 +150,37 @@ export default function MainContentGroup() {
                 </div>
               </div>
               <div className="tab-content">
-                <div
-                  className="tab-pane fade show active"
-                  id="popular-tab-pane"
-                  role="tabpanel"
-                  aria-labelledby="popular-tab"
-                  tabIndex={0}
-                >
-                  <div className="row cus-mar friend-request">
-                    <div className="col-xl-4 col-sm-6 col-8">
-                      <div className="single-box p-5">
-                        <div className="avatar-box position-relative">
-                          <img
-                            className="avatar-img w-100"
-                            src="assets/images/group-img-9.png"
-                            alt="avatar"
-                          />
-                        </div>
-                        <a href="/groupdetail">
-                          <h6 className="m-0 mb-2 mt-3">Fashion Hop</h6>
-                        </a>
-                        <div className="d-center btn-border pt-5 gap-2 mt-4">
-                          <button className="cmn-btn fourth">Join</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div
-                  className="tab-pane fade"
-                  id="most-member-tab-pane"
-                  role="tabpanel"
-                  aria-labelledby="most-member-tab"
-                  tabIndex={0}
-                >
-                  <div className="row cus-mar friend-request">
-                    <div className="col-xl-4 col-sm-6 col-8">
-                      <div className="single-box p-5">
-                        <div className="avatar-box position-relative">
-                          <img
-                            className="avatar-img w-100"
-                            src="assets/images/group-img-7.png"
-                            alt="avatar"
-                          />
-                        </div>
-                        <a href="/groupdetail">
-                          <h6 className="m-0 mb-2 mt-3">Travel Africa</h6>
-                        </a>
-                        <div className="d-center btn-border pt-5 gap-2 mt-4">
-                          <button className="cmn-btn fourth">Join</button>
+                {/* Afficher les groupes récupérés depuis l'état */}
+                {groups.map((group, index) => (
+                  <div
+                    key={index} // Assurez-vous d'avoir une clé unique pour chaque élément dans une liste
+                    className="tab-pane fade show active"
+                    id={`group-${index}-tab-pane`}
+                    role="tabpanel"
+                    aria-labelledby={`group-${index}-tab`}
+                    tabIndex={0}
+                  >
+                    <div className="row cus-mar friend-request">
+                      <div className="col-xl-4 col-sm-6 col-8">
+                        <div className="single-box p-5">
+                          <div className="avatar-box position-relative">
+                            <img
+                              className="avatar-img w-100"
+                              src={group.group_image} // Utilisez l'URL de l'image du groupe
+                              alt={group.title} // Utilisez le titre du groupe comme texte alternatif de l'image
+                            />
+                          </div>
+                          <a href={`/groupdetail/${group.id}`}> {/* Assurez-vous de rediriger vers le détail du groupe avec l'ID */}
+                            <h6 className="m-0 mb-2 mt-3">{group.title}</h6> {/* Affichez le titre du groupe */}
+                          </a>
+                          <div className="d-center btn-border pt-5 gap-2 mt-4">
+                            <button className="cmn-btn fourth">Join</button>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-                <div
-                  className="tab-pane fade"
-                  id="suggested-group-tab-pane"
-                  role="tabpanel"
-                  aria-labelledby="suggested-group-tab"
-                  tabIndex={0}
-                >
-                  <div className="row cus-mar friend-request">
-                    <div className="col-xl-4 col-sm-6 col-8">
-                      <div className="single-box p-5">
-                        <div className="avatar-box position-relative">
-                          <img
-                            className="avatar-img w-100"
-                            src="assets/images/group-img-4.png"
-                            alt="avatar"
-                          />
-                        </div>
-                        <a href="/groupdetail">
-                          <h6 className="m-0 mb-2 mt-3">Beatty Community</h6>
-                        </a>
-                        <div className="d-center btn-border pt-5 gap-2 mt-4">
-                          <button className="cmn-btn fourth">Join</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
