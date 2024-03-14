@@ -1,7 +1,46 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
+import { useEffect, useState } from "react";
+import { useRouter } from "next/router";
 
 export default function MainContentGroup(){
+  const router = useRouter();
+  const [groups, setGroups] = useState(null)
+  const [load, setLoad] = useState(false)
+  const [error, setError] = useState(null)
+  useEffect(()=>{
+    let token = localStorage.getItem("token")
+    console.log("token:", token)
+    const fetchGroups = async () => {
+      try {
+        console.log("---------------------")
+        const res = await fetch("http://localhost:11111/list/suggested-group", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+        }
+        )
+        console.log("++++++++++++++++++++++++")
+
+        if (res.ok){
+          const listGroup = await res.json()
+          console.log(listGroup)
+          setGroups(listGroup)
+          setLoad(true)
+        }else{
+          const error = await res.json()
+          console.log(error)
+          setError(error)
+        }
+      }catch(error){
+        console.log("erreur server: ", error)
+
+      }
+    } 
+    fetchGroups()
+  },[])
     return(
         <>
           {/* Main Content start */}
@@ -62,12 +101,9 @@ export default function MainContentGroup(){
                   <span>Group</span>
                 </a>
               </li>
-
-
-
             </ul>
-
           </div>
+        </div>
         </div>
         <div className="col-xl-9 col-lg-8">
           <div className="head-area mb-5">
@@ -76,46 +112,19 @@ export default function MainContentGroup(){
           <div className="popular-area mb-5 d-center flex-wrap gap-3 justify-content-between">
             <ul className="nav flex-wrap gap-2 tab-area" role="tablist">
               <li className="nav-item" role="presentation">
-                <button
-                  className="nav-link d-center active"
-                  id="popular-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#popular-tab-pane"
-                  type="button"
-                  role="tab"
-                  aria-controls="popular-tab-pane"
-                  aria-selected="true"
-                >
-                  popular
-                </button>
+                <a href ="/group/invitation"className="nav-link d-center active">
+                  Invited Group
+                </a>
               </li>
               <li className="nav-item" role="presentation">
-                <button
-                  className="nav-link d-center"
-                  id="most-member-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#most-member-tab-pane"
-                  type="button"
-                  role="tab"
-                  aria-controls="most-member-tab-pane"
-                  aria-selected="false"
-                >
-                  most-member
-                </button>
+                <a href ="/group/member"className="nav-link d-center active">
+                  accepted Group
+                </a>
               </li>
               <li className="nav-item" role="presentation">
-                <button
-                  className="nav-link d-center"
-                  id="suggested-group-tab"
-                  data-bs-toggle="tab"
-                  data-bs-target="#suggested-group-tab-pane"
-                  type="button"
-                  role="tab"
-                  aria-controls="suggested-group-tab-pane"
-                  aria-selected="false"
-                >
-                  suggested-group
-                </button>
+                <a href ="/group/suggested"className="nav-link d-center active">
+                  Suggested Group
+                </a>
               </li>
             </ul>
             <div className="btn-item">
@@ -126,293 +135,9 @@ export default function MainContentGroup(){
             </div>
           </div>
           <div className="tab-content">
-            <div
-              className="tab-pane fade show active"
-              id="popular-tab-pane"
-              role="tabpanel"
-              aria-labelledby="popular-tab"
-              tabIndex={0}
-            >
-              <div className="row cus-mar friend-request">
-                <div className="col-xl-4 col-sm-6 col-8">
-                </div>
-                <div className="col-xl-4 col-sm-6 col-8">
-                  <div className="single-box p-5">
-                    <div className="avatar-box position-relative">
-                      <img
-                        className="avatar-img w-100"
-                        src="assets/images/group-img-9.png"
-                        alt="avatar"
-                      />
-                      <div className="abs-area w-100 position-absolute top-0 p-3 d-center justify-content-end">
-                        <div className="btn-group cus-dropdown dropend">
-                          <button
-                            type="button"
-                            className="dropdown-btn d-center px-2"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                          >
-                            <i className="material-symbols-outlined fs-xxl m-0">
-                              {" "}
-                              more_horiz{" "}
-                            </i>
-                          </button>
-                          <ul className="dropdown-menu p-4 pt-2">
-                            <li>
-                              <a
-                                className="droplist d-flex align-items-center gap-2"
-                                href="#"
-                              >
-                                <i className="material-symbols-outlined mat-icon">
-                                  {" "}
-                                  person_remove{" "}
-                                </i>
-                                <span>Unfollow</span>
-                              </a>
-                            </li>
-                            <li>
-                              <a
-                                className="droplist d-flex align-items-center gap-2"
-                                href="#"
-                              >
-                                <i className="material-symbols-outlined mat-icon">
-                                  {" "}
-                                  hide_source{" "}
-                                </i>
-                                <span>Hide</span>
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="abs-avatar-item">
-                      <img
-                        className="avatar-img max-un"
-                        src="assets/images/group-avatar-9.png"
-                        alt="avatar"
-                      />
-                    </div>
-                    <a href="group-details.html">
-                      <h6 className="m-0 mb-2 mt-3">Fashion Hop</h6>
-                    </a>
-                    <p className="smtxt public-group">Public Group</p>
-                    <div className="friends-list d-center mt-3 gap-1 text-center">
-                      <ul className="d-center">
-                        <li>
-                          <img src="assets/images/avatar-2.png" alt="image" />
-                        </li>
-                        <li>
-                          <img src="assets/images/avatar-3.png" alt="image" />
-                        </li>
-                        <li>
-                          <img src="assets/images/avatar-4.png" alt="image" />
-                        </li>
-                      </ul>
-                      <span className="smtxt m-0">30k Member</span>
-                    </div>
-                    <div className="d-center btn-border pt-5 gap-2 mt-4">
-                      <button className="cmn-btn fourth">Joined</button>
-                      <button className="cmn-btn alt third">Invite</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              className="tab-pane fade"
-              id="most-member-tab-pane"
-              role="tabpanel"
-              aria-labelledby="most-member-tab"
-              tabIndex={0}
-            >
-              <div className="row cus-mar friend-request">
-                <div className="col-xl-4 col-sm-6 col-8">
-                  <div className="single-box p-5">
-                    <div className="avatar-box position-relative">
-                      <img
-                        className="avatar-img w-100"
-                        src="assets/images/group-img-7.png"
-                        alt="avatar"
-                      />
-                      <div className="abs-area w-100 position-absolute top-0 p-3 d-center justify-content-end">
-                        <div className="btn-group cus-dropdown dropend">
-                          <button
-                            type="button"
-                            className="dropdown-btn d-center px-2"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                          >
-                            <i className="material-symbols-outlined fs-xxl m-0">
-                              {" "}
-                              more_horiz{" "}
-                            </i>
-                          </button>
-                          <ul className="dropdown-menu p-4 pt-2">
-                            <li>
-                              <a
-                                className="droplist d-flex align-items-center gap-2"
-                                href="#"
-                              >
-                                <i className="material-symbols-outlined mat-icon">
-                                  {" "}
-                                  person_remove{" "}
-                                </i>
-                                <span>Unfollow</span>
-                              </a>
-                            </li>
-                            <li>
-                              <a
-                                className="droplist d-flex align-items-center gap-2"
-                                href="#"
-                              >
-                                <i className="material-symbols-outlined mat-icon">
-                                  {" "}
-                                  hide_source{" "}
-                                </i>
-                                <span>Hide</span>
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="abs-avatar-item">
-                      <img
-                        className="avatar-img max-un"
-                        src="assets/images/group-avatar-7.png"
-                        alt="avatar"
-                      />
-                    </div>
-                    <a href="group-details.html">
-                      <h6 className="m-0 mb-2 mt-3">Travel Africa</h6>
-                    </a>
-                    <p className="smtxt public-group">Public Group</p>
-                    <div className="friends-list d-center mt-3 gap-1 text-center">
-                      <ul className="d-center">
-                        <li>
-                          <img src="assets/images/avatar-2.png" alt="image" />
-                        </li>
-                        <li>
-                          <img src="assets/images/avatar-3.png" alt="image" />
-                        </li>
-                        <li>
-                          <img src="assets/images/avatar-4.png" alt="image" />
-                        </li>
-                      </ul>
-                      <span className="smtxt m-0">30k Member</span>
-                    </div>
-                    <div className="d-center btn-border pt-5 gap-2 mt-4">
-                      <button className="cmn-btn fourth">Joined</button>
-                      <button className="cmn-btn alt third">Invite</button>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-xl-4 col-sm-6 col-8">
-                  
-                </div>
-                <div className="col-xl-4 col-sm-6 col-8">
-                  
-                </div>
-              </div>
-            </div>
-            <div
-              className="tab-pane fade"
-              id="suggested-group-tab-pane"
-              role="tabpanel"
-              aria-labelledby="suggested-group-tab"
-              tabIndex={0}
-            >
-              <div className="row cus-mar friend-request">
-                <div className="col-xl-4 col-sm-6 col-8">
-                  <div className="single-box p-5">
-                    <div className="avatar-box position-relative">
-                      <img
-                        className="avatar-img w-100"
-                        src="assets/images/group-img-4.png"
-                        alt="avatar"
-                      />
-                      <div className="abs-area w-100 position-absolute top-0 p-3 d-center justify-content-end">
-                        <div className="btn-group cus-dropdown dropend">
-                          <button
-                            type="button"
-                            className="dropdown-btn d-center px-2"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                          >
-                            <i className="material-symbols-outlined fs-xxl m-0">
-                              {" "}
-                              more_horiz{" "}
-                            </i>
-                          </button>
-                          <ul className="dropdown-menu p-4 pt-2">
-                            <li>
-                              <a
-                                className="droplist d-flex align-items-center gap-2"
-                                href="#"
-                              >
-                                <i className="material-symbols-outlined mat-icon">
-                                  {" "}
-                                  person_remove{" "}
-                                </i>
-                                <span>Unfollow</span>
-                              </a>
-                            </li>
-                            <li>
-                              <a
-                                className="droplist d-flex align-items-center gap-2"
-                                href="#"
-                              >
-                                <i className="material-symbols-outlined mat-icon">
-                                  {" "}
-                                  hide_source{" "}
-                                </i>
-                                <span>Hide</span>
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="abs-avatar-item">
-                      <img
-                        className="avatar-img max-un"
-                        src="assets/images/group-avatar-4.png"
-                        alt="avatar"
-                      />
-                    </div>
-                    <a href="group-details.html">
-                      <h6 className="m-0 mb-2 mt-3">Beatty Community</h6>
-                    </a>
-                    <p className="smtxt public-group">Public Group</p>
-                    <div className="friends-list d-center mt-3 gap-1 text-center">
-                      <ul className="d-center">
-                        <li>
-                          <img src="assets/images/avatar-2.png" alt="image" />
-                        </li>
-                        <li>
-                          <img src="assets/images/avatar-3.png" alt="image" />
-                        </li>
-                        <li>
-                          <img src="assets/images/avatar-4.png" alt="image" />
-                        </li>
-                      </ul>
-                      <span className="smtxt m-0">30k Member</span>
-                    </div>
-                    <div className="d-center btn-border pt-5 gap-2 mt-4">
-                      <button className="cmn-btn fourth">Joined</button>
-                      <button className="cmn-btn alt third">Invite</button>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-xl-4 col-sm-6 col-8">
-                  
-                </div>
-                <div className="col-xl-4 col-sm-6 col-8">
+        <div className="row cus-mar friend-request">
+  <div>content</div>
 
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

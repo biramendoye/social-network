@@ -2589,3 +2589,8 @@ li {
   height: 30px; /* Ajustez la hauteur selon vos besoins */
  }
  
+
+ .abs-avatar-item{
+  display: flex;
+  justify-content: center;
+}
