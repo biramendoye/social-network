@@ -84,7 +84,7 @@ func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"metadata": metadata, "posts": posts}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"metadata": metadata, "posts": posts, "user": user}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
@@ -113,7 +113,7 @@ func (app *application) getUserPostsHandler(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata, "user": user}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}

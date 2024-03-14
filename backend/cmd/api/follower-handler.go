@@ -120,7 +120,7 @@ func (app *application) ListFollowersHandler(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"followers": followers}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"followees": followers}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
@@ -135,7 +135,7 @@ func (app *application) ListFolloweesHandler(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"followees": followees}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"followers": followees}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
