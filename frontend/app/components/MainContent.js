@@ -56,6 +56,34 @@ export default function MainContent() {
 
     fetchData();
   }, []);
+
+  const handleLike = async (postId) => {
+    try {
+
+
+      const response = await fetch(`http://localhost:11111/likes?post-id=${postId}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (response.ok) {
+        const updatedPosts = posts.map((post) => {
+          if (post.id === postId) {
+            return { ...post, like: post.like + 1 };
+          }
+          return post;
+        });
+        setPosts(updatedPosts);
+      } else {
+        console.error("Failed to like the post");
+      }
+    } catch (error) {
+      console.error("An error occurred while liking the post:", error);
+    }
+  };
   const handleSubmit = async (e, postId) => {
     console.log(postId);
     e.preventDefault();
@@ -367,12 +395,15 @@ export default function MainContent() {
                     </div>
 
                     <div className="like-comment-share py-5 d-center flex-wrap gap-3 gap-md-0 justify-content-between">
-                      <button className="d-center gap-1 gap-sm-2 mdtxt">
+                      <button
+                        className="d-center gap-1 gap-sm-2 mdtxt"
+                        onClick={() => handleLike(post.id)}
+                      >
                         <i className="material-symbols-outlined mat-icon">
                           {" "}
                           favorite{" "}
                         </i>
-                        12
+                        {post.like ?? 0}
                       </button>
                       <a
                         id={post.id}
@@ -466,27 +497,33 @@ export default function MainContent() {
                                   />
                                 </div>
                                 <div className="info-item">
-                                <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
-                                  <div className="title-area">
-                                    <h6 className="m-0 mb-3">
-                                      <a href="public-profile-post.html">
-                                        {decodeURIComponent(comment.author_first_name)}{" "}
-                                        {decodeURIComponent(comment.author_last_name)}
-                                      </a>
-                                    </h6>
-                                    <p className="mdtxt">{decodeURIComponent(comment.content)}</p>
-                                    {comment.image_comment && (
-                                      <img
-                                        className="avatar-img max-un"
-                                        src={comment.image_comment}
-                                        alt="avatar"
-                                        width={400}
-                                        height={400}
-                                      />
-                                    )}
+                                  <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
+                                    <div className="title-area">
+                                      <h6 className="m-0 mb-3">
+                                        <a href="public-profile-post.html">
+                                          {decodeURIComponent(
+                                            comment.author_first_name
+                                          )}{" "}
+                                          {decodeURIComponent(
+                                            comment.author_last_name
+                                          )}
+                                        </a>
+                                      </h6>
+                                      <p className="mdtxt">
+                                        {decodeURIComponent(comment.content)}
+                                      </p>
+                                      {comment.image_comment && (
+                                        <img
+                                          className="avatar-img max-un"
+                                          src={comment.image_comment}
+                                          alt="avatar"
+                                          width={400}
+                                          height={400}
+                                        />
+                                      )}
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
                               </div>
                             </div>
                           )
