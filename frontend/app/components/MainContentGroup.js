@@ -4,7 +4,6 @@ import image1 from "../assets/images/avatar-1.png"
 export default function MainContentGroup() {
   return (
     <>
-      {/* Main Content start */}
       <main className="main-content">
         <div className="container">
           <div className="row">
@@ -52,7 +51,6 @@ export default function MainContentGroup() {
                       <span>People</span>
                     </a>
                   </li>
-
                   <li>
                     <a href="group.html" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon">
@@ -62,11 +60,7 @@ export default function MainContentGroup() {
                       <span>Group</span>
                     </a>
                   </li>
-
-
-
                 </ul>
-
               </div>
             </div>
             <div className="col-xl-9 col-lg-8">
@@ -142,40 +136,12 @@ export default function MainContentGroup() {
                             src="assets/images/group-img-9.png"
                             alt="avatar"
                           />
-                          <div className="abs-area w-100 position-absolute top-0 p-3 d-center justify-content-end">
-                            <div className="btn-group cus-dropdown dropend">
-
-                            </div>
-                          </div>
-                        </div>
-                        <div className="abs-avatar-item">
-                          <img
-                            className="avatar-img max-un"
-                            src="assets/images/group-avatar-9.png"
-                            alt="avatar"
-                          />
                         </div>
                         <a href="/groupdetail">
                           <h6 className="m-0 mb-2 mt-3">Fashion Hop</h6>
                         </a>
-                        <p className="smtxt public-group">Public Group</p>
-                        <div className="friends-list d-center mt-3 gap-1 text-center">
-                          <ul className="d-center">
-                            <li>
-                              <img src="assets/images/avatar-2.png" alt="image" />
-                            </li>
-                            <li>
-                              <img src="assets/images/avatar-3.png" alt="image" />
-                            </li>
-                            <li>
-                              <img src="assets/images/avatar-4.png" alt="image" />
-                            </li>
-                          </ul>
-                          <span className="smtxt m-0">30k Member</span>
-                        </div>
                         <div className="d-center btn-border pt-5 gap-2 mt-4">
-                          <button className="cmn-btn fourth">Joined</button>
-                          <button className="cmn-btn alt third">Invite</button>
+                          <button className="cmn-btn fourth">Join</button>
                         </div>
                       </div>
                     </div>
@@ -197,44 +163,15 @@ export default function MainContentGroup() {
                             src="assets/images/group-img-7.png"
                             alt="avatar"
                           />
-                          <div className="abs-area w-100 position-absolute top-0 p-3 d-center justify-content-end">
-                            <div className="btn-group cus-dropdown dropend">
-
-                            </div>
-                          </div>
-                        </div>
-                        <div className="abs-avatar-item">
-                          <img
-                            className="avatar-img max-un"
-                            src="assets/images/group-avatar-7.png"
-                            alt="avatar"
-                          />
                         </div>
                         <a href="/groupdetail">
                           <h6 className="m-0 mb-2 mt-3">Travel Africa</h6>
                         </a>
-                        <p className="smtxt public-group">Public Group</p>
-                        <div className="friends-list d-center mt-3 gap-1 text-center">
-                          <ul className="d-center">
-                            <li>
-                              <img src="assets/images/avatar-2.png" alt="image" />
-                            </li>
-                            <li>
-                              <img src="assets/images/avatar-3.png" alt="image" />
-                            </li>
-                            <li>
-                              <img src="assets/images/avatar-4.png" alt="image" />
-                            </li>
-                          </ul>
-                          <span className="smtxt m-0">30k Member</span>
-                        </div>
                         <div className="d-center btn-border pt-5 gap-2 mt-4">
-                          <button className="cmn-btn fourth">Joined</button>
-                          <button className="cmn-btn alt third">Invite</button>
+                          <button className="cmn-btn fourth">Join</button>
                         </div>
                       </div>
                     </div>
-                    
                   </div>
                 </div>
                 <div
@@ -253,44 +190,15 @@ export default function MainContentGroup() {
                             src="assets/images/group-img-4.png"
                             alt="avatar"
                           />
-                          <div className="abs-area w-100 position-absolute top-0 p-3 d-center justify-content-end">
-                            <div className="btn-group cus-dropdown dropend">
-
-                            </div>
-                          </div>
-                        </div>
-                        <div className="abs-avatar-item">
-                          <img
-                            className="avatar-img max-un"
-                            src="assets/images/group-avatar-4.png"
-                            alt="avatar"
-                          />
                         </div>
                         <a href="/groupdetail">
                           <h6 className="m-0 mb-2 mt-3">Beatty Community</h6>
                         </a>
-                        <p className="smtxt public-group">Public Group</p>
-                        <div className="friends-list d-center mt-3 gap-1 text-center">
-                          <ul className="d-center">
-                            <li>
-                              <img src="assets/images/avatar-2.png" alt="image" />
-                            </li>
-                            <li>
-                              <img src="assets/images/avatar-3.png" alt="image" />
-                            </li>
-                            <li>
-                              <img src="assets/images/avatar-4.png" alt="image" />
-                            </li>
-                          </ul>
-                          <span className="smtxt m-0">30k Member</span>
-                        </div>
                         <div className="d-center btn-border pt-5 gap-2 mt-4">
-                          <button className="cmn-btn fourth">Joined</button>
-                          <button className="cmn-btn alt third">Invite</button>
+                          <button className="cmn-btn fourth">Join</button>
                         </div>
                       </div>
                     </div>
-                    
                   </div>
                 </div>
               </div>
@@ -298,7 +206,6 @@ export default function MainContentGroup() {
           </div>
         </div>
       </main>
-      {/* Main Content end */}
     </>
   )
 }
