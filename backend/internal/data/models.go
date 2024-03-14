@@ -11,6 +11,7 @@ var (
 	ErrRecordNotFound        = errors.New("no matching record found")
 	ErrDuplicateEmail        = errors.New("duplicate email")
 	ErrDuplicateUsername     = errors.New("duplicate username")
+	ErrDuplicateRelationship     = errors.New("two users are already in relation")
 	ErrInvalidFollowerStatus = errors.New("invalid follower status")
 )
 
