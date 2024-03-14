@@ -24,6 +24,7 @@ export default function MainContentFriendRequest() {
         alert('il y a un probléme avec l\'acceptation')
       }else{
         alert('probléme avec l\'acceptation résolu')
+        setRequest(null)
       }
 
     } catch (error) {
@@ -53,6 +54,7 @@ export default function MainContentFriendRequest() {
         alert('il y a un probléme avec le refus')
       }else{
         alert('probléme avec le refus résolu')
+        setRequest(null)
       }
 
     } catch (error) {
