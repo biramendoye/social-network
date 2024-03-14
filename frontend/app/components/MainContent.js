@@ -59,29 +59,21 @@ export default function MainContent() {
 
   const handleLike = async (postId) => {
     try {
-
-
       const response = await fetch(`http://localhost:11111/likes?post-id=${postId}`, {
-        method: "POST",
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        }
       });
-
+  
       if (response.ok) {
-        const updatedPosts = posts.map((post) => {
-          if (post.id === postId) {
-            return { ...post, like: post.like + 1 };
-          }
-          return post;
-        });
-        setPosts(updatedPosts);
+   console.log("ali")
       } else {
-        console.error("Failed to like the post");
+        console.error('Failed to like the post');
       }
     } catch (error) {
-      console.error("An error occurred while liking the post:", error);
+      console.error('An error occurred while liking the post:', error);
     }
   };
   const handleSubmit = async (e, postId) => {
