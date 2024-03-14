@@ -59,21 +59,24 @@ export default function MainContent() {
 
   const handleLike = async (postId) => {
     try {
-      const response = await fetch(`http://localhost:11111/likes?post-id=${postId}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+      const response = await fetch(
+        `http://localhost:11111/likes?post-id=${postId}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
         }
-      });
-  
+      );
+
       if (response.ok) {
-   console.log("ali")
+        console.log("ali");
       } else {
-        console.error('Failed to like the post');
+        console.error("Failed to like the post");
       }
     } catch (error) {
-      console.error('An error occurred while liking the post:', error);
+      console.error("An error occurred while liking the post:", error);
     }
   };
   const handleSubmit = async (e, postId) => {
@@ -185,9 +188,7 @@ export default function MainContent() {
                   <div className="avatar position-relative">
                     <Image
                       className="avatar-img max-un"
-                      src={
-                        user.avatar
-                      }
+                      src={user.avatar}
                       alt="avatar"
                       width={50}
                       height={50}
@@ -271,9 +272,7 @@ export default function MainContent() {
                           <div className="avatar position-relative">
                             <Image
                               className="avatar-img max-un"
-                              src={
-                                post.author_image
-                              }
+                              src={post.author_image}
                               alt="avatar"
                               width={50}
                               height={50}
@@ -391,8 +390,9 @@ export default function MainContent() {
                           {" "}
                           favorite{" "}
                         </i>
-                        {post.like ?? 0}
+                        {post.likes === 0 ? 0 : post.likes}
                       </button>
+
                       <a
                         id={post.id}
                         onClick={() => handleCommentsClick(post.id)}
@@ -412,9 +412,7 @@ export default function MainContent() {
                         <div className="profile-box d-none d-xxl-block">
                           <a href="#">
                             <Image
-                              src={
-                                user.avatar
-                              }
+                              src={user.avatar}
                               className="max-un"
                               alt="icon"
                               width={50}
@@ -471,9 +469,7 @@ export default function MainContent() {
                                 <div className="avatar-item d-center align-items-baseline">
                                   <img
                                     className="avatar-img max-un"
-                                    src={
-                                      comment.image_author
-                                    }
+                                    src={comment.image_author}
                                     alt="avatar"
                                     width={50}
                                     height={50}
