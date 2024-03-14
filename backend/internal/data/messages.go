@@ -166,65 +166,7 @@ func (m MessageModel) GetGroupMessages(sender, receiver int64) ([]*Message, erro
 	return messages, nil
 }
 
-func (m MessageModel) ListUsers(userID int64) ([]*User, error) {
-	query := ``
-
-	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
-	defer cancel()
-
-	rows, err := m.DB.QueryContext(ctx, query)
-	if err != nil {
-		return nil, err
-	}
-
-	users := []*User{}
-
-	for rows.Next() {
-		var user User
-		err := rows.Scan(&user.ID, &user.Nickname, &user.Avatar)
-		if err != nil {
-			return nil, err
-		}
-		users = append(users, &user)
-	}
-
-	if err = rows.Err(); err != nil {
-		return nil, err
-	}
-
-	return users, nil
-}
-
-func (m MessageModel) ListGroups(groudID int64) ([]*Group, error) {
-	query := ``
-
-	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
-	defer cancel()
-
-	rows, err := m.DB.QueryContext(ctx, query)
-	if err != nil {
-		return nil, err
-	}
-
-	groups := []*Group{}
-
-	for rows.Next() {
-		var group Group
-		err := rows.Scan(&group.ID, &group.Title, &group.ImageCouverture)
-		if err != nil {
-			return nil, err
-		}
-		groups = append(groups, &group)
-	}
-
-	if err = rows.Err(); err != nil {
-		return nil, err
-	}
-
-	return groups, nil
-}
-
-func (m MessageModel) UsersAndGroups() {
+func (m MessageModel) ListUsersAndGroups() {
 	query := `
 		SELECT id, name, last_message_time
 		FROM (
