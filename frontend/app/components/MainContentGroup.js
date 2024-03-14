@@ -1,7 +1,24 @@
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png"
 
 export default function MainContentGroup() {
+
+  const [groups, setGroups] = useState([]); // État pour stocker la liste des groupes
+
+  useEffect(() => {
+    async function fetchGroups() {
+      try {
+        const response = await axios.get('http://localhost:11111/groups/list/suggested-group'); // Faites un appel API pour récupérer les groupes
+        setGroups(response.data.suggested_groups); // Mettez à jour l'état avec les groupes récupérés depuis le serveur
+      } catch (error) {
+        console.error("Error fetching groups:", error);
+      }
+    }
+
+    fetchGroups(); // Appelez la fonction fetchGroups lors du montage du composant
+  }, []); // Le tableau vide en tant que deuxième argument signifie que cet effet ne s'exécutera qu'une seule fois lors du montage du composant
+
   return (
     <>
       <main className="main-content">
@@ -80,7 +97,7 @@ export default function MainContentGroup() {
                       aria-controls="popular-tab-pane"
                       aria-selected="true"
                     >
-                      popular
+                      My Groups
                     </button>
                   </li>
                   <li className="nav-item" role="presentation">
@@ -94,7 +111,7 @@ export default function MainContentGroup() {
                       aria-controls="most-member-tab-pane"
                       aria-selected="false"
                     >
-                      most-member
+                      All groups
                     </button>
                   </li>
                   <li className="nav-item" role="presentation">
@@ -108,7 +125,7 @@ export default function MainContentGroup() {
                       aria-controls="suggested-group-tab-pane"
                       aria-selected="false"
                     >
-                      suggested-group
+                      Demanded
                     </button>
                   </li>
                 </ul>
