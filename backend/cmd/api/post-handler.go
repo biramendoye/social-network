@@ -62,29 +62,15 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 }
 
 func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request) {
-	inputFilters := data.Filters{}
-
-	v := validator.New()
-
-	qs := r.URL.Query()
-
-	inputFilters.Page = app.readInt(qs, "page", 1, v)
-	inputFilters.PageSize = app.readInt(qs, "page_size", 10, v)
-
-	if data.ValidateFilters(v, inputFilters); !v.Valid() {
-		app.failedValidationResponse(w, r, v.Errors)
-		return
-	}
-
 	user := app.contextGetUser(r)
 
-	posts, metadata, err := app.models.Posts.GetFeedPosts(user.ID, inputFilters)
+	posts, err := app.models.Posts.GetFeedPosts(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"metadata": metadata, "posts": posts, "user": user}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "user": user}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}

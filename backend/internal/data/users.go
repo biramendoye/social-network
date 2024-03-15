@@ -352,3 +352,33 @@ func ValidateUser(v *validator.Validator, user *User) {
 		v.Check(len(user.Password) <= 72, "password", "must not be more than 72 bytes long")
 	}
 }
+
+func (u UserModel) Update(user *User) error {
+	query := `
+	UPDATE users SET profile_status = ? 
+	WHERE id = ?`
+
+	args := []interface{}{
+		user.ProfileStatus,
+		user.ID,
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	result, err := u.DB.ExecContext(ctx, query, args...)
+	if err != nil {
+		return err
+	}
+
+	numRows, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if numRows == 0 {
+		return ErrRecordNotFound
+	}
+
+	return nil
+}
