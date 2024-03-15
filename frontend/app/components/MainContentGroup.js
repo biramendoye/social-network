@@ -6,6 +6,8 @@ export default function MainContentGroup() {
 
   const [groups, setGroups] = useState([]); // État pour stocker la liste des groupes
 
+
+  // All Groups
   useEffect(() => {
     const token = localStorage.getItem("token");
     console.log(token);
@@ -18,12 +20,12 @@ export default function MainContentGroup() {
             Authorization: "Bearer " + token,
           },
         });
-        if (response.ok){
+        if (response.ok) {
           const datagroup = await response.json()
-          console.log("ABEL",datagroup.suggested_groups);
+          console.log("ABEL", datagroup.suggested_groups);
           setGroups(datagroup.suggested_groups);
         }
-        
+
       } catch (error) {
         console.error("Error fetching groups:", error);
       }
@@ -31,6 +33,63 @@ export default function MainContentGroup() {
 
     fetchGroups(); // Appelez la fonction fetchGroups lors du montage du composant
   }, []); // Le tableau vide en tant que deuxième argument signifie que cet effet ne s'exécutera qu'une seule fois lors du montage du composant
+  // All Groups
+
+  // My Groups
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    console.log(token);
+    async function fetchGroups() {
+      try {
+        const response = await fetch('http://localhost:11111/groups/list/accepted-group', {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+        });
+        if (response.ok) {
+          const datagroup = await response.json()
+          console.log("ABEL", datagroup.suggested_groups);
+          setGroups(datagroup.suggested_groups);
+        }
+
+      } catch (error) {
+        console.error("Error fetching groups:", error);
+      }
+    }
+
+    fetchGroups(); // Appelez la fonction fetchGroups lors du montage du composant
+  }, []); // Le tableau vide en tant que deuxième argument signifie que cet effet ne s'exécutera qu'une seule fois lors du montage du composant
+  // My Groups
+
+  // Demanded
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    console.log(token);
+    async function fetchGroups() {
+      try {
+        const response = await fetch('http://localhost:11111/groups/list/suggested-group', {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+        });
+        if (response.ok) {
+          const datagroup = await response.json()
+          console.log("ABEL", datagroup.suggested_groups);
+          setGroups(datagroup.suggested_groups);
+        }
+
+      } catch (error) {
+        console.error("Error fetching groups:", error);
+      }
+    }
+
+    fetchGroups(); // Appelez la fonction fetchGroups lors du montage du composant
+  }, []); // Le tableau vide en tant que deuxième argument signifie que cet effet ne s'exécutera qu'une seule fois lors du montage du composant
+  // Demanded
 
   return (
     <>
@@ -150,7 +209,9 @@ export default function MainContentGroup() {
                 </div>
               </div>
               <div className="tab-content">
-                {/* Afficher les groupes récupérés depuis l'état */}
+
+                {/* All Groups Begin */}
+
                 {groups.map((group, index) => (
                   <div
                     key={index} // Assurez-vous d'avoir une clé unique pour chaque élément dans une liste
@@ -181,6 +242,80 @@ export default function MainContentGroup() {
                     </div>
                   </div>
                 ))}
+
+                {/* All Groups End */}
+
+
+                {/* My Groups Begin */}
+
+                {groups.map((group, index) => (
+                  <div
+                    key={index} // Assurez-vous d'avoir une clé unique pour chaque élément dans une liste
+                    className="tab-pane fade show active"
+                    id={`group-${index}-tab-pane`}
+                    role="tabpanel"
+                    aria-labelledby={`group-${index}-tab`}
+                    tabIndex={0}
+                  >
+                    <div className="row cus-mar friend-request">
+                      <div className="col-xl-4 col-sm-6 col-8">
+                        <div className="single-box p-5">
+                          <div className="avatar-box position-relative">
+                            <img
+                              className="avatar-img w-100"
+                              src={group.group_image} // Utilisez l'URL de l'image du groupe
+                              alt={group.title} // Utilisez le titre du groupe comme texte alternatif de l'image
+                            />
+                          </div>
+                          <a href={`/groupdetail/${group.id}`}> {/* Assurez-vous de rediriger vers le détail du groupe avec l'ID */}
+                            <h6 className="m-0 mb-2 mt-3">{group.title}</h6> {/* Affichez le titre du groupe */}
+                          </a>
+                          <div className="d-center btn-border pt-5 gap-2 mt-4">
+                            <button className="cmn-btn fourth">Join</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {/* My Groups End */}
+
+                {/* Demanded Begin */}
+
+                {groups.map((group, index) => (
+                  <div
+                    key={index} // Assurez-vous d'avoir une clé unique pour chaque élément dans une liste
+                    className="tab-pane fade show active"
+                    id={`group-${index}-tab-pane`}
+                    role="tabpanel"
+                    aria-labelledby={`group-${index}-tab`}
+                    tabIndex={0}
+                  >
+                    <div className="row cus-mar friend-request">
+                      <div className="col-xl-4 col-sm-6 col-8">
+                        <div className="single-box p-5">
+                          <div className="avatar-box position-relative">
+                            <img
+                              className="avatar-img w-100"
+                              src={group.group_image} // Utilisez l'URL de l'image du groupe
+                              alt={group.title} // Utilisez le titre du groupe comme texte alternatif de l'image
+                            />
+                          </div>
+                          <a href={`/groupdetail/${group.id}`}> {/* Assurez-vous de rediriger vers le détail du groupe avec l'ID */}
+                            <h6 className="m-0 mb-2 mt-3">{group.title}</h6> {/* Affichez le titre du groupe */}
+                          </a>
+                          <div className="d-center btn-border pt-5 gap-2 mt-4">
+                            <button className="cmn-btn fourth">Join</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {/* Demanded End */}
+
               </div>
             </div>
           </div>
