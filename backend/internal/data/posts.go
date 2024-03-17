@@ -124,7 +124,7 @@ func (p PostModel) GetPublicPosts(filters Filters) ([]*Post, Metadata, error) {
 }
 
 // GetUserPosts retrieve all posts created by a specific user
-func (p PostModel) GetUserPosts(userID int64, filters Filters) ([]*Post, Metadata, error) {
+func (p PostModel) GetUserPosts(userID int64) ([]*Post, error) {
 	query := `
 		SELECT 
 			(SELECT COUNT(*) FROM posts WHERE posts.user_id = ?) AS  total_posts,
@@ -145,11 +145,11 @@ func (p PostModel) GetUserPosts(userID int64, filters Filters) ([]*Post, Metadat
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{userID, userID, filters.limit(), filters.offset()}
+	args := []interface{}{userID, userID}
 
 	rows, err := p.DB.QueryContext(ctx, query, args...)
 	if err != nil {
-		return nil, Metadata{}, err
+		return nil, err
 	}
 	defer rows.Close()
 
@@ -169,19 +169,17 @@ func (p PostModel) GetUserPosts(userID int64, filters Filters) ([]*Post, Metadat
 			&post.AuthorName,
 		)
 		if err != nil {
-			return nil, Metadata{}, err
+			return nil, err
 		}
 
 		posts = append(posts, &post)
 	}
 
 	if err = rows.Err(); err != nil {
-		return nil, Metadata{}, err
+		return nil, err
 	}
 
-	metadata := calculateMetadata(totalRecords, filters.Page, filters.PageSize)
-
-	return posts, metadata, nil
+	return posts, nil
 }
 
 func (p PostModel) Delete(id int) error {

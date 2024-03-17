@@ -45,8 +45,8 @@ func (app *application) routes() http.Handler {
 	// NOTIFICATIONS
 	router.HandleFunc("/notifications", Chain(app.getNotificationHandler, app.Method(http.MethodGet)))
 
-	// MESSAGEs
-	router.HandleFunc("/messages", Chain(app.sendMessageHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	// MESSAGES
+	router.HandleFunc("/messages", Chain(app.socketMessageHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/messages/private", Chain(app.getPrivateMessagesHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/messages/group", Chain(app.getGroupMessageHandler, app.MustAuth(), app.Method(http.MethodGet)))
 

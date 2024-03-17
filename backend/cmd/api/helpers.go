@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"social-network/internal/data"
 	"social-network/internal/image"
 	"social-network/internal/validator"
 	"strconv"
@@ -127,3 +128,26 @@ func Deadline(date time.Time, jours int) bool {
 	dateLimite := date.Add(time.Duration(jours) * 24 * time.Hour)
 	return dateActuelle.Before(dateLimite) || dateActuelle.Equal(dateLimite)
 }
+
+func (app *application) saveMessage(body string, receiver int, senderID int, messageType string) error {
+	msg := &data.Message{
+		Body:     body,
+		Receiver: receiver,
+		Sender:   senderID,
+	}
+
+	return app.models.Messages.Insert(msg, messageType)
+}
+
+
+// func toJSON(msg *models.Message, userID int, isTyping bool) []byte {
+// 	jsonData, _ := json.Marshal(map[string]interface{}{
+// 		"success": true,
+// 		"data": map[string]interface{}{
+// 			"newUser":  userID,
+// 			"message":  msg,
+// 			"istyping": isTyping,
+// 		},
+// 	})
+// 	return jsonData
+// }

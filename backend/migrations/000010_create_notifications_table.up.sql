@@ -5,5 +5,5 @@ CREATE TABLE IF NOT EXISTS notifications (
     type TEXT NOT NULL,
     read INTEGER CHECK (read IN (0,1)) DEFAULT 0,  -- 0. means unread, 1 read
     user_id INTEGER NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
