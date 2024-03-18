@@ -285,7 +285,7 @@ FROM (
         FROM users AS u
         JOIN followers AS f 
         ON f.initiator_id = u.id OR f.target_id = u.id
-        WHERE f.initiator_id != ? AND f.target_id != ?
+        WHERE f.initiator_id IS NULL AND f.target_id IS NULL
     )
     AND u.id != ?
 ) AS results
