@@ -5,38 +5,29 @@ export default function MainContentFriendRequest() {
   const [requests, setRequests] = useState([]);
   const [error, setError] = useState(null);
 
-  async function fetchPendingRequests() {
-    try {
-      const token = localStorage.getItem("token");
-      const response = await fetch('http://localhost:11111/followers/pending', {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: "Bearer " + token,
-        },
-      });
-      if (response.ok) {
-        const data = await response.json();
-        if (!data.requests || data.requests.length === 0) {
-          setError("There are no pending requests");
-        } else {
-          setRequests(data.requests);
-        }
-      } else if (response.status === 401) {
-        // Rediriger l'utilisateur vers la page de connexion si le token est invalide ou expiré
-        router.push("/signin");
-      } else {
-        // Gérer d'autres erreurs HTTP
-        const errorData = await response.json();
-        setError(errorData.message);
-      }
-    } catch (error) {
-      console.error('Error fetching pending requests:', error);
-      setError("Error fetching pending requests. Please try again later.");
-    }
-  }
-
   useEffect(() => {
+    async function fetchPendingRequests() {
+      try {
+        const token = localStorage.getItem("token");
+        const response = await fetch('http://localhost:11111/followers/pending', {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: "Bearer " + token,
+          },
+        });
+        if (response.ok) {
+          const data = await response.json();
+          setRequests(data.requests);
+        } else {
+          setError('Failed to fetch pending requests');
+        }
+      } catch (error) {
+        console.error('Error fetching pending requests:', error);
+        setError('Error fetching pending requests. Please try again later.');
+      }
+    }
+
     fetchPendingRequests();
   }, []);
 
@@ -155,26 +146,31 @@ export default function MainContentFriendRequest() {
           </div>
           <div className="col-xl-9 col-lg-8">
             <div className="row cus-mar friend-request">
-              {requests.map((request, index) => (
-                <div key={index} className="col-xl-4 col-sm-6 col-8">
-                  <div className="single-box p-5">
-                    <div className="avatar">
-                      <img
-                        className="avatar-img w-100"
-                        src={`assets/images/confirm-friend-${request.id}.png`}
-                        alt="avatar"
-                      />
+
+              <ul>
+                {requests.map((request, index) => (
+                  <li>
+                    <div key={index} className="col-xl-4 col-sm-6 col-8">
+                      <div className="single-box p-5">
+                        <div className="avatar">
+                          <img
+                            className="avatar-img w-100"
+                            src={`assets/images/confirm-friend-${request.id}.png`}
+                            alt="avatar"
+                          />
+                        </div>
+                        <a href="public-profile-post.html">
+                          <h6 className="m-0 mb-2 mt-3">{request.name}</h6>
+                        </a>
+                        <div className="d-center gap-2 mt-4">
+                          <button onClick={() => handleAccept(request.id)} className="cmn-btn">Confirm</button>
+                          <button onClick={() => handleReject(request.id)} className="cmn-btn alt">Delete</button>
+                        </div>
+                      </div>
                     </div>
-                    <a href="public-profile-post.html">
-                      <h6 className="m-0 mb-2 mt-3">{request.name}</h6>
-                    </a>
-                    <div className="d-center gap-2 mt-4">
-                      <button onClick={() => handleAccept(request.id)} className="cmn-btn">Confirm</button>
-                      <button onClick={() => handleReject(request.id)} className="cmn-btn alt">Delete</button>
-                    </div>
-                  </div>
-                </div>
-              ))}
+                  </li>
+                ))}
+              </ul>
 
             </div>
           </div>
