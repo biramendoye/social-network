@@ -141,7 +141,7 @@ func (app *application) createAuthTokenHandler(w http.ResponseWriter, r *http.Re
 
 func (app *application) listUsersHandlers(w http.ResponseWriter, r *http.Request) {
 	user := app.contextGetUser(r)
-	
+
 	users, err := app.models.Users.ListUsers(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -152,4 +152,39 @@ func (app *application) listUsersHandlers(w http.ResponseWriter, r *http.Request
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
+}
+
+func (app *application) updateUserProfileHandler(w http.ResponseWriter, r *http.Request) {
+	var input struct {
+		ProfileStatus string `json:"profile_status"`
+	}
+
+	err := app.readJSON(w, r, &input)
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+
+	v := validator.New()
+	v.Check(validator.In(strings.TrimSpace(input.ProfileStatus), "public", "private"), "profile", "must be public or private")
+	if !v.Valid() {
+		app.failedValidationResponse(w, r, v.Errors)
+		return
+	}
+
+	user := app.contextGetUser(r)
+	user.ProfileStatus = input.ProfileStatus
+
+	err = app.models.Users.Update(user)
+	if err != nil {
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			app.notFoundResponse(w, r)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+	app.contextSetUser(r, user)
 }

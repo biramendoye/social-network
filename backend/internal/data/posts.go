@@ -124,7 +124,7 @@ func (p PostModel) GetPublicPosts(filters Filters) ([]*Post, Metadata, error) {
 }
 
 // GetUserPosts retrieve all posts created by a specific user
-func (p PostModel) GetUserPosts(userID int64, filters Filters) ([]*Post, Metadata, error) {
+func (p PostModel) GetUserPosts(userID int64) ([]*Post, error) {
 	query := `
 		SELECT 
 			(SELECT COUNT(*) FROM posts WHERE posts.user_id = ?) AS  total_posts,
@@ -145,11 +145,11 @@ func (p PostModel) GetUserPosts(userID int64, filters Filters) ([]*Post, Metadat
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{userID, userID, filters.limit(), filters.offset()}
+	args := []interface{}{userID, userID}
 
 	rows, err := p.DB.QueryContext(ctx, query, args...)
 	if err != nil {
-		return nil, Metadata{}, err
+		return nil, err
 	}
 	defer rows.Close()
 
@@ -169,19 +169,17 @@ func (p PostModel) GetUserPosts(userID int64, filters Filters) ([]*Post, Metadat
 			&post.AuthorName,
 		)
 		if err != nil {
-			return nil, Metadata{}, err
+			return nil, err
 		}
 
 		posts = append(posts, &post)
 	}
 
 	if err = rows.Err(); err != nil {
-		return nil, Metadata{}, err
+		return nil, err
 	}
 
-	metadata := calculateMetadata(totalRecords, filters.Page, filters.PageSize)
-
-	return posts, metadata, nil
+	return posts, nil
 }
 
 func (p PostModel) Delete(id int) error {
@@ -217,7 +215,7 @@ func ValidatePost(v *validator.Validator, post *Post) {
 
 // GetFeedPosts is a combination of all public posts, posts that are not public created by the specified user
 // and private posts created by user you follow
-func (p PostModel) GetFeedPosts(userID int64, filters Filters) ([]*Post, Metadata, error) {
+func (p PostModel) GetFeedPosts(userID int64) ([]*Post, error) {
 	query := `
 		SELECT 
 		posts.id,
@@ -259,11 +257,11 @@ func (p PostModel) GetFeedPosts(userID int64, filters Filters) ([]*Post, Metadat
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{userID, userID, filters.limit(), filters.offset()}
+	args := []interface{}{userID, userID}
 
 	rows, err := p.DB.QueryContext(ctx, query, args...)
 	if err != nil {
-		return nil, Metadata{}, err
+		return nil, err
 	}
 	defer rows.Close()
 
@@ -284,7 +282,7 @@ func (p PostModel) GetFeedPosts(userID int64, filters Filters) ([]*Post, Metadat
 			&post.NumLikes,
 		)
 		if err != nil {
-			return nil, Metadata{}, err
+			return nil, err
 		}
 
 		totalPosts++
@@ -292,10 +290,10 @@ func (p PostModel) GetFeedPosts(userID int64, filters Filters) ([]*Post, Metadat
 	}
 
 	if err = rows.Err(); err != nil {
-		return nil, Metadata{}, err
+		return nil, err
 	}
 
-	metadata := calculateMetadata(totalPosts, filters.Page, filters.PageSize)
+	// metadata := calculateMetadata(totalPosts, filters.Page, filters.PageSize)
 
-	return posts, metadata, nil
+	return posts, nil
 }
