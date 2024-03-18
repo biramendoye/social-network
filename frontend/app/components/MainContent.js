@@ -20,6 +20,9 @@ export default function MainContent() {
   const [file, setFile] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showForm, setShowForm] = useState(false);
+
+  
 
   useEffect(() => {
     setToken(localStorage.getItem("token"));
@@ -80,6 +83,7 @@ export default function MainContent() {
     }
   };
   const handleSubmit = async (e, postId) => {
+   
     console.log(postId);
     e.preventDefault();
     setIsLoading(true);
@@ -102,6 +106,9 @@ export default function MainContent() {
       });
 
       if (response.ok) {
+        
+        console.log("comme:", comments);
+        handleCommentsClick(postId);
         setComment("");
         setFile(null);
         console.log("Commentaire envoyé avec succès");
@@ -119,6 +126,7 @@ export default function MainContent() {
     }
 
     setIsLoading(false);
+  
   };
 
   if (!isAuthenticated) {
@@ -127,6 +135,7 @@ export default function MainContent() {
 
   const handleCommentsClick = (postId) => {
     setSelectedPostId(postId);
+    setShowForm(true); 
     console.log(postId);
     const postcomments = fetch(
       `http://localhost:11111/comments/list?id-post=${postId}`,
@@ -410,7 +419,7 @@ export default function MainContent() {
                         </button>
                       </a>
                     </div>
-
+                    {showForm && selectedPostId===post.id &&(
                     <form onSubmit={(e) => handleSubmit(e, post.id)}>
                       <div className="d-flex mt-5 gap-3">
                         <div className="profile-box d-none d-xxl-block">
@@ -457,7 +466,9 @@ export default function MainContent() {
                         </div>
                       </div>
                     </form>
-
+                    )
+                  }
+                     {showForm && selectedPostId===post.id &&(
                     <div
                       className="comments-area mt-5"
                       style={{ maxHeight: "30vh", overflowY: "auto" }}
@@ -513,9 +524,12 @@ export default function MainContent() {
                           )
                       )}
                     </div>
+                      )
+                    }
                   </div>
                 </div>
               ))}
+              
             </div>
 
             <div className="col-xxl-3 col-xl-3 col-lg-4 col-6 mt-5 mt-xl-0">
