@@ -2589,8 +2589,24 @@ li {
   height: 30px; /* Ajustez la hauteur selon vos besoins */
  }
  
-
+/* ajouter par tidiane */
  .abs-avatar-item{
   display: flex;
   justify-content: center;
 }
+
+.icon-group{
+  display: flex;
+  justify-content: center;
+}
+
+.couverture-groupe{
+  background-color: rgba(0, 0, 255, 0.435);
+  height: 200px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+}
+
+/* -----------------*/

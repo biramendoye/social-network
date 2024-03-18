@@ -1,4 +1,5 @@
 package main
+
 import (
 	"errors"
 	"fmt"
@@ -8,7 +9,9 @@ import (
 	"social-network/internal/validator"
 	"strings"
 )
+
 type Middleware func(http.HandlerFunc) http.HandlerFunc
+
 // Ensures that url can only be requested with a specific method, else returns a 400 Bad Request
 func (app *application) Method(m string) Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {
@@ -34,6 +37,7 @@ func (app *application) RecoverPanic() Middleware {
 		}
 	}
 }
+
 // Chain applies middlewares to a http.HandlerFunc
 func Chain(handler http.HandlerFunc, middlewares ...Middleware) http.HandlerFunc {
 	for _, m := range middlewares {
@@ -80,6 +84,7 @@ func (app *application) Authenticate() Middleware {
 		}
 	}
 }
+
 // MustAuth determines whether  the request should continue or not
 func (app *application) MustAuth() Middleware {
 	return func(next http.HandlerFunc) http.HandlerFunc {

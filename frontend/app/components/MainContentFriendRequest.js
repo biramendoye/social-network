@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 
 export default function MainContentFriendRequest() {
-  const [request, setRequest] = useState({ id: 3, name: 'Arest Liolestin' });
+  const [request, setRequest] = useState({ id: 7, name: 'Arest Liolestin' });
 
   const handleAccept = async () => {
     const token = localStorage.getItem("token");
     try {
       const response = await fetch('http://localhost:11111/followers/status', {
-        method: 'POST',
+        method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           Authorization: "Bearer " + token,
@@ -24,6 +24,7 @@ export default function MainContentFriendRequest() {
         alert('il y a un probléme avec l\'acceptation')
       }else{
         alert('probléme avec l\'acceptation résolu')
+        setRequest(null)
       }
 
     } catch (error) {
@@ -36,7 +37,7 @@ export default function MainContentFriendRequest() {
     const token = localStorage.getItem("token");
     try {
       const response = await fetch('http://localhost:11111/followers/status', {
-        method: 'POST',
+        method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           Authorization: "Bearer " + token,
@@ -53,6 +54,7 @@ export default function MainContentFriendRequest() {
         alert('il y a un probléme avec le refus')
       }else{
         alert('probléme avec le refus résolu')
+        setRequest(null)
       }
 
     } catch (error) {
