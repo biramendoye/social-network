@@ -251,8 +251,7 @@ func (p PostModel) GetFeedPosts(userID int64) ([]*Post, error) {
 			)
 		) 
 		GROUP BY posts.id 
-		ORDER BY posts.created_at DESC 
-		LIMIT ? OFFSET ?`
+		ORDER BY posts.created_at DESC`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()

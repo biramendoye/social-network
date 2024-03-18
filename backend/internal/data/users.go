@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"errors"
+	"fmt"
 	"social-network/internal/validator"
 	"time"
 )
@@ -284,8 +285,8 @@ FROM (
         SELECT u.id 
         FROM users AS u
         JOIN followers AS f 
-        ON f.initiator_id = u.id OR f.target_id = u.id
-        WHERE f.initiator_id != ? AND f.target_id != ?
+        ON f.initiator_id = u.id OR f.target_id = u.id 
+		WHERE f.initiator_id IS NULL AND f.target_id IS NULL
     )
     AND u.id != ?
 ) AS results
@@ -337,6 +338,7 @@ ORDER BY firstname,lastname`
 		return nil, err
 	}
 
+	fmt.Println("~~~~~~~~\n", users, "~~~~~~~~\n")
 	return users, nil
 }
 

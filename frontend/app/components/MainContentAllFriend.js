@@ -669,18 +669,18 @@ const defaultImage =
                   />
                 </div>
                 <a href={user.firstname}>
-                  <h6 className="m-0 mb-2 mt-3">
-                    {user.firstname} {user.lastname}
+                  <h6 className="m-0 mb-2 mt-3" data-id={user.id} data-status={user.status}>
+                    {user.firstname} {user.lastname} 
                   </h6>
                 </a>
                 <div className="btn-area mt-3">
-                  {user.relationship === 1 ? (
+                  {(user.relationship === "following" || user.relationship === "is following") ? (
                     <button
                       className="cmn-btn"
                       style={{ backgroundColor: "green" }}
                       disabled
                     >
-                      Already Friends
+                      {user.relationship}
                     </button>
                   ) : (
                     <button
