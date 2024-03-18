@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"errors"
+	"fmt"
 	"social-network/internal/validator"
 	"time"
 )
@@ -22,6 +23,8 @@ type User struct {
 	ProfileStatus string    `json:"status"`
 	OnlineStatus  int       `json:"isonline"`
 	CreatedAt     time.Time `json:"createdat"`
+	// Relationship will help us to know the relationship between two users
+	Relationship string `json:"relationship"`
 }
 
 var AnonymousUser = &User{}
@@ -228,27 +231,71 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 	return &user, nil
 }
 
-func (u UserModel) ListUsers() ([]*User, error) {
+func (u UserModel) ListUsers(userID int64) ([]*User, error) {
 	query := `
-		SELECT 
-			id,
-			email,
-			firstname,
-			lastname,
-			date_of_birth,
-			avatar,
-			nickname,
-			bio,
-			profile_status,
-			isonline,
-			created_at 
-		FROM users 
-		ORDER BY firstname, lastname`
+	SELECT distinct 
+	relationship,
+    id,
+	email,
+	firstname,
+	lastname,
+	date_of_birth,
+	avatar,
+	nickname,
+	bio,
+	profile_status,
+	isonline  
+FROM (
+    SELECT DISTINCT 
+		IIF(f.initiator_id = ?, 'following', 'is following' ) AS relationship,
+        u.id,
+        u.email,
+        u.firstname,
+        u.lastname,
+        u.date_of_birth,
+        u.avatar,
+        u.nickname,
+        u.bio,
+        u.profile_status,
+        u.isonline 
+        FROM users AS u 
+        JOIN followers AS f 
+        ON f.initiator_id = u.id OR f.target_id = u.id
+        WHERE 
+            (f.initiator_id = ? OR f.target_id = ?)
+            AND 
+            u.id != ?
+
+    UNION ALL
+
+    SELECT DISTINCT 
+		'follow' AS relationship,
+        u.id,
+        u.email,
+        u.firstname,
+        u.lastname,
+        u.date_of_birth,
+        u.avatar,
+        u.nickname,
+        u.bio,
+        u.profile_status,
+        u.isonline 
+        FROM users AS u 
+    WHERE u.id NOT IN(
+        SELECT u.id 
+        FROM users AS u
+        JOIN followers AS f 
+        ON f.initiator_id = u.id OR f.target_id = u.id 
+		WHERE f.initiator_id IS NULL AND f.target_id IS NULL
+    )
+    AND u.id != ?
+) AS results
+ORDER BY firstname,lastname`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{}
+	args := []interface{}{userID, userID, userID, userID, userID, userID, userID}
 
 	rows, err := u.DB.QueryContext(ctx, query, args...)
 	if err != nil {
@@ -258,9 +305,12 @@ func (u UserModel) ListUsers() ([]*User, error) {
 
 	users := []*User{}
 
+	uniqueVal := map[int64]struct{}{}
+
 	for rows.Next() {
 		var user User
 		err := rows.Scan(
+			&user.Relationship,
 			&user.ID,
 			&user.Email,
 			&user.FirstName,
@@ -271,19 +321,24 @@ func (u UserModel) ListUsers() ([]*User, error) {
 			&user.Bio,
 			&user.ProfileStatus,
 			&user.OnlineStatus,
-			&user.CreatedAt,
 		)
 		if err != nil {
 			return nil, err
 		}
 
-		users = append(users, &user)
+		if _, ok := uniqueVal[user.ID]; !ok {
+			users = append(users, &user)
+
+			uniqueVal[user.ID] = struct{}{}
+		}
+
 	}
 
 	if err = rows.Err(); err != nil {
 		return nil, err
 	}
 
+	fmt.Println("~~~~~~~~\n", users, "~~~~~~~~\n")
 	return users, nil
 }
 
@@ -305,4 +360,34 @@ func ValidateUser(v *validator.Validator, user *User) {
 		v.Check(len(user.Password) >= 8, "password", "must be at least 8 bytes long")
 		v.Check(len(user.Password) <= 72, "password", "must not be more than 72 bytes long")
 	}
+}
+
+func (u UserModel) Update(user *User) error {
+	query := `
+	UPDATE users SET profile_status = ? 
+	WHERE id = ?`
+
+	args := []interface{}{
+		user.ProfileStatus,
+		user.ID,
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	result, err := u.DB.ExecContext(ctx, query, args...)
+	if err != nil {
+		return err
+	}
+
+	numRows, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if numRows == 0 {
+		return ErrRecordNotFound
+	}
+
+	return nil
 }

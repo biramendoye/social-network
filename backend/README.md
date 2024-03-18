@@ -58,10 +58,10 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer UXLWUQCF3WWAN
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/posts'
 
 # list all user
-curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/list'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer HNILWDEDSEJRBKE42EXM6QCPR4" 'localhost:11111/users/list'
 
 #request friendship
-curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":29}' 'localhost:11111/followers/follow'
+curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer HNILWDEDSEJRBKE42EXM6QCPR4" -d '{"follower":3}' 'localhost:11111/followers/follow'
 
 # update status friendship
 curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
@@ -113,4 +113,3 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZ
 #Pour lister les groupes acceptés par un utilisateur
 curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/accepted-group'
 ```
-
