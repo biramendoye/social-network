@@ -15,7 +15,6 @@ const (
 	NotificationTypeGroupPost       = "group has a new post"
 )
 
-
 type Notification struct {
 	ID        int64     `json:"id"`
 	Content   string    `json:"content"`
@@ -24,6 +23,7 @@ type Notification struct {
 	UserId    int64     `json:"user_id"`
 	IsRead    int       `json:"read"`
 }
+
 type NotificationModel struct {
 	DB *sql.DB
 }

@@ -13,16 +13,15 @@ SELECT DISTINCT
         u.isonline 
         FROM users AS u 
         JOIN followers AS f 
-        ON f.initiator_id = u.id OR f.target_id = u.id
+        ON f.initiator_id = u.id OR f.target_id = u.id 
         WHERE 
             (f.initiator_id = 1 OR f.target_id = 1)
             AND 
             u.id != 1
 
-    UNION ALL
+    UNION
 
-    SELECT DISTINCT 
-		'follow' AS relationship,
+    SELECT 'f' AS relationship,
         u.id,
         u.email,
         u.firstname,
@@ -32,11 +31,8 @@ SELECT DISTINCT
         u.nickname,
         u.bio,
         u.profile_status,
-        u.isonline 
+        u.isonline  
         FROM users AS u 
-    WHERE u.id NOT IN(
-        SELECT u.id 
-        FROM users AS u
-        JOIN followers AS f 
+        LEFT JOIN followers AS f 
         ON f.initiator_id = u.id OR f.target_id = u.id
-        WHERE f.initiator_id != 1 AND f.target_id != 1);
+        WHERE f.initiator_id IS NULL AND f.target_id IS NULL;
