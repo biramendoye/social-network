@@ -232,7 +232,7 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 
 func (u UserModel) ListUsers(userID int64) ([]*User, error) {
 	query := `
-	SELECT 
+	SELECT distinct 
 	relationship,
     id,
 	email,
@@ -304,6 +304,8 @@ ORDER BY firstname,lastname`
 
 	users := []*User{}
 
+	uniqueIDs := map[int64]struct{}{}
+
 	for rows.Next() {
 		var user User
 		err := rows.Scan(
@@ -323,7 +325,10 @@ ORDER BY firstname,lastname`
 			return nil, err
 		}
 
-		users = append(users, &user)
+		if _, ok := uniqueIDs[user.ID]; !ok {
+			users = append(users, &user)
+			uniqueIDs[user.ID] = struct{}{}
+		}
 	}
 
 	if err = rows.Err(); err != nil {
