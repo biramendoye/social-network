@@ -23,7 +23,7 @@ type User struct {
 	OnlineStatus  int       `json:"isonline"`
 	CreatedAt     time.Time `json:"createdat"`
 	// Relationship will help us to know the relationship between two users
-	Relationship int `json:"relationship"`
+	Relationship string `json:"relationship"`
 }
 
 var AnonymousUser = &User{}
@@ -246,7 +246,7 @@ func (u UserModel) ListUsers(userID int64) ([]*User, error) {
 	isonline  
 FROM (
     SELECT DISTINCT 
-		1 AS relationship,
+		IIF(f.initiator_id = ?, 'following', 'is following' ) AS relationship,
         u.id,
         u.email,
         u.firstname,
@@ -268,7 +268,7 @@ FROM (
     UNION ALL
 
     SELECT DISTINCT 
-		0 AS relationship,
+		'follow' AS relationship,
         u.id,
         u.email,
         u.firstname,
@@ -294,7 +294,7 @@ ORDER BY firstname,lastname`
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{userID, userID, userID, userID, userID, userID}
+	args := []interface{}{userID, userID, userID, userID, userID, userID, userID}
 
 	rows, err := u.DB.QueryContext(ctx, query, args...)
 	if err != nil {
