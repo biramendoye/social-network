@@ -304,6 +304,8 @@ ORDER BY firstname,lastname`
 
 	users := []*User{}
 
+	uniqueVal := map[int64]struct{}{}
+
 	for rows.Next() {
 		var user User
 		err := rows.Scan(
@@ -323,7 +325,12 @@ ORDER BY firstname,lastname`
 			return nil, err
 		}
 
-		users = append(users, &user)
+		if _, ok := uniqueVal[user.ID]; !ok {
+			users = append(users, &user)
+
+			uniqueVal[user.ID] = struct{}{}
+		}
+
 	}
 
 	if err = rows.Err(); err != nil {

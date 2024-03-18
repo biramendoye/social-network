@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-func (app application) serve() error {
+func (app *application) serve() error {
 
 	srv := &http.Server{
 		Addr:         ":" + strconv.Itoa(app.config.port),

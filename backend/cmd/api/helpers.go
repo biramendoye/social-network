@@ -6,11 +6,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"net/url"
 	"social-network/internal/data"
 	"social-network/internal/image"
-	"social-network/internal/validator"
-	"strconv"
 	"strings"
 	"time"
 )
@@ -83,19 +80,19 @@ func (app *application) readJSON(w http.ResponseWriter, r *http.Request, destina
 	return nil
 }
 
-func (app *application) readInt(qs url.Values, key string, defaultValue int, v *validator.Validator) int {
-	s := qs.Get(key)
-	if s == "" {
-		return defaultValue
-	}
+// func (app *application) readInt(qs url.Values, key string, defaultValue int, v *validator.Validator) int {
+// 	s := qs.Get(key)
+// 	if s == "" {
+// 		return defaultValue
+// 	}
 
-	i, err := strconv.Atoi(s)
-	if err != nil {
-		v.AddError(key, "must be an integer value")
-		return defaultValue
-	}
-	return i
-}
+// 	i, err := strconv.Atoi(s)
+// 	if err != nil {
+// 		v.AddError(key, "must be an integer value")
+// 		return defaultValue
+// 	}
+// 	return i
+// }
 
 func (app *application) handleFileUpload(r *http.Request, key string) (string, error) {
 	file, header, err := r.FormFile(key)
@@ -139,8 +136,7 @@ func (app *application) saveMessage(body string, receiver int, senderID int, mes
 	return app.models.Messages.Insert(msg, messageType)
 }
 
-
-// func toJSON(msg *models.Message, userID int, isTyping bool) []byte {
+// func (app *application) toJSON(msg *models.Message, userID int, isTyping bool) []byte {
 // 	jsonData, _ := json.Marshal(map[string]interface{}{
 // 		"success": true,
 // 		"data": map[string]interface{}{
