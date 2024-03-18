@@ -1,9 +1,46 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function MainContentFriendRequest() {
-  const [request, setRequest] = useState({ id: 7, name: 'Arest Liolestin' });
 
-  const handleAccept = async () => {
+  const [requests, setRequests] = useState([]);
+  const [error, setError] = useState(null);
+
+  async function fetchPendingRequests() {
+    try {
+      const token = localStorage.getItem("token");
+      const response = await fetch('http://localhost:11111/followers/pending', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: "Bearer " + token,
+        },
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (!data.requests || data.requests.length === 0) {
+          setError("There are no pending requests");
+        } else {
+          setRequests(data.requests);
+        }
+      } else if (response.status === 401) {
+        // Rediriger l'utilisateur vers la page de connexion si le token est invalide ou expiré
+        router.push("/signin");
+      } else {
+        // Gérer d'autres erreurs HTTP
+        const errorData = await response.json();
+        setError(errorData.message);
+      }
+    } catch (error) {
+      console.error('Error fetching pending requests:', error);
+      setError("Error fetching pending requests. Please try again later.");
+    }
+  }
+
+  useEffect(() => {
+    fetchPendingRequests();
+  }, []);
+
+  const handleAccept = async (id) => {
     const token = localStorage.getItem("token");
     try {
       const response = await fetch('http://localhost:11111/followers/status', {
@@ -13,7 +50,7 @@ export default function MainContentFriendRequest() {
           Authorization: "Bearer " + token,
         },
         body: JSON.stringify({
-          follower: request.id, // Utilisez l'ID de la demande d'abonnement
+          follower: id, // Utilisez l'ID de la demande d'abonnement
           status: 'accepted', // Action d'accepter
         }),
       });
@@ -22,9 +59,9 @@ export default function MainContentFriendRequest() {
         const error = await response.json()
         console.log("==========", error)
         alert('il y a un probléme avec l\'acceptation')
-      }else{
+      } else {
         alert('probléme avec l\'acceptation résolu')
-        setRequest(null)
+        setRequests(requests.filter(request => request.id !== id)); // Supprimer la demande d'abonnement acceptée de la liste
       }
 
     } catch (error) {
@@ -33,7 +70,7 @@ export default function MainContentFriendRequest() {
     }
   };
 
-  const handleReject = async () => {
+  const handleReject = async (id) => {
     const token = localStorage.getItem("token");
     try {
       const response = await fetch('http://localhost:11111/followers/status', {
@@ -43,8 +80,8 @@ export default function MainContentFriendRequest() {
           Authorization: "Bearer " + token,
         },
         body: JSON.stringify({
-          follower: request.id, // Utilisez l'ID de la demande d'abonnement
-          status: 'rejected', // Action d'accepter
+          follower: id, // Utilisez l'ID de la demande d'abonnement
+          status: 'rejected', // Action de refuser
         }),
       });
 
@@ -52,9 +89,9 @@ export default function MainContentFriendRequest() {
         const error = await response.json()
         console.log("==========", error)
         alert('il y a un probléme avec le refus')
-      }else{
+      } else {
         alert('probléme avec le refus résolu')
-        setRequest(null)
+        setRequests(requests.filter(request => request.id !== id)); // Supprimer la demande d'abonnement refusée de la liste
       }
 
     } catch (error) {
@@ -66,6 +103,7 @@ export default function MainContentFriendRequest() {
   return (
     <main className="main-content">
       <div className="container">
+        {error && <p>{error}</p>}
         <div className="row">
           <div className="col-xl-3 col-lg-4">
             <div className="d-block d-lg-none">
@@ -117,8 +155,8 @@ export default function MainContentFriendRequest() {
           </div>
           <div className="col-xl-9 col-lg-8">
             <div className="row cus-mar friend-request">
-              {request && (
-                <div className="col-xl-4 col-sm-6 col-8">
+              {requests.map((request, index) => (
+                <div key={index} className="col-xl-4 col-sm-6 col-8">
                   <div className="single-box p-5">
                     <div className="avatar">
                       <img
@@ -131,12 +169,13 @@ export default function MainContentFriendRequest() {
                       <h6 className="m-0 mb-2 mt-3">{request.name}</h6>
                     </a>
                     <div className="d-center gap-2 mt-4">
-                      <button onClick={handleAccept} className="cmn-btn">Confirm</button>
-                      <button onClick={handleReject} className="cmn-btn alt">Delete</button>
+                      <button onClick={() => handleAccept(request.id)} className="cmn-btn">Confirm</button>
+                      <button onClick={() => handleReject(request.id)} className="cmn-btn alt">Delete</button>
                     </div>
                   </div>
                 </div>
-              )}
+              ))}
+
             </div>
           </div>
         </div>
