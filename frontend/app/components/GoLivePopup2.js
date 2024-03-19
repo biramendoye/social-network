@@ -61,7 +61,7 @@ export default function GoLivePopup2() {
     if (image) {
       formData.append("image", image);
     }
-    if (status === "specificfriends") {
+    if (status === "followers") {
       formData.append("followers", JSON.stringify(selectedFollowers));
     }
     console.log('formdata:', formData);
@@ -218,7 +218,7 @@ export default function GoLivePopup2() {
                           <select value={status} onChange={handleStatusChange}>
                             <option value="public">Public</option>
                             <option value="private">Private</option>
-                            <option value="specificfriends">Specific friends</option>
+                            <option value="followers">Specific friends</option>
 
                           </select>
 
@@ -244,7 +244,7 @@ export default function GoLivePopup2() {
 
                       </div>
                       {imageError && <div className="error">{imageError}</div>}
-                      {status === "specificfriends" && (
+                      {status === "followers" && (
                         <div>
                           {followers.map((follower, index) => (
                             <div key={follower.id} style={{ display: 'flex' }}>
