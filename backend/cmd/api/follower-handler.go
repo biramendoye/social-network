@@ -143,3 +143,18 @@ func (app *application) ListFolloweesHandler(w http.ResponseWriter, r *http.Requ
 		app.serverErrorResponse(w, r, err)
 	}
 }
+
+func (app *application) getAllRequestFriendshipHandler(w http.ResponseWriter, r *http.Request) {
+	user := app.contextGetUser(r)
+
+	followees, err := app.models.Followers.GetPendingRequests(user.ID)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	err = app.writeJSON(w, http.StatusOK, envelope{"requests": followees}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}

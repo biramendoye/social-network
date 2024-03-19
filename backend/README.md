@@ -58,10 +58,13 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer UXLWUQCF3WWAN
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/posts'
 
 # list all user
-curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/list'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer HNILWDEDSEJRBKE42EXM6QCPR4" 'localhost:11111/users/list'
+
+# user profile
+curl -H "Content-Type: application/json" -H "Authorization: Bearer HNILWDEDSEJRBKE42EXM6QCPR4" 'localhost:11111/users/profile/'
 
 #request friendship
-curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer B3UGOA5LOGBXXTBU2DZBZMGTCA" -d '{"follower":2}' 'localhost:11111/followers/follow'
+curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer HNILWDEDSEJRBKE42EXM6QCPR4" -d '{"follower":3}' 'localhost:11111/followers/follow'
 
 # update status friendship
 curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
