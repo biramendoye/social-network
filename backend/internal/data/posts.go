@@ -139,8 +139,7 @@ func (p PostModel) GetUserPosts(userID int64) ([]*Post, error) {
 		JOIN users 
 		ON posts.user_id = users.id 
 		WHERE users.id = ? 
-		ORDER BY posts.created_at DESC 
-		LIMIT ? OFFSET ?`
+		ORDER BY posts.created_at DESC`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
