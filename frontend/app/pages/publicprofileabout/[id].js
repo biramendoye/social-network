@@ -12,6 +12,7 @@ export default function publicprofilabout(){
     const [user, setUser] = useState({});
     const [followees, setFollowees] = useState([]);
     const [followers, setFollowers] = useState([]);
+    const [msg, setMsg] = useState([]);
     const { id } = router.query;
     console.log("ID:", id);
   
@@ -39,11 +40,12 @@ export default function publicprofilabout(){
           )
           .then(([data1]) => {
             // Process the data from both requests
+
             setPosts(data1.posts)
             setUser(data1.user)
             setFollowees(data1.followees)
             setFollowers(data1.followers)
-  
+            setMsg(data1.message)
             console.log("Profile User: ", data1);
            
           })
@@ -64,7 +66,7 @@ export default function publicprofilabout(){
         <AllScript/>
         <Header/>
         <AllScript/>
-        <MainContentPublicProfilAbout user={user} posts={posts} followers={followers} followees={followees} />
+        <MainContentPublicProfilAbout user={user} posts={posts} followers={followers} followees={followees} msg={msg} />
         <AllScript/>
         </>
     )

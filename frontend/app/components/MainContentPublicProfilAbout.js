@@ -8,6 +8,7 @@ export default function MainContentProfilPost({
   user,
   followers,
   followees,
+  msg
 }) {
   const [showForm, setShowForm] = useState(false);
   const [comments, setComments] = useState([]);
@@ -121,7 +122,7 @@ export default function MainContentProfilPost({
             setComments(data1.comments);
           }
 
-          console.log("Donnée2: ", data1.comments);
+          console.log("Donnée: ", data1.comments);
         })
         .catch((error) => {
           // Handle any errors
@@ -133,7 +134,9 @@ export default function MainContentProfilPost({
   };
   return (
     <>
+
       <main className="main-content">
+      {user && posts && followees && followers ?(
         <div className="container">
           <div className="row">
             <div className="col-lg-12">
@@ -656,7 +659,10 @@ export default function MainContentProfilPost({
             </div>
           </div>
         </div>
+        ) : <h1 >{msg}</h1> 
+      }
       </main>
+     
     </>
   );
 }

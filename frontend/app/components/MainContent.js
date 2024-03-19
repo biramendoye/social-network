@@ -302,7 +302,7 @@ export default function MainContent() {
                           </div>
                           <div className="info-area">
                             <h6 className="m-0">
-                            <a href={`/publicprofileabout/${post.author_id}`}>
+                            <a href={ user.id !== post.author_id ? `/publicprofileabout/${post.author_id}` : '/profilpost'}>
                                 {post.author_name}
                               </a>
                             </h6>

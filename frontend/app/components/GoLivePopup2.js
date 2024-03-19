@@ -10,7 +10,7 @@ export default function GoLivePopup2() {
   const [followers, setFollowers] = useState([]);
   const [selectedFollowers, setSelectedFollowers] = useState([]);
    const [followerCheckboxes, setFollowerCheckboxes] = useState([]);
-
+   const [imagePreviewUrl, setImagePreviewUrl] = useState(""); 
 
   let tokend = "";
 
@@ -23,8 +23,18 @@ export default function GoLivePopup2() {
   };
 
   const handleImageChange = (e) => {
-    setImage(e.target.files[0]);
-  };
+    e.preventDefault();
+
+    let reader = new FileReader();
+    let file = e.target.files[0];
+
+    reader.onloadend = () => {
+      setImage(file);
+      setImagePreviewUrl(reader.result);
+    };
+
+    reader.readAsDataURL(file);
+ };
 
   const handleStatusChange = (e) => {
     setStatus(e.target.value);
@@ -178,17 +188,20 @@ export default function GoLivePopup2() {
                           />
                         </div>
                         <div className="file-upload">
-                          <label>Upload attachment</label>
-                          <label className="file mt-1">
-                            <input type="file" onChange={handleImageChange} />
-                            <span className="file-custom pt-8 pb-8 d-grid text-center">
-                              <i className="material-symbols-outlined mat-icon">
-                                perm_media
-                              </i>
-                              <span>Drag here or click to upload photo.</span>
-                            </span>
-                          </label>
-                        </div>
+        <label>Upload attachment</label>
+        <label className="file mt-1">
+          <input type="file" onChange={handleImageChange} />
+          <span className="file-custom pt-8 pb-8 d-grid text-center">
+            <i className="material-symbols-outlined mat-icon">
+              perm_media
+            </i>
+            <span>Drag here or click to upload photo.</span>
+          </span>
+        </label>
+        {imagePreviewUrl && (
+          <img src={imagePreviewUrl} alt="Preview" className="mt-2" />
+        )}
+      </div>
                       </div>
                       <div className="footer-area d-flex justify-content-between pt-5">
                         <div className="left-area">
@@ -198,21 +211,7 @@ export default function GoLivePopup2() {
                             <option value="specificfriends">Specific friends</option>
 
                           </select>
-      {status === "specificfriends" && (
-        <div>
-          {followers.map((follower, index) => (
-            <div key={follower.id}>
-              <input
-                type="checkbox"
-                id={`follower-${follower.id}`}
-                checked={followerCheckboxes[index]?.checked || false}
-                onChange={() => handleCheckboxChange(follower.id)}
-              />
-              <label htmlFor={`follower-${follower.id}`}>{follower.name}</label>
-            </div>
-          ))}
-        </div>
-      )}
+      
                         </div>
                         <div className="btn-area d-flex justify-content-end gap-2">
                           <button
@@ -231,7 +230,23 @@ export default function GoLivePopup2() {
                             {isLoading ? "Posting..." : "Post"}
                           </button>
                         </div>
+                        
                       </div>
+                      {status === "specificfriends" && (
+        <div>
+          {followers.map((follower, index) => (
+            <div key={follower.id} style={{ display: 'flex' }}>
+              <input
+                type="checkbox"
+                id={`follower-${follower.id}`}
+                checked={followerCheckboxes[index]?.checked || false}
+                onChange={() => handleCheckboxChange(follower.id)}
+              />
+              <label htmlFor={`follower-${follower.id}`}>{follower.name}</label>
+            </div>
+          ))}
+        </div>
+      )}
                     </form>
                     {error && <div className="error">{error}</div>}
                   </div>
