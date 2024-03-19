@@ -77,6 +77,41 @@ const defaultImage =
       console.error("User not authenticated");
     }
   };
+  const handleUnfollowRequest = async (userId) => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      try {
+        const response = await fetch(
+          "http://localhost:11111/followers/unfollow",
+          {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + token,
+            },
+            body: JSON.stringify({ 'user':userId }),
+          }
+        );
+        const data = await response.json();
+        if (data.success) {
+          const updatedUsers = users.map((user) => {
+            if (user.id === userId) {
+              return { ...user, relationship: 0 }; // Set relationship to 0 (not following)
+            }
+            return user;
+          });
+          setUsers(updatedUsers);
+          alert("Unfollowed successfully");
+        } else {
+          alert("Error unfollowing user");
+        }
+      } catch (error) {
+        console.error("Error unfollowing user:", error);
+      }
+    } else {
+      console.error("User not authenticated");
+    }
+  };
 
   if (!isAuthenticated) {
     return null;
@@ -674,7 +709,7 @@ const defaultImage =
                   </h6>
                 </a>
                 <div className="btn-area mt-3">
-                  {(user.relationship === "following" || user.relationship === "is following") ? (
+                  {user.relationship === "is following"? (
                     <button
                       className="cmn-btn"
                       style={{ backgroundColor: "green" }}
@@ -682,7 +717,17 @@ const defaultImage =
                     >
                       {user.relationship}
                     </button>
-                  ) : (
+                  ) : user.relationship === "following" ? (
+                    <button
+                      className="cmn-btn"
+                      style={{ backgroundColor: "red" }}
+                      onClick={() =>
+                        handleUnfollowRequest(user.id, user.status)
+                      }
+                    >
+                      Unfollow
+                    </button>
+                    ) : (
                     <button
                       className="cmn-btn"
                       onClick={() =>
