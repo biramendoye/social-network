@@ -446,7 +446,7 @@ export default function Header() {
                     </div>
                     <div className="view-profile my-2">
                       <a
-                        href="./profilpost"
+                        href="/profilpost"
                         className="mdtxt w-100 text-center py-2"
                       >
                         View profile
