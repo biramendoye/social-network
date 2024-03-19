@@ -137,10 +137,6 @@ export default function MainContent() {
   
   };
 
-  if (!isAuthenticated) {
-    return null;
-  }
-
   const handleCommentsClick = (postId) => {
     setSelectedPostId(postId);
     setShowForm(true); 
@@ -176,6 +172,10 @@ export default function MainContent() {
 
     fetchData();
   };
+
+  if (!isAuthenticated) {
+    return null;
+  }
   return (
     <>
       {/* Main Content start */}
@@ -302,7 +302,7 @@ export default function MainContent() {
                           </div>
                           <div className="info-area">
                             <h6 className="m-0">
-                              <a href="/publicprofilepost">
+                            <a href={`/publicprofilabout/${post.author_id}`}>
                                 {post.author_name}
                               </a>
                             </h6>

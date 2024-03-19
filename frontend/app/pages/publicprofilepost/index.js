@@ -1,6 +1,6 @@
 import AllScript from "@/components/AllScript";
 import Header from "@/components/Header";
-import MainContentProfilPost from "@/components/MainContentProfilPost";
+import MainContentProfilPost from "@/components/MainContentProfilAbout";
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 
