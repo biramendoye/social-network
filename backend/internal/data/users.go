@@ -5,7 +5,6 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"errors"
-	"fmt"
 	"social-network/internal/validator"
 	"time"
 )
@@ -338,7 +337,6 @@ ORDER BY firstname,lastname`
 		return nil, err
 	}
 
-	fmt.Println("~~~~~~~~\n", users, "~~~~~~~~\n")
 	return users, nil
 }
 
