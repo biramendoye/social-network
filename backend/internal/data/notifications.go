@@ -15,7 +15,6 @@ const (
 	NotificationTypeGroupPost       = "group has a new post"
 )
 
-
 type Notification struct {
 	ID        int64     `json:"id"`
 	Content   string    `json:"content"`
