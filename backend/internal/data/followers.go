@@ -235,3 +235,31 @@ func (f FollowerModel) GetPendingRequests(userID int64) ([]*Follower, error) {
 
 	return followers, nil
 }
+
+func (f FollowerModel) IsFollower(initiator, target int64) (bool, error) {
+	query := `
+		SELECT EXISTS(
+			SELECT 
+			1
+			FROM followers 
+			WHERE 
+				followers.status = 'accepted' 
+				AND 
+				followers.initiator_id = ? 
+				AND 
+				followers.target_id = ?
+		)`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	var exists bool
+	args := []interface{}{initiator, target}
+
+	err := f.DB.QueryRowContext(ctx, query, args...).Scan(&exists)
+	if err != nil {
+		return false, err
+	}
+
+	return exists, nil
+}

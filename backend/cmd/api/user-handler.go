@@ -197,6 +197,8 @@ func (app *application) getUserProfileHandler(w http.ResponseWriter, r *http.Req
 		return
 	}
 
+	user := app.contextGetUser(r)
+
 	userProfile, err := app.models.Users.GetUserByID(userID)
 	if err != nil {
 		switch {
@@ -208,11 +210,45 @@ func (app *application) getUserProfileHandler(w http.ResponseWriter, r *http.Req
 		return
 	}
 
-	if userProfile.ProfileStatus == "private" {
-		userProfile = &data.User{}
+	posts, err := app.models.Posts.GetUserPosts(userProfile.ID)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
 	}
 
-	err = app.writeJSON(w, http.StatusCreated, envelope{"user": nil}, nil)
+	followees, err := app.models.Followers.ListFollowers(userProfile.ID)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	followers, err := app.models.Followers.ListFollowingUsers(userProfile.ID)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	exists, err := app.models.Followers.IsFollower(user.ID, userProfile.ID)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	if userProfile.ProfileStatus == "private" && !exists {
+		err = app.writeJSON(w, http.StatusCreated, envelope{"message": "this is an private account, you have to follow first!"}, nil)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+
+	err = app.writeJSON(w, http.StatusCreated, envelope{
+		"user":      userProfile,
+		"posts":     posts,
+		"followees": followees,
+		"followers": followers,
+	}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
