@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -187,4 +188,32 @@ func (app *application) updateUserProfileHandler(w http.ResponseWriter, r *http.
 	}
 
 	app.contextSetUser(r, user)
+}
+
+func (app *application) getUserProfileHandler(w http.ResponseWriter, r *http.Request) {
+	userID, err := strconv.Atoi(r.URL.Path[len("/users/profile/"):])
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+
+	userProfile, err := app.models.Users.GetUserByID(userID)
+	if err != nil {
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			app.notFoundResponse(w, r)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+	if userProfile.ProfileStatus == "private" {
+		userProfile = &data.User{}
+	}
+
+	err = app.writeJSON(w, http.StatusCreated, envelope{"user": nil}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
 }

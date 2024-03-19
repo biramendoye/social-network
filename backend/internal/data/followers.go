@@ -198,3 +198,40 @@ func (f FollowerModel) UnFollow(initiator, target int64) error {
 func ValidateFollower(v *validator.Validator, initiator, target int64) {
 	v.Check(initiator != target, "follower", "cannot follow yourself")
 }
+
+func (f FollowerModel) GetPendingRequests(userID int64) ([]*Follower, error) {
+	query := `
+		SELECT 
+			followers.initiator_id,
+			users.firstname || ' ' || users.lastname AS full_name,
+			users.avatar 
+		FROM followers 
+		JOIN users 
+		ON followers.initiator_id = users.id 
+		WHERE followers.status = 'pending' AND followers.target_id = ?`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	rows, err := f.DB.QueryContext(ctx, query, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	defer rows.Close()
+
+	followers := []*Follower{}
+
+	for rows.Next() {
+		var follower Follower
+
+		err = rows.Scan(&follower.ID, &follower.Name, &follower.Avatar)
+		if err != nil {
+			return nil, err
+		}
+
+		followers = append(followers, &follower)
+	}
+
+	return followers, nil
+}
