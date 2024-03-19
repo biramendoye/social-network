@@ -78,6 +78,41 @@ export default function MainContentAllFriend() {
       console.error("User not authenticated");
     }
   };
+  const handleUnfollowRequest = async (userId) => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      try {
+        const response = await fetch(
+          "http://localhost:11111/followers/unfollow",
+          {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + token,
+            },
+            body: JSON.stringify({ 'user':userId }),
+          }
+        );
+        const data = await response.json();
+        if (data.success) {
+          const updatedUsers = users.map((user) => {
+            if (user.id === userId) {
+              return { ...user, relationship: 0 }; // Set relationship to 0 (not following)
+            }
+            return user;
+          });
+          setUsers(updatedUsers);
+          alert("Unfollowed successfully");
+        } else {
+          alert("Error unfollowing user");
+        }
+      } catch (error) {
+        console.error("Error unfollowing user:", error);
+      }
+    } else {
+      console.error("User not authenticated");
+    }
+  };
 
   if (!isAuthenticated) {
     return null;
@@ -658,45 +693,52 @@ export default function MainContentAllFriend() {
               </div>
             </div>
             <div className="col-xl-9 col-lg-8">
-              <div className="row cus-mar friend-request">
-                {users.map((user, index) => (
-                  <div className="col-xxl-3 col-md-5 col-sm-6 col-8" key={user.id}>
-                    <div className="single-box p-5">
-                      <div className="avatar">
-                        <img
-                          className="avatar-img w-100"
-                          src={user.avatar ? user.avatar : defaultImage}
-                          alt="avatar"
-                        />
-                      </div>
-                      <a href={user.firstname}>
-                        <h6 className="m-0 mb-2 mt-3" data-id={user.id} data-status={user.status}>
-                          {user.firstname} {user.lastname}
-                        </h6>
-                      </a>
-                      <div className="btn-area mt-3">
-                        {(user.relationship === "following" || user.relationship === "is following") ? (
-                          <button
-                            className="cmn-btn"
-                            style={{ backgroundColor: "green" }}
-                            disabled
-                          >
-                            {user.relationship}
-                          </button>
-                        ) : (
-                          <button
-                            className="cmn-btn"
-                            onClick={() =>
-                              handleFriendRequest(user.id, user.status)
-                            }
-                          >
-                            Follow
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
+        <div className="row cus-mar friend-request">
+          {users.map((user, index) => (
+            <div className="col-xxl-3 col-md-5 col-sm-6 col-8" key={user.id}>
+              <div className="single-box p-5">
+                <div className="avatar">
+                  <img
+                    className="avatar-img w-100"
+                    src={user.avatar ? user.avatar : defaultImage}
+                    alt="avatar"
+                  />
+                </div>
+                <a href={user.firstname}>
+                  <h6 className="m-0 mb-2 mt-3" data-id={user.id} data-status={user.status}>
+                    {user.firstname} {user.lastname} 
+                  </h6>
+                </a>
+                <div className="btn-area mt-3">
+                  {user.relationship === "is following"? (
+                    <button
+                      className="cmn-btn"
+                      style={{ backgroundColor: "green" }}
+                      disabled
+                    >
+                      {user.relationship}
+                    </button>
+                  ) : user.relationship === "following" ? (
+                    <button
+                      className="cmn-btn"
+                      style={{ backgroundColor: "red" }}
+                      onClick={() =>
+                        handleUnfollowRequest(user.id, user.status)
+                      }
+                    >
+                      Unfollow
+                    </button>
+                    ) : (
+                    <button
+                      className="cmn-btn"
+                      onClick={() =>
+                        handleFriendRequest(user.id, user.status)
+                      }
+                    >
+                      Follow
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>

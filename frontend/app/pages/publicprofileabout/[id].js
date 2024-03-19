@@ -12,7 +12,9 @@ export default function publicprofilabout(){
     const [user, setUser] = useState({});
     const [followees, setFollowees] = useState([]);
     const [followers, setFollowers] = useState([]);
-  
+    const [msg, setMsg] = useState([]);
+    const { id } = router.query;
+    console.log("ID:", id);
   
     useEffect(() => {
       const token = localStorage.getItem("token");
@@ -21,7 +23,7 @@ export default function publicprofilabout(){
       } else {
         router.push("/signin");
       }
-      const userposts = fetch("http://localhost:11111/users/posts", {
+      const userprofile = fetch(`http://localhost:11111/users/profile/${id}`, {
         method: "GET", // or 'POST'
         headers: {
           "Content-Type": "application/json",
@@ -29,40 +31,23 @@ export default function publicprofilabout(){
         },
       });
   
-      const userfollowers = fetch("http://localhost:11111/followers/list", {
-        method: "GET", // or 'POST'
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
-        },
-      });
-  
-      const userfollowing = fetch(
-        "http://localhost:11111/followers/list/followees",
-        {
-          method: "GET", // or 'POST'
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + token,
-          },
-        }
-      );
+      
   
       const fetchData = async () => {
-        Promise.all([userposts, userfollowers, userfollowing])
+        Promise.all([userprofile])
           .then((responses) =>
             Promise.all(responses.map((response) => response.json()))
           )
-          .then(([data1, data2, data3]) => {
+          .then(([data1]) => {
             // Process the data from both requests
+
             setPosts(data1.posts)
             setUser(data1.user)
-            setFollowees(data2.followees)
-            setFollowers(data3.followers)
-  
-            console.log("Donnée1: ", data1);
-            console.log("Donnée2: ", data2);
-            console.log("Donnée3: ", data3);
+            setFollowees(data1.followees)
+            setFollowers(data1.followers)
+            setMsg(data1.message)
+            console.log("Profile User: ", data1);
+           
           })
           .catch((error) => {
             // Handle any errors
@@ -70,7 +55,7 @@ export default function publicprofilabout(){
           });
       };
       fetchData();
-    }, []);
+    }, [id]);
   
     if (!isAuthenticated) {
       return null;
@@ -81,7 +66,7 @@ export default function publicprofilabout(){
         <AllScript/>
         <Header/>
         <AllScript/>
-        <MainContentPublicProfilAbout user={user} posts={posts} followers={followers} followees={followees} />
+        <MainContentPublicProfilAbout user={user} posts={posts} followers={followers} followees={followees} msg={msg} />
         <AllScript/>
         </>
     )
