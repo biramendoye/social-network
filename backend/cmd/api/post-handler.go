@@ -49,6 +49,8 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 
+	// TODO hande specific ollowers
+
 	err = app.models.Posts.Insert(post)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
