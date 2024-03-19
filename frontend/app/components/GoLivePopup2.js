@@ -190,7 +190,7 @@ export default function GoLivePopup2() {
                         <div className="file-upload">
         <label>Upload attachment</label>
         <label className="file mt-1">
-          <input type="file" onChange={handleImageChange} />
+          <input type="file" onChange={handleImageChange} accept=".jpg, .jpeg, .png, .gif" />
           <span className="file-custom pt-8 pb-8 d-grid text-center">
             <i className="material-symbols-outlined mat-icon">
               perm_media
@@ -199,7 +199,7 @@ export default function GoLivePopup2() {
           </span>
         </label>
         {imagePreviewUrl && (
-          <img src={imagePreviewUrl} alt="Preview" className="mt-2" />
+          <img src={imagePreviewUrl} alt="Preview" className="mt-2" width={500} height={200}/>
         )}
       </div>
                       </div>
