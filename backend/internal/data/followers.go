@@ -62,14 +62,21 @@ func (f FollowerModel) SendRequest(initiator, target int64, targetUserProfileSta
 
 // UpdateStatus update the friendship status when the user accept or reject
 func (f FollowerModel) UpdateStatus(initiator, target int64, status string) error {
-	query := `
-		UPDATE followers SET status = ? 
-		WHERE initiator_id = ? AND target_id = ?`
+	var query string
+
+	if status == "accepted" {
+		query = `UPDATE followers 
+			SET status = 'accepted'  
+			WHERE initiator_id = ? AND target_id = ? AND status = 'pending'`
+	} else {
+		query = `DELETE FROM followers 
+			WHERE initiator_id = ? AND target_id = ? AND status = 'pending'`
+	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{status, initiator, target}
+	args := []interface{}{initiator, target}
 
 	result, err := f.DB.ExecContext(ctx, query, args...)
 	if err != nil {
