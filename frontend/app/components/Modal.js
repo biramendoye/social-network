@@ -5,11 +5,9 @@ function CreateGroupModal({ onClose }) {
  const [description, setDescription] = useState("");
  const [imageUrl, setImageUrl] = useState("");
 
-
  const handleSubmit = (e) => {
     e.preventDefault();
    
-    // Ici, vous pouvez ajouter la logique pour envoyer les données du formulaire à votre serveur ou à votre base de données
     console.log("Group Name:", groupName);
     console.log("Description:", description);
     console.log("Image URL:", imageUrl);
@@ -17,7 +15,6 @@ function CreateGroupModal({ onClose }) {
     onClose();
  };
 
- // Création dynamique d'une balise <style> pour inclure les styles
  const styleElement = React.createElement('style', { dangerouslySetInnerHTML: { __html: `
     .modal {
       position: fixed;
@@ -44,7 +41,7 @@ function CreateGroupModal({ onClose }) {
     .modal-content label {
       display: block;
       margin-bottom: 10px;
-      color: black; /* Ajout de la couleur noire pour les titres des labels */
+      color: black;
     }
 
     .modal-content input, .modal-content textarea {
@@ -55,19 +52,19 @@ function CreateGroupModal({ onClose }) {
       border-radius: 4px;
     }
 
-    .modal-content button {
-      background-color: #007bff;
-      color: white;
+    .modal-content input[type="submit"] {
+      background-color: #000;
+      color: #fff; 
       border: none;
       padding: 10px 20px;
       border-radius: 5px;
       cursor: pointer;
-      font-weight: bold; /* Rendre le texte du bouton plus gras */
-      transition: background-color 0.3s ease; /* Ajouter une transition pour le changement de couleur */
+      font-weight: bold; 
+      transition: background-color 0.3s ease; 
     }
 
-    .modal-content button:hover {
-      background-color: #0056b3; /* Changer la couleur de fond du bouton lors du survol */
+    .modal-content input[type="submit"]:hover {
+      background-color: #333; 
     }
 
     .close {
