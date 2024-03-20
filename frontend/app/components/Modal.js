@@ -53,7 +53,7 @@ function CreateGroupModal({ onClose }) {
     }
 
     .modal-content input[type="submit"] {
-      background-color: #000;
+      background-color: #777;
       color: #fff; 
       border: none;
       padding: 10px 20px;
