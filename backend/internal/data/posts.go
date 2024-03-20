@@ -38,6 +38,32 @@ func (p PostModel) Insert(post *Post) error {
 	return p.DB.QueryRowContext(ctx, query, args...).Scan(&post.ID, &post.CreatedAt)
 }
 
+func (p PostModel) InsertPostWithSpecificUsers(post *Post, userIDs []int) error {
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	queryPost := `
+		INSERT INTO posts (content,status,image_url,user_id) 
+		VALUES (?,?,?,?) 
+		RETURNING id, created_at`
+
+	tx, err := p.DB.Begin()
+	if err != nil {
+		return err
+	}
+
+	err = tx.QueryRowContext(ctx, queryPost, args...).Scan(&post.ID, &post.CreatedAt)
+	if err != nil {
+		return err
+	}
+
+	queryVisibilities := `INSERT INTO post_visibilities(user_id, post_id) 
+	VALUES (?,?) 
+	RETURNING id, created_at`
+
+	err = tx.QueryRowContext(ctx, queryVisibilities).Scan(&post.ID, &post.CreatedAt)
+}
+
 func (p PostModel) Exist(id int) (bool, error) {
 	query := `SELECT id FROM posts WHERE id = ? `
 
