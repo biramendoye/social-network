@@ -252,6 +252,15 @@ export default function MainContent() {
                       <span>Group</span>
                     </a>
                   </li>
+                  <li>
+                    <a href="/profilchat" className="d-flex gap-4">
+                      <i className="material-symbols-outlined mat-icon">
+                        {" "}
+                        chat{" "}
+                      </i>
+                      <span>Chat</span>
+                    </a>
+                  </li>
                 </ul>
                 <button>
                   <ul className="d-flex justify-content-between flex-wrap mt-3 gap-3">
