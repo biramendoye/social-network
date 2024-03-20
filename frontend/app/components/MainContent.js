@@ -16,7 +16,7 @@ export default function MainContent() {
   const [user, setUser] = useState({});
   const [comments, setComments] = useState([]);
   const [token, setToken] = useState(localStorage.getItem("token"));
-  const [comment, setComment] = useState("");
+  const [comment, setComment] = useState(null);
   const [file, setFile] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
