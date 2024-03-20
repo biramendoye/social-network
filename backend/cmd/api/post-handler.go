@@ -49,15 +49,25 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	// TODO hande specific followers
-	// followers := strings.TrimSpace(r.PostFormValue("followers"))
-	// fmt.Println(strings.Split(followers, " "))
+	if post.Status == "followers" {
+		followerIDs, err := app.cleanIDs(strings.TrimSpace(r.PostFormValue("followers")))
+		if err != nil {
+			v.AddError("specific user IDs", err.Error())
+			app.failedValidationResponse(w, r, v.Errors)
+			return
+		}
 
-
-	err = app.models.Posts.Insert(post)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
+		err = app.models.Posts.InsertPostWithSpecificUsers(post, followerIDs)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
+	} else {
+		err = app.models.Posts.Insert(post)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
 	}
 
 	err = app.writeJSON(w, http.StatusCreated, envelope{"post": post}, nil)

@@ -47,9 +47,7 @@ func (p PostModel) InsertPostWithSpecificUsers(post *Post, userIDs []int) error 
 		VALUES (?,?,?,?) 
 		RETURNING id, created_at`
 
-	queryVisibilities := `INSERT INTO post_visibilities(user_id, post_id) 
-		VALUES (?,?) 
-		RETURNING id, created_at`
+	queryVisibilities := `INSERT INTO post_visibilities(user_id, post_id) VALUES (?,?)`
 
 		args := []interface{}{post.Content, post.Status, post.ImageURL, post.AuthorID}
 
@@ -183,7 +181,7 @@ func (p PostModel) Delete(id int) error {
 }
 
 func ValidatePost(v *validator.Validator, post *Post) {
-	v.Check(post.Content != "", "content", "must be provided")
+	v.Check(post.Content != "" || post.ImageURL != "", "content or post image", "must be provided")
 	v.Check(validator.In(post.Status, "public", "private", "followers"), "status", "invalid post status")
 }
 
@@ -222,6 +220,15 @@ func (p PostModel) GetFeedPosts(userID int64) ([]*Post, error) {
 				followers.status = 'accepted' 
 				AND 
 				followers.initiator_id = ?
+			)
+		)
+		OR (
+			posts.status = 'followers' 
+			AND 
+			posts.user_id IN (
+				SELECT 
+					v.user_id 
+					FROM post_visibilities AS v
 			)
 		) 
 		GROUP BY posts.id 
