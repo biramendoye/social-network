@@ -236,7 +236,7 @@ export default function MainContent() {
                   </div>
                   <div className="text-area">
                     <h6 className="m-0 mb-1">
-                      <a href="profile-post.html">
+                      <a href="/profilpost">
                         {user.firstname} {user.lastname}
                       </a>
                     </h6>
