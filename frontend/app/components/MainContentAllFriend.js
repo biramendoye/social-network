@@ -1,11 +1,26 @@
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 
+import CustomAlert from './CustomAlert'; 
+
 export default function MainContentAllFriend() {
+
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalMessage, setModalMessage] = useState('');
   const [users, setUsers] = useState([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const router = useRouter();
-  const [requestSent, setRequestSent] = useState(false); // State variable to track if the request has been sent
+  const [requestSent, setRequestSent] = useState(false); 
+
+  const handleOpenModal = (message) => {
+    setModalMessage(message);
+    setIsModalOpen(true);
+ };
+
+ const handleCloseModal = () => {
+    setIsModalOpen(false);
+ };
 
   const handleSignout = () => {
     localStorage.removeItem("token");
@@ -66,7 +81,7 @@ const defaultImage =
           // Update the users list to remove the user whose request has been sent
           const updatedUsers = users.filter((user) => user.id !== userId);
           setUsers(updatedUsers);
-          alert("Request sent");
+          handleOpenModal("Request sent");
         } else {
           alert("Error sending request");
         }
