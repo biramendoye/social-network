@@ -141,10 +141,15 @@ func (app *application) InviteJoinGroupHandler(w http.ResponseWriter, r *http.Re
 }
 
 // Pour accepter la demande d'un utilisateur par un admin du groupe.
-func (app *application) AcceptJoinByAdminHandler(w http.ResponseWriter, r *http.Request) {
+func (app *application) ResponseJoinByAdminHandler(w http.ResponseWriter, r *http.Request) {
 	user := app.contextGetUser(r)
 	guess_id, err := strconv.Atoi(r.URL.Query().Get("guess-id"))
 	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+	status := r.URL.Query().Get("status")
+	if status != "accepted" && status != "rejected" {
 		app.badRequestResponse(w, r, err)
 		return
 	}
@@ -181,7 +186,7 @@ func (app *application) AcceptJoinByAdminHandler(w http.ResponseWriter, r *http.
 		app.notAutorizedAction(w, r)
 
 	}
-	err = app.models.Groups.UpdateStatus(group.ID, guess.ID, "accepted")
+	err = app.models.Groups.UpdateStatus(group.ID, guess.ID, status)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
@@ -193,10 +198,15 @@ func (app *application) AcceptJoinByAdminHandler(w http.ResponseWriter, r *http.
 }
 
 // Pour accepter la demande par un utilisateur.
-func (app *application) AcceptJoinByUserHandler(w http.ResponseWriter, r *http.Request) {
+func (app *application) ResponseJoinByUserHandler(w http.ResponseWriter, r *http.Request) {
 	user := app.contextGetUser(r)
 	group_id, err := strconv.Atoi(r.URL.Query().Get("group-id"))
 	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+	status := r.URL.Query().Get("status")
+	if status != "accepted" && status != "rejected" {
 		app.badRequestResponse(w, r, err)
 		return
 	}
@@ -217,7 +227,7 @@ func (app *application) AcceptJoinByUserHandler(w http.ResponseWriter, r *http.R
 		app.notAutorizedAction(w, r)
 
 	}
-	err = app.models.Groups.UpdateStatus(group.ID, user.ID, "accepted")
+	err = app.models.Groups.UpdateStatus(group.ID, user.ID, status)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
@@ -249,7 +259,7 @@ func (app *application) ListAcceptedGroupHandler(w http.ResponseWriter, r *http.
 	}
 }
 
-// Pour lister les groupes pour lesquelles un utilisateur a une demande.
+// Pour lister les groupes pour lesquelles un utilisateur a des demandes d'invitation.
 func (app *application) ListDemandGroupHandler(w http.ResponseWriter, r *http.Request) {
 	user := app.contextGetUser(r)
 
@@ -260,7 +270,7 @@ func (app *application) ListDemandGroupHandler(w http.ResponseWriter, r *http.Re
 	}
 	var demandGroups []data.Group
 	for _, group := range listGroup {
-		if group.Status == "join" || group.Status == "invitation" {
+		if group.Status == "invitation" {
 			demandGroups = append(demandGroups, group)
 		}
 	}
@@ -283,15 +293,77 @@ func (app *application) ListSuggestedGroupHandler(w http.ResponseWriter, r *http
 		app.serverErrorResponse(w, r, err)
 		return
 	}
+	if len(listGroup) == 0 {
+		err = app.writeJSON(w, http.StatusCreated, envelope{"suggested_groups": allGroup}, nil)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
 	var suggestedGroups []data.Group
 	for _, groupe := range allGroup {
+		count := 0
 		for _, groupe1 := range listGroup {
-			if groupe.ID != groupe1.ID {
-				suggestedGroups = append(suggestedGroups, groupe)
+			if groupe.ID == groupe1.ID {
+				count++
+			}
+		}
+		if count == 0 {
+			suggestedGroups = append(suggestedGroups, groupe)
+		}
+	}
+	fmt.Println("all", allGroup)
+	fmt.Println("group member:", listGroup)
+	fmt.Println("suggested group:", suggestedGroups)
+	err = app.writeJSON(w, http.StatusCreated, envelope{"suggested_groups": suggestedGroups}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+// pour recuper les infos d'un group et ses membres
+func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Request) {
+	user := app.contextGetUser(r)
+	group_id, err := strconv.Atoi(r.URL.Query().Get("group-id"))
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+
+	status := r.URL.Query().Get("status")
+	if status != "accepted" && status != "rejected" && status != "invitation" && status != "join" {
+		app.badRequestResponse(w, r, fmt.Errorf("status %v not accepted", status))
+		return
+	}
+
+	//check if group exist
+	group, err := app.models.Groups.GetGroupInfo(group_id)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	members, err := app.models.Groups.GetMembersInfo(int(group.ID), status)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+
+	status = "join"
+	if user.ID == group.AdminID {
+		status = "admin"
+	} else {
+		for _, userM := range members {
+			if userM.ID == user.ID {
+				member, err := app.models.Groups.GetMember(group_id, int(user.ID))
+				if err != nil {
+					app.serverErrorResponse(w, r, err)
+					return
+				}
+				status = member.Status
 			}
 		}
 	}
-	err = app.writeJSON(w, http.StatusCreated, envelope{"suggested_groups": suggestedGroups}, nil)
+	err = app.writeJSON(w, http.StatusCreated, envelope{"group_infos": group, "status": status, "group_member": members}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}

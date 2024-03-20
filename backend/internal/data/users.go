@@ -232,7 +232,7 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 
 func (u UserModel) ListUsers(userID int64) ([]*User, error) {
 	query := `
-	SELECT 
+	SELECT distinct 
 	relationship,
     id,
 	email,
@@ -284,8 +284,8 @@ FROM (
         SELECT u.id 
         FROM users AS u
         JOIN followers AS f 
-        ON f.initiator_id = u.id OR f.target_id = u.id
-        WHERE f.initiator_id IS NULL AND f.target_id IS NULL
+        ON f.initiator_id = u.id OR f.target_id = u.id 
+		WHERE f.initiator_id IS NULL AND f.target_id IS NULL
     )
     AND u.id != ?
 ) AS results

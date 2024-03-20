@@ -2,23 +2,49 @@ import { useRouter } from "next/router";
 import React, { useState, useEffect } from "react";
 
 export default function GoLivePopup2() {
-  const [content, setContent] = useState("");
+  const [content, setContent] = useState(null);
   const [image, setImage] = useState(null);
   const [status, setStatus] = useState("public");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [followers, setFollowers] = useState([]);
+  const [selectedFollowers, setSelectedFollowers] = useState([]);
+  const [followerCheckboxes, setFollowerCheckboxes] = useState([]);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState("");
+  const [isPostButtonDisabled, setIsPostButtonDisabled] = useState(false);
+  const [imageError, setImageError] = useState("");
+
   let tokend = "";
 
   useEffect(() => {
     tokend = localStorage.getItem("token");
-  });
+    setIsPostButtonDisabled(!image && !content);
+  }, [image, content]);
 
   const handleContentChange = (e) => {
     setContent(e.target.value);
   };
 
   const handleImageChange = (e) => {
-    setImage(e.target.files[0]);
+    e.preventDefault();
+
+    let file = e.target.files[0];
+    let reader = new FileReader();
+
+    reader.onloadend = () => {
+      setImage(file);
+      setImagePreviewUrl(reader.result);
+      // Vérifiez le type de fichier et mettez à jour l'état
+      if (file.type === "image/jpeg" || file.type === "image/png" || file.type === "image/gif") {
+        setIsPostButtonDisabled(false);
+        setImageError("");
+      } else {
+        setIsPostButtonDisabled(true);
+        setImageError("Only JPEG, PNG et GIF are allowed.");
+      }
+    };
+
+    reader.readAsDataURL(file);
   };
 
   const handleStatusChange = (e) => {
@@ -31,28 +57,33 @@ export default function GoLivePopup2() {
     setError("");
 
     const formData = new FormData();
-    formData.append("content", content);
+        
+            formData.append("content", content);
+          
+     
+  
     formData.append("status", status);
     if (image) {
       formData.append("image", image);
     }
+    if (status === "specificfriends") {
+      formData.append("selectedFollowers", JSON.stringify(selectedFollowers));
+    }
+    console.log('formdata:', formData);
 
     try {
       const response = await fetch("http://localhost:11111/posts/create", {
         method: "POST",
         body: formData,
         headers: {
-          Authorization: `Bearer ` + tokend, // Include the token in the Authorization header
+          Authorization: `Bearer ` + tokend,
         },
       });
-
-      setError(response);
-
       if (response.ok) {
         // Handle successful post creation
         console.log("Post created successfully");
         // Reset form fields if needed
-        setContent("");
+        setContent(null);
         setImage(null);
         window.location.href = "/";
       } else {
@@ -65,6 +96,62 @@ export default function GoLivePopup2() {
     }
 
     setIsLoading(false);
+  };
+
+  useEffect(() => {
+
+    const token = localStorage.getItem("token");
+
+    const userfollowers = fetch("http://localhost:11111/followers/list/followees", {
+      method: "GET", // or 'POST'
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+    });
+
+
+    const fetchData = async () => {
+      Promise.all([userfollowers])
+        .then((responses) =>
+          Promise.all(responses.map((response) => response.json()))
+        )
+        .then(([data1]) => {
+          // Process the data from both requests
+
+          setFollowers(data1.followers)
+
+
+          console.log("DONNEEE: ", data1);
+
+        })
+        .catch((error) => {
+          // Handle any errors
+          console.error(error);
+        });
+    };
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    setFollowerCheckboxes(
+      followers.map((follower) => ({ id: follower.id, checked: false }))
+    );
+    console.log("followerCheckboxes:", followerCheckboxes);
+  }, [followers]);
+
+  const handleCheckboxChange = (id) => {
+    setFollowerCheckboxes(
+      followerCheckboxes.map((checkbox) =>
+        checkbox.id === id ? { ...checkbox, checked: !checkbox.checked } : checkbox
+      )
+    );
+
+    setSelectedFollowers((prevSelectedFollowers) =>
+      prevSelectedFollowers.includes(id)
+        ? prevSelectedFollowers.filter((followerId) => followerId !== id)
+        : [...prevSelectedFollowers, id]
+    );
   };
 
   return (
@@ -107,7 +194,7 @@ export default function GoLivePopup2() {
                           <textarea
                             cols={10}
                             rows={2}
-                            placeholder="Write something to Lerio.."
+                            placeholder="Write something to post..."
                             value={content}
                             onChange={handleContentChange}
                           />
@@ -115,7 +202,7 @@ export default function GoLivePopup2() {
                         <div className="file-upload">
                           <label>Upload attachment</label>
                           <label className="file mt-1">
-                            <input type="file" onChange={handleImageChange} />
+                            <input type="file" onChange={handleImageChange}/>
                             <span className="file-custom pt-8 pb-8 d-grid text-center">
                               <i className="material-symbols-outlined mat-icon">
                                 perm_media
@@ -123,15 +210,21 @@ export default function GoLivePopup2() {
                               <span>Drag here or click to upload photo.</span>
                             </span>
                           </label>
+                          {imagePreviewUrl && (
+                            <img src={imagePreviewUrl} alt="Preview" className="mt-2" width={500} height={200} style={{ maxHeight: '300px' }}
+                            />
+                          )}
                         </div>
                       </div>
                       <div className="footer-area d-flex justify-content-between pt-5">
                         <div className="left-area">
                           <select value={status} onChange={handleStatusChange}>
                             <option value="public">Public</option>
-                            <option value="only-me">Private</option>
-                            <option value="friends">Specific friends</option>
+                            <option value="private">Private</option>
+                            <option value="specificfriends">Specific friends</option>
+
                           </select>
+
                         </div>
                         <div className="btn-area d-flex justify-content-end gap-2">
                           <button
@@ -145,12 +238,30 @@ export default function GoLivePopup2() {
                           <button
                             type="submit"
                             className="cmn-btn"
-                            disabled={isLoading}
+                            disabled={isLoading || isPostButtonDisabled}
                           >
                             {isLoading ? "Posting..." : "Post"}
                           </button>
+                          
                         </div>
+
                       </div>
+                      {imageError && <div className="error">{imageError}</div>}
+                      {status === "specificfriends" && (
+                        <div>
+                          {followers.map((follower, index) => (
+                            <div key={follower.id} style={{ display: 'flex' }}>
+                              <input
+                                type="checkbox"
+                                id={`follower-${follower.id}`}
+                                checked={followerCheckboxes[index]?.checked || false}
+                                onChange={() => handleCheckboxChange(follower.id)}
+                              />
+                              <label htmlFor={`follower-${follower.id}`}>{follower.name}</label>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </form>
                     {error && <div className="error">{error}</div>}
                   </div>

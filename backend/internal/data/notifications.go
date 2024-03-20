@@ -23,7 +23,6 @@ type Notification struct {
 	UserId    int64     `json:"user_id"`
 	IsRead    int       `json:"read"`
 }
-
 type NotificationModel struct {
 	DB *sql.DB
 }
