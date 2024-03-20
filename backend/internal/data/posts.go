@@ -49,9 +49,9 @@ func (p PostModel) InsertPostWithSpecificUsers(post *Post, userIDs []int) error 
 
 	queryVisibilities := `INSERT INTO post_visibilities(user_id, post_id) VALUES (?,?)`
 
-		args := []interface{}{post.Content, post.Status, post.ImageURL, post.AuthorID}
+	args := []interface{}{post.Content, post.Status, post.ImageURL, post.AuthorID}
 
-	tx, err := p.DB.BeginTx(ctx,nil)
+	tx, err := p.DB.BeginTx(ctx, nil)
 	if err != nil {
 		return tx.Rollback()
 	}
@@ -61,17 +61,17 @@ func (p PostModel) InsertPostWithSpecificUsers(post *Post, userIDs []int) error 
 		return tx.Rollback()
 	}
 
-	for _,id := range userIDs{
+	for _, id := range userIDs {
 		result, err := tx.ExecContext(ctx, queryVisibilities, id, post.ID)
 		if err != nil {
 			return tx.Rollback()
 		}
-	
+
 		numRows, err := result.RowsAffected()
 		if err != nil {
 			return tx.Rollback()
 		}
-	
+
 		if numRows == 0 {
 			return tx.Rollback()
 		}
@@ -186,7 +186,7 @@ func ValidatePost(v *validator.Validator, post *Post) {
 }
 
 // GetFeedPosts is a combination of all public posts, posts that are not public created by the specified user
-// and private posts created by user you follow
+// , private posts created by user you follow  and posts allowed
 func (p PostModel) GetFeedPosts(userID int64) ([]*Post, error) {
 	query := `
 		SELECT 
