@@ -16,14 +16,32 @@ export default function MainContent() {
   const [user, setUser] = useState({});
   const [comments, setComments] = useState([]);
   const [token, setToken] = useState(localStorage.getItem("token"));
-  const [comment, setComment] = useState("");
+  const [comment, setComment] = useState(null);
   const [file, setFile] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [followers, setFollowers] = useState([]);
-  
+  const [thumbnail, setThumbnail] = useState(null);
 
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const fileType = file.type;
+      const validImageTypes = ['image/jpeg', 'image/png', 'image/gif'];
+      if (validImageTypes.includes(fileType)) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setFile(file);
+          setThumbnail(reader.result);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        alert('Please select a JPEG, PNG, or GIF image.');
+      }
+    }
+  };
   useEffect(() => {
     setToken(localStorage.getItem("token"));
     if (token) {
@@ -47,16 +65,16 @@ export default function MainContent() {
       },
     });
     const fetchData = async () => {
-      Promise.all([userposts,userfollowers ])
+      Promise.all([userposts, userfollowers])
         .then((responses) =>
           Promise.all(responses.map((response) => response.json()))
         )
-        .then(([data1,data2]) => {
+        .then(([data1, data2]) => {
           // Process the data from both requests
           setPosts(data1.posts);
           setUser(data1.user);
           setFollowers(data2.followers)
-          console.log("papa",data2);
+          console.log("papa", data2);
           console.log("Donnée1: ", data1.posts);
         })
         .catch((error) => {
@@ -91,7 +109,7 @@ export default function MainContent() {
     }
   };
   const handleSubmit = async (e, postId) => {
-   
+
     console.log(postId);
     e.preventDefault();
     setIsLoading(true);
@@ -114,7 +132,7 @@ export default function MainContent() {
       });
 
       if (response.ok) {
-        
+
         console.log("comme:", comments);
         handleCommentsClick(postId);
         setComment("");
@@ -134,12 +152,13 @@ export default function MainContent() {
     }
 
     setIsLoading(false);
-  
+
   };
 
   const handleCommentsClick = (postId) => {
+    setThumbnail(null)
     setSelectedPostId(postId);
-    setShowForm(true); 
+    setShowForm(true);
     console.log(postId);
     const postcomments = fetch(
       `http://localhost:11111/comments/list?id-post=${postId}`,
@@ -217,7 +236,7 @@ export default function MainContent() {
                   </div>
                   <div className="text-area">
                     <h6 className="m-0 mb-1">
-                      <a href="profile-post.html">
+                      <a href="/profilpost">
                         {user.firstname} {user.lastname}
                       </a>
                     </h6>
@@ -250,6 +269,15 @@ export default function MainContent() {
                         workspaces{" "}
                       </i>
                       <span>Group</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/profilchat" className="d-flex gap-4">
+                      <i className="material-symbols-outlined mat-icon">
+                        {" "}
+                        chat{" "}
+                      </i>
+                      <span>Chat</span>
                     </a>
                   </li>
                 </ul>
@@ -302,7 +330,7 @@ export default function MainContent() {
                           </div>
                           <div className="info-area">
                             <h6 className="m-0">
-                            <a href={ user.id !== post.author_id ? `/publicprofileabout/${post.author_id}` : '/profilpost'}>
+                              <a href={user.id !== post.author_id ? `/publicprofileabout/${post.author_id}` : '/profilpost'}>
                                 {post.author_name}
                               </a>
                             </h6>
@@ -427,117 +455,123 @@ export default function MainContent() {
                         </button>
                       </a>
                     </div>
-                    {showForm && selectedPostId===post.id &&(
-                    <form onSubmit={(e) => handleSubmit(e, post.id)}>
-                      <div className="d-flex mt-5 gap-3">
-                        <div className="profile-box d-none d-xxl-block">
-                          <a href="#">
-                            <Image
-                              src={user.avatar}
-                              className="max-un"
-                              alt="icon"
-                              width={50}
-                              height={50}
-                            />
-                          </a>
-                        </div>
-
-                        <div className="form-content input-area py-1 d-flex gap-2 align-items-center w-100">
-                          <input
-                            placeholder="Write a comment.."
-                            value={comment}
-                            onChange={(e) => setComment(e.target.value)}
-                          />
-                          <div className="file-upload">
-                            <label className="file">
-                              <input
-                                type="file"
-                                onChange={(e) => setFile(e.target.files[0])}
+                    {showForm && selectedPostId === post.id && (
+                      <form onSubmit={(e) => handleSubmit(e, post.id)}>
+                        <div className="d-flex mt-5 gap-3">
+                          <div className="profile-box d-none d-xxl-block">
+                            <a href="#">
+                              <Image
+                                src={user.avatar}
+                                className="max-un"
+                                alt="icon"
+                                width={50}
+                                height={50}
                               />
-                              <span className="file-custom border-0 d-grid text-center">
-                                <span className="material-symbols-outlined mat-icon m-0 xxltxt">
-                                  {" "}
-                                  perm_media{" "}
+                            </a>
+                          </div>
+
+                          <div className="form-content input-area py-1 d-flex gap-2 align-items-center w-100">
+                            <input
+                              placeholder="Write a comment.."
+                              value={comment}
+                              onChange={(e) => setComment(e.target.value)}
+                            />
+                            <div className="file-upload">
+                              <label className="file">
+                                <input
+                                  type="file"
+                                  onChange={(e) => {
+                                    setFile(e.target.files[0]);
+                                    handleFileChange(e); // Appel de la fonction handleFileChange avec l'événement e en argument
+                                  }}
+                                />
+                                <span className="file-custom border-0 d-grid text-center">
+                                {thumbnail && (
+                                    <img src={thumbnail} alt="Selected" style={{ width: '40px', height: '40px' }} />
+                                  )}
+                                  <span className="material-symbols-outlined mat-icon m-0 xxltxt">
+                                    {" "}
+                                    perm_media{" "}
+                                  </span>
                                 </span>
-                              </span>
-                            </label>
+                              </label>
+                            </div>
+                          </div>
+
+                          <div className="btn-area d-flex">
+                            <button className="cmn-btn px-2 px-sm-5 px-lg-6">
+                              <i className="material-symbols-outlined mat-icon m-0 fs-xxl">
+                                {" "}
+                                near_me{" "}
+                              </i>
+                            </button>
                           </div>
                         </div>
-
-                        <div className="btn-area d-flex">
-                          <button className="cmn-btn px-2 px-sm-5 px-lg-6">
-                            <i className="material-symbols-outlined mat-icon m-0 fs-xxl">
-                              {" "}
-                              near_me{" "}
-                            </i>
-                          </button>
-                        </div>
-                      </div>
-                    </form>
+                      </form>
                     )
-                  }
-                     {showForm && selectedPostId===post.id &&(
-                    <div
-                      className="comments-area mt-5"
-                      style={{ maxHeight: "30vh", overflowY: "auto" }}
-                    >
-                      {comments.map(
-                        (comment, index) =>
-                          post.id === comment.post_id && (
-                            <div
-                              className="single-comment-area ms-1 ms-xxl-15"
-                              style={{ marginBottom: "10px" }}
-                            >
-                              <div className="d-flex gap-2 gap-sm-4">
-                                <div className="avatar-item d-center align-items-baseline">
-                                  <img
-                                    className="avatar-img max-un"
-                                    src={comment.image_author}
-                                    alt="avatar"
-                                    width={50}
-                                    height={50}
-                                    style={{ borderRadius: "50px" }}
-                                  />
-                                </div>
-                                <div className="info-item">
-                                  <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
-                                    <div className="title-area">
-                                      <h6 className="m-0 mb-3">
-                                        <a href="public-profile-post.html">
-                                          {decodeURIComponent(
-                                            comment.author_first_name
-                                          )}{" "}
-                                          {decodeURIComponent(
-                                            comment.author_last_name
-                                          )}
-                                        </a>
-                                      </h6>
-                                      <p className="mdtxt">
-                                        {decodeURIComponent(comment.content)}
-                                      </p>
-                                      {comment.image_comment && (
-                                        <img
-                                          className="avatar-img max-un"
-                                          src={comment.image_comment}
-                                          alt="avatar"
-                                          width={400}
-                                          height={400}
-                                        />
-                                      )}
+                    }
+                    {showForm && selectedPostId === post.id && (
+                      <div
+                        className="comments-area mt-5"
+                        style={{ maxHeight: "30vh", overflowY: "auto" }}
+                      >
+                        {comments.map(
+                          (comment, index) =>
+                            post.id === comment.post_id && (
+                              <div
+                                className="single-comment-area ms-1 ms-xxl-15"
+                                style={{ marginBottom: "10px" }}
+                              >
+                                <div className="d-flex gap-2 gap-sm-4">
+                                  <div className="avatar-item d-center align-items-baseline">
+                                    <img
+                                      className="avatar-img max-un"
+                                      src={comment.image_author}
+                                      alt="avatar"
+                                      width={50}
+                                      height={50}
+                                      style={{ borderRadius: "50px" }}
+                                    />
+                                  </div>
+                                  <div className="info-item">
+                                    <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
+                                      <div className="title-area">
+                                        <h6 className="m-0 mb-3">
+                                          <a href="public-profile-post.html">
+                                            {decodeURIComponent(
+                                              comment.author_first_name
+                                            )}{" "}
+                                            {decodeURIComponent(
+                                              comment.author_last_name
+                                            )}
+                                          </a>
+                                        </h6>
+                                        <p className="mdtxt">
+                                          {decodeURIComponent(comment.content)}
+                                        </p>
+                                        {comment.image_comment && (
+                                          <img
+                                            className="avatar-img max-un"
+                                            src={comment.image_comment}
+                                            alt="avatar"
+                                            width={400}
+                                            height={400}
+                                          />
+                                        )}
+                                      </div>
                                     </div>
                                   </div>
                                 </div>
                               </div>
-                            </div>
-                          )
-                      )}
-                    </div>
-                      )
+                            )
+                        )}
+                      </div>
+                    )
                     }
                   </div>
                 </div>
               ))}
-              
+
             </div>
 
             <div className="col-xxl-3 col-xl-3 col-lg-4 col-6 mt-5 mt-xl-0">
@@ -564,7 +598,7 @@ export default function MainContent() {
                       </div>
 
                       <div className="d-flex flex-column gap-6">
-                      {followers && followers.map((follower, index) => (
+                        {followers && followers.map((follower, index) => (
                           <div className="profile-area d-center position-relative align-items-center justify-content-between">
                             <div className="avatar-item d-flex gap-3 align-items-center">
                               <div className="avatar-item">
@@ -594,7 +628,7 @@ export default function MainContent() {
                             </div>
                           </div>
                         ))}
-                        
+
                       </div>
                     </div>
                   </div>
