@@ -209,7 +209,8 @@ export default function GoLivePopup2() {
                             </span>
                           </label>
                           {imagePreviewUrl && (
-                            <img src={imagePreviewUrl} alt="Preview" className="mt-2" width={500} height={200} />
+                            <img src={imagePreviewUrl} alt="Preview" className="mt-2" width={500} height={200} style={{ maxHeight: '300px' }}
+                            />
                           )}
                         </div>
                       </div>
