@@ -72,8 +72,10 @@ func (f GroupModel) SendRequest(group_id, user_id int64, status string) error {
 	}
 
 	numRows, err := result.RowsAffected()
+
 	if err != nil {
 		return err
+
 	}
 
 	if numRows == 0 {
@@ -267,7 +269,7 @@ func (g GroupModel) GetGroups(user_id int) ([]Group, error) {
 * @user_id: l'ID de l'utilisateur
 * @return la liste des groupes
  */
-func (g GroupModel) GetGroupInfo(group_id int) (*Group, error) {
+func (g GroupModel) GetGroupInfo(group_id int) (Group, error) {
 	query := `
 	SELECT 
 		groups.id,
@@ -298,12 +300,12 @@ func (g GroupModel) GetGroupInfo(group_id int) (*Group, error) {
 	if err != nil {
 		switch {
 		case errors.Is(err, sql.ErrNoRows):
-			return nil, ErrRecordNotFound
+			return Group{}, ErrRecordNotFound
 		default:
-			return nil, err
+			return Group{}, err
 		}
 	}
-	return &group, nil
+	return group, nil
 }
 func (g GroupModel) GetMember(group_id, user_id int) (*Member, error) {
 	query := `SELECT group_id, user_id, status from members 
@@ -327,19 +329,20 @@ func (g GroupModel) GetMember(group_id, user_id int) (*Member, error) {
 }
 
 // Pour recuperer les membres d'un groupe donné
-func (g GroupModel) GetMembersInfo(group_id int, status string) ([]User, error) {
+func (g GroupModel) GetMembersInfo(group_id int) ([]User, error) {
 	query := `SELECT 
 				users.id,
 				users.firstname,
 				users.lastname,
-				users.avatar
+				users.avatar,
+				members.status
 			FROM users INNER JOIN members 
 			ON users.id = members.user_id
-			WHERE status = ? AND group_id= ?`
+			WHERE group_id= ?`
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	rows, err := g.DB.QueryContext(ctx, query, status, group_id)
+	rows, err := g.DB.QueryContext(ctx, query, group_id)
 	if err != nil {
 		return []User{}, err
 	}
@@ -351,6 +354,7 @@ func (g GroupModel) GetMembersInfo(group_id int, status string) ([]User, error) 
 			&user.FirstName,
 			&user.LastName,
 			&user.Avatar,
+			&user.StatusGroup,
 		)
 		if err != nil {
 			return []User{}, err

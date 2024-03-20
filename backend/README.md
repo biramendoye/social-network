@@ -31,6 +31,20 @@ curl -i -X POST \
 }' \
  localhost:11111/users/register
 
+ curl -i -X POST \
+ -H "Content-Type: application/json" \
+ -d '{
+"email": "birame@gmail.com",
+"password": "biramendoye",
+"firstname": "birame",
+"lastname": "ndoye",
+"dob": "1996-01-01",
+"avatar": "http://example.com/avatar.jpg",
+"nickname": "ndoyebirame",
+"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+}' \
+ localhost:11111/users/register
+
 # login
 curl -i -X POST \
  -H "Content-Type: application/json" \
@@ -40,13 +54,7 @@ curl -i -X POST \
 }' \
  localhost:11111/users/login
 
- curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "kassa@gmail.com",
-"password": "secretpassword"
-}' \
- localhost:11111/users/login
+ 
 
 # new post
  curl -X POST -H "Authorization: Bearer 5N4WC54E5JGHNMKF6AHOX46NFU" -F 'image=@../python.jpg' -F 'content=Ceci est un test' -F 'status=private' localhost:11111/posts/create
