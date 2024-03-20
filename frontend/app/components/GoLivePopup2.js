@@ -2,7 +2,7 @@ import { useRouter } from "next/router";
 import React, { useState, useEffect } from "react";
 
 export default function GoLivePopup2() {
-  const [content, setContent] = useState("");
+  const [content, setContent] = useState(null);
   const [image, setImage] = useState(null);
   const [status, setStatus] = useState("public");
   const [isLoading, setIsLoading] = useState(false);
@@ -18,7 +18,8 @@ export default function GoLivePopup2() {
 
   useEffect(() => {
     tokend = localStorage.getItem("token");
-  });
+    setIsPostButtonDisabled(!image && !content);
+  }, [image, content]);
 
   const handleContentChange = (e) => {
     setContent(e.target.value);
@@ -56,7 +57,11 @@ export default function GoLivePopup2() {
     setError("");
 
     const formData = new FormData();
-    formData.append("content", content);
+        
+            formData.append("content", content);
+          
+     
+  
     formData.append("status", status);
     if (image) {
       formData.append("image", image);
@@ -74,14 +79,11 @@ export default function GoLivePopup2() {
           Authorization: `Bearer ` + tokend,
         },
       });
-
-      setError(response);
-
       if (response.ok) {
         // Handle successful post creation
         console.log("Post created successfully");
         // Reset form fields if needed
-        setContent("");
+        setContent(null);
         setImage(null);
         window.location.href = "/";
       } else {
@@ -192,7 +194,7 @@ export default function GoLivePopup2() {
                           <textarea
                             cols={10}
                             rows={2}
-                            placeholder="Write something to Lerio.."
+                            placeholder="Write something to post..."
                             value={content}
                             onChange={handleContentChange}
                           />
