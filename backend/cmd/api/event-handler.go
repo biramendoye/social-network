@@ -1,12 +1,19 @@
 package main
 
+// import (
+// 	"net/http"
+// 	"social-network/internal/data"
+// 	"social-network/internal/validator"
+// 	"strconv"
+// )
+
 // func (app *application) createEventHandler(w http.ResponseWriter, r *http.Request) {
 // 	var input struct {
-// 		Title        string `json:"title"`
-// 		Description  string `json:"description"`
-// 		ImageURL     string `json:"image"`
-// 		GroupID      int    `json:"group-id"`
-// 		Duration     int    `json:"duration"`
+// 		Title       string `json:"title"`
+// 		Description string `json:"description"`
+// 		ImageURL    string `json:"image"`
+// 		GroupID     int    `json:"group-id"`
+// 		Duration    int    `json:"duration"`
 // 	}
 // 	err := app.readJSON(w, r, &input)
 // 	if err != nil {
