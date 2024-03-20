@@ -159,7 +159,7 @@ func main() {
 		1: {
 			Title:           "Droit Au But OM",
 			Description:     "Ce groupe réunit les supporters de l'Oluympique de Marseille. On craint dégun !",
-			ImageCouverture: "./cmd/cli/img/groups/om.png",
+			ImageCouverture: "./cmd/cli/img/groups/om.jpg",
 		},
 		4: {
 			Title:           "IT Fellows",

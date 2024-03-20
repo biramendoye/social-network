@@ -50,19 +50,20 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	}
 
 	// TODO hande specific followers
-	followers := strings.TrimSpace(r.PostFormValue("followers"))
-	fmt.Printf("%v, %T", followers, followers)
+	// followers := strings.TrimSpace(r.PostFormValue("followers"))
+	// fmt.Println(strings.Split(followers, " "))
 
-	// err = app.models.Posts.Insert(post)
-	// if err != nil {
-	// 	app.serverErrorResponse(w, r, err)
-	// 	return
-	// }
 
-	// err = app.writeJSON(w, http.StatusCreated, envelope{"post": post}, nil)
-	// if err != nil {
-	// 	app.serverErrorResponse(w, r, err)
-	// }
+	err = app.models.Posts.Insert(post)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	err = app.writeJSON(w, http.StatusCreated, envelope{"post": post}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
 }
 
 func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request) {

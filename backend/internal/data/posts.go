@@ -38,6 +38,51 @@ func (p PostModel) Insert(post *Post) error {
 	return p.DB.QueryRowContext(ctx, query, args...).Scan(&post.ID, &post.CreatedAt)
 }
 
+func (p PostModel) InsertPostWithSpecificUsers(post *Post, userIDs []int) error {
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	queryPost := `
+		INSERT INTO posts (content,status,image_url,user_id) 
+		VALUES (?,?,?,?) 
+		RETURNING id, created_at`
+
+	queryVisibilities := `INSERT INTO post_visibilities(user_id, post_id) 
+		VALUES (?,?) 
+		RETURNING id, created_at`
+
+		args := []interface{}{post.Content, post.Status, post.ImageURL, post.AuthorID}
+
+	tx, err := p.DB.BeginTx(ctx,nil)
+	if err != nil {
+		return tx.Rollback()
+	}
+
+	err = tx.QueryRowContext(ctx, queryPost, args...).Scan(&post.ID, &post.CreatedAt)
+	if err != nil {
+		return tx.Rollback()
+	}
+
+	for _,id := range userIDs{
+		result, err := tx.ExecContext(ctx, queryVisibilities, id, post.ID)
+		if err != nil {
+			return tx.Rollback()
+		}
+	
+		numRows, err := result.RowsAffected()
+		if err != nil {
+			return tx.Rollback()
+		}
+	
+		if numRows == 0 {
+			return tx.Rollback()
+		}
+
+	}
+
+	return tx.Commit()
+}
+
 func (p PostModel) Exist(id int) (bool, error) {
 	query := `SELECT id FROM posts WHERE id = ? `
 
