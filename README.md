@@ -54,6 +54,9 @@ The `Makefile` in the project root contains commands to easily create and work w
 | `/groups/list/accepted-group`            | list all groups where a member is accepted                                 | **_GET_**    |
 | `/groups/list/demand-group?group-id`     | list all groups requested to join                                          | **_GET_**    |
 | `/groups/list/suggested-group?group-id`  | list all groups where a user is not present                                | **_GET_**    |
+| `/messages`                              | send a message in a group chat or another person                           | **_POST_**   |
+| `/messages/private`                      | retrieve all messages between two users                                    | **_GET_**    |
+| `/messages/group`                        | retrieve all messages from a group chat                                    | **_GET_**    |
 
 ## Code conventions
 

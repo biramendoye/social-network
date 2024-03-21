@@ -54,7 +54,6 @@ func (app *application) updateFollowingStatusHandler(w http.ResponseWriter, r *h
 	}
 
 	err := app.readJSON(w, r, &input)
-	// fmt.Println("==============", input)
 	if err != nil {
 		app.badRequestResponse(w, r, err)
 		return
@@ -72,7 +71,6 @@ func (app *application) updateFollowingStatusHandler(w http.ResponseWriter, r *h
 	if err != nil {
 		switch {
 		case errors.Is(err, data.ErrRecordNotFound):
-			// fmt.Println("++++++++++++++++++")
 			app.notFoundResponse(w, r)
 		default:
 			app.serverErrorResponse(w, r, err)
@@ -141,6 +139,21 @@ func (app *application) ListFolloweesHandler(w http.ResponseWriter, r *http.Requ
 	}
 
 	err = app.writeJSON(w, http.StatusOK, envelope{"followers": followees}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+func (app *application) getAllRequestFriendshipHandler(w http.ResponseWriter, r *http.Request) {
+	user := app.contextGetUser(r)
+
+	followees, err := app.models.Followers.GetPendingRequests(user.ID)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	err = app.writeJSON(w, http.StatusOK, envelope{"requests": followees}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}

@@ -66,7 +66,10 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer UXLWUQCF3WWAN
 curl -H "Content-Type: application/json" -H "Authorization: Bearer G4EHOQPQ5Q5MFETOLLPPCCQSNY" 'localhost:11111/users/posts'
 
 # list all user
-curl -H "Content-Type: application/json" -H "Authorization: Bearer B3UGOA5LOGBXXTBU2DZBZMGTCA" 'localhost:11111/users/list'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer HNILWDEDSEJRBKE42EXM6QCPR4" 'localhost:11111/users/list'
+
+# user profile
+curl -H "Content-Type: application/json" -H "Authorization: Bearer CFJQXKAKGVPT4OUYJRKGDHEO4Q" 'localhost:11111/users/profile/6'
 
 #request friendship
 <<<<<<< HEAD
@@ -128,4 +131,3 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZ
 #Pour lister les membres d'un group
 curl -H "Content-Type: application/json" -H "Authorization: Bearer JGXZ75YH6KXMKSGS3T4X3AYWKA" 'localhost:11111/groups/list/members?group-id=2'
 ```
-

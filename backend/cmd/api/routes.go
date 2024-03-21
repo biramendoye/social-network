@@ -11,6 +11,8 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/users/login", Chain(app.createAuthTokenHandler, app.Method(http.MethodPost)))
 	router.HandleFunc("/users/posts", Chain(app.getUserPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/users/list", Chain(app.listUsersHandlers, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/users/update", Chain(app.updateUserProfileHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/users/profile/", Chain(app.getUserProfileHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
 	// POSTS
 	router.HandleFunc("/posts/create", Chain(app.createPostHandler, app.MustAuth(), app.Method(http.MethodPost)))
@@ -30,6 +32,7 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/followers/list", Chain(app.ListFollowersHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/followers/list/followees", Chain(app.ListFolloweesHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/followers/unfollow", Chain(app.UnFollowHandler, app.MustAuth(), app.Method(http.MethodDelete)))
+	router.HandleFunc("/followers/pending", Chain(app.getAllRequestFriendshipHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
 	// GROUPS
 	router.HandleFunc("/groups/create", Chain(app.CreateGroupHandler, app.MustAuth(), app.Method(http.MethodPost)))
@@ -45,8 +48,8 @@ func (app *application) routes() http.Handler {
 	// NOTIFICATIONS
 	router.HandleFunc("/notifications", Chain(app.getNotificationHandler, app.Method(http.MethodGet)))
 
-	// MESSAGEs
-	router.HandleFunc("/messages", Chain(app.sendMessageHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	// MESSAGES
+	router.HandleFunc("/messages", Chain(app.socketMessageHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/messages/private", Chain(app.getPrivateMessagesHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/messages/group", Chain(app.getGroupMessageHandler, app.MustAuth(), app.Method(http.MethodGet)))
 

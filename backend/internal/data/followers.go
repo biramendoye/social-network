@@ -62,14 +62,21 @@ func (f FollowerModel) SendRequest(initiator, target int64, targetUserProfileSta
 
 // UpdateStatus update the friendship status when the user accept or reject
 func (f FollowerModel) UpdateStatus(initiator, target int64, status string) error {
-	query := `
-		UPDATE followers SET status = ? 
-		WHERE initiator_id = ? AND target_id = ?`
+	var query string
+
+	if status == "accepted" {
+		query = `UPDATE followers 
+			SET status = 'accepted'  
+			WHERE initiator_id = ? AND target_id = ? AND status = 'pending'`
+	} else {
+		query = `DELETE FROM followers 
+			WHERE initiator_id = ? AND target_id = ? AND status = 'pending'`
+	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{status, initiator, target}
+	args := []interface{}{initiator, target}
 
 	result, err := f.DB.ExecContext(ctx, query, args...)
 	if err != nil {
@@ -197,4 +204,69 @@ func (f FollowerModel) UnFollow(initiator, target int64) error {
 
 func ValidateFollower(v *validator.Validator, initiator, target int64) {
 	v.Check(initiator != target, "follower", "cannot follow yourself")
+}
+
+func (f FollowerModel) GetPendingRequests(userID int64) ([]*Follower, error) {
+	query := `
+		SELECT 
+			followers.initiator_id,
+			users.firstname || ' ' || users.lastname AS full_name,
+			users.avatar 
+		FROM followers 
+		JOIN users 
+		ON followers.initiator_id = users.id 
+		WHERE followers.status = 'pending' AND followers.target_id = ?`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	rows, err := f.DB.QueryContext(ctx, query, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	defer rows.Close()
+
+	followers := []*Follower{}
+
+	for rows.Next() {
+		var follower Follower
+
+		err = rows.Scan(&follower.ID, &follower.Name, &follower.Avatar)
+		if err != nil {
+			return nil, err
+		}
+
+		followers = append(followers, &follower)
+	}
+
+	return followers, nil
+}
+
+func (f FollowerModel) IsFollower(initiator, target int64) (bool, error) {
+	query := `
+		SELECT EXISTS(
+			SELECT 
+			1
+			FROM followers 
+			WHERE 
+				followers.status = 'accepted' 
+				AND 
+				followers.initiator_id = ? 
+				AND 
+				followers.target_id = ?
+		)`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	var exists bool
+	args := []interface{}{initiator, target}
+
+	err := f.DB.QueryRowContext(ctx, query, args...).Scan(&exists)
+	if err != nil {
+		return false, err
+	}
+
+	return exists, nil
 }

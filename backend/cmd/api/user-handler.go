@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -141,7 +142,7 @@ func (app *application) createAuthTokenHandler(w http.ResponseWriter, r *http.Re
 
 func (app *application) listUsersHandlers(w http.ResponseWriter, r *http.Request) {
 	user := app.contextGetUser(r)
-	
+
 	users, err := app.models.Users.ListUsers(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -149,6 +150,108 @@ func (app *application) listUsersHandlers(w http.ResponseWriter, r *http.Request
 	}
 
 	err = app.writeJSON(w, http.StatusOK, envelope{"users": users}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+func (app *application) updateUserProfileHandler(w http.ResponseWriter, r *http.Request) {
+	var input struct {
+		ProfileStatus string `json:"profile_status"`
+	}
+
+	err := app.readJSON(w, r, &input)
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+
+	v := validator.New()
+	v.Check(validator.In(strings.TrimSpace(input.ProfileStatus), "public", "private"), "profile", "must be public or private")
+	if !v.Valid() {
+		app.failedValidationResponse(w, r, v.Errors)
+		return
+	}
+
+	user := app.contextGetUser(r)
+	user.ProfileStatus = input.ProfileStatus
+
+	err = app.models.Users.Update(user)
+	if err != nil {
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			app.notFoundResponse(w, r)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+	app.contextSetUser(r, user)
+}
+
+func (app *application) getUserProfileHandler(w http.ResponseWriter, r *http.Request) {
+	userID, err := strconv.Atoi(r.URL.Path[len("/users/profile/"):])
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+
+	user := app.contextGetUser(r)
+
+	userProfile, err := app.models.Users.GetUserByID(userID)
+	if err != nil {
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			app.notFoundResponse(w, r)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+	posts, err := app.models.Posts.GetUserPosts(userProfile.ID)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	followees, err := app.models.Followers.ListFollowers(userProfile.ID)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	followers, err := app.models.Followers.ListFollowingUsers(userProfile.ID)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	exists, err := app.models.Followers.IsFollower(user.ID, userProfile.ID)
+	fmt.Println("\n\n", exists, "\n\n")
+	if err != nil {
+		fmt.Println("\n\n",err,)
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+
+	if userProfile.ProfileStatus == "private" && !exists {
+
+		err = app.writeJSON(w, http.StatusCreated, envelope{"message": "this is an private account, you have to follow first!"}, nil)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+	err = app.writeJSON(w, http.StatusCreated, envelope{
+		"user":      userProfile,
+		"posts":     posts,
+		"followees": followees,
+		"followers": followers,
+	}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}

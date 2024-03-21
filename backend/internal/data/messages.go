@@ -8,10 +8,10 @@ import (
 )
 
 type Message struct {
-	ID            int64     `json:"id"`
+	ID            int       `json:"id"`
 	Body          string    `json:"body"`
-	Sender        int64     `json:"sender"`
-	Receiver      int64     `json:"receiver"`
+	Sender        int       `json:"sender"`
+	Receiver      int       `json:"receiver"`
 	CreatedAt     time.Time `json:"createdat"`
 	SenderName    string    `json:"sender_name"`
 	SenderImage   string    `json:"sender_image"`
