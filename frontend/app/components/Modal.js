@@ -1,19 +1,72 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 function CreateGroupModal({ onClose }) {
  const [groupName, setGroupName] = useState("");
  const [description, setDescription] = useState("");
- const [imageUrl, setImageUrl] = useState("");
+ const [imageFile, setImageFile] = useState(null);
+ const [imagePreviewUrl, setImagePreviewUrl] = useState("");
+ const [isPostButtonDisabled, setIsPostButtonDisabled] = useState(false);
+ const [imageError, setImageError] = useState("");
 
- const handleSubmit = (e) => {
+ let tokend = "";
+
+ useEffect(() => {
+    tokend = localStorage.getItem("token");
+    setIsPostButtonDisabled(!imageFile && !groupName);
+ }, [imageFile, groupName]);
+
+ const handleFileChange = (e) => {
     e.preventDefault();
-   
-    console.log("Group Name:", groupName);
-    console.log("Description:", description);
-    console.log("Image URL:", imageUrl);
- 
-    onClose();
+
+    let file = e.target.files[0];
+    let reader = new FileReader();
+
+    reader.onloadend = () => {
+      setImageFile(file);
+      setImagePreviewUrl(reader.result);
+      if (file.type === "image/jpeg" || file.type === "image/png" || file.type === "image/gif") {
+        setIsPostButtonDisabled(false);
+        setImageError("");
+      } else {
+        setIsPostButtonDisabled(true);
+        setImageError("Only JPEG, PNG, and GIF are allowed.");
+      }
+    };
+
+    reader.readAsDataURL(file);
  };
+
+ const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData();
+    formData.append('title', groupName);
+    formData.append('description', description);
+    if (imageFile) {
+      formData.append('image', imageFile);
+    }
+
+    try {
+      const response = await fetch('http://localhost:11111/groups/create', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Authorization: `Bearer ` + tokend,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+
+      const data = await response.json();
+      console.log(data);
+      onClose();
+    } catch (error) {
+      console.error('Error creating group:', error);
+    }
+ };
+
 
  const styleElement = React.createElement('style', { dangerouslySetInnerHTML: { __html: `
     .modal {
@@ -98,9 +151,9 @@ function CreateGroupModal({ onClose }) {
               <textarea value={description} onChange={(e) => setDescription(e.target.value)} required></textarea>
             </label>
             <label>
-              Image URL:
-              <input type="url" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} required />
-            </label>
+        Image URL:
+        <input type="file" onChange={handleFileChange} required />
+      </label>
         
             <input type="submit" value="Create Group" />
           </form>
