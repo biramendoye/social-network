@@ -267,7 +267,9 @@ FROM (
         WHERE 
             (f.initiator_id = ? OR f.target_id = ?)
             AND 
-            u.id != ?
+            u.id != ? 
+			AND 
+			f.status = 'accepted'
 
     UNION ALL
 

@@ -40,6 +40,11 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 		AuthorName: user.FirstName + user.LastName,
 	}
 
+	if post.Content == "null" {
+		post.Content = ""
+	}
+	fmt.Println("STATUS", post.Status)
+
 	if filename != "" {
 		post.ImageURL = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
 	}

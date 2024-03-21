@@ -225,7 +225,7 @@ func (p PostModel) GetFeedPosts(userID int64) ([]*Post, error) {
 		OR (
 			posts.status = 'followers' 
 			AND 
-			posts.user_id IN (
+			? IN (
 				SELECT 
 					v.user_id 
 					FROM post_visibilities AS v
@@ -237,7 +237,7 @@ func (p PostModel) GetFeedPosts(userID int64) ([]*Post, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{userID, userID}
+	args := []interface{}{userID, userID, userID}
 
 	rows, err := p.DB.QueryContext(ctx, query, args...)
 	if err != nil {
