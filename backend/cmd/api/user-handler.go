@@ -176,7 +176,7 @@ func (app *application) updateUserProfileHandler(w http.ResponseWriter, r *http.
 	user := app.contextGetUser(r)
 	user.ProfileStatus = input.ProfileStatus
 
-	err = app.models.Users.Update(user)
+	err = app.models.Users.UpdateProfile(user)
 	if err != nil {
 		switch {
 		case errors.Is(err, data.ErrRecordNotFound):
