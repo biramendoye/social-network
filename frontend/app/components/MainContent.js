@@ -263,6 +263,12 @@ export default function MainContent() {
                     </a>
                   </li>
                   <li>
+                                <a href="/events" class="d-flex gap-4 active">
+                                    <i class="material-symbols-outlined mat-icon"> workspace_premium </i>
+                                    <span>Event</span>
+                                </a>
+                            </li>
+                  <li>
                     <a href="/group" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon">
                         {" "}

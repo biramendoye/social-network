@@ -1,27 +1,29 @@
 import React, { useState } from 'react';
 import { group } from "jquery";
-
+import { fetchEvents } from "./MainContent.js";
 
 function CreateEventModal({ onClose }) {
  const [eventName, setEventName] = useState("");
  const [description, setDescription] = useState("");
- const [imageUrl, setImageUrl] = useState("");
+//  const [imageUrl, setImageUrl] = useState("");
+const [date, setDate] = useState("");
 
  const handleSubmit = (e) => {
     e.preventDefault();
    
     console.log("event Name:", eventName);
     console.log("Description:", description);
-    console.log("Image URL:", imageUrl);
+    console.log("Date:", date);
+    // console.log("Image URL:", imageUrl);
  
     onClose();
  };
  const createEvent = async (eventData) => {
     const token = localStorage.getItem('token');
-    if (!isUserPartOfGroup()) {
-        setError('You must be part of a group to create an event.');
-        return;
-      }
+    // if (!isUserPartOfGroup()) {
+    //     setError('You must be part of a group to create an event.');
+    //     return;
+    //   }
     try {
       const response = await fetch('http://localhost:11111/events/create', {
         method: 'POST',
@@ -47,9 +49,9 @@ function CreateEventModal({ onClose }) {
       // Handle errors (e.g., show error message to the user)
     }
   };
-  const isUserPartOfGroup = () => {
-    return Boolean(localStorage.getItem(group.id));
-  };
+  // const isUserPartOfGroup = () => {
+  //   return Boolean(localStorage.getItem(group.id));
+  // };
 
  const styleElement = React.createElement('style', { dangerouslySetInnerHTML: { __html: `
     .modal {
@@ -134,11 +136,15 @@ function CreateEventModal({ onClose }) {
               <textarea value={description} onChange={(e) => setDescription(e.target.value)} required></textarea>
             </label>
             <label>
+              Date:
+              <input type="date"value={date} onChange={(e) => setDate(e.target.value)} required></input>
+            </label>
+            {/* <label>
               Image URL:
               <input type="url" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} required />
-            </label>
+            </label> */}
         
-            <input type="submit" value="Create Event" onClick={createEvent}/>
+            <input type="submit" value="Create Event" onClick={fetchEvents}/>
           </form>
         </div>
       </div>

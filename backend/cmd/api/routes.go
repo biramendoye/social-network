@@ -45,6 +45,11 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/groups/list/suggested-group", Chain(app.ListSuggestedGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/list/members", Chain(app.ListMemberGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
+	//EVENTS
+	router.HandleFunc("/events/create", Chain(app.createEventHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/events/list", Chain(app.listEventsHandler, app.MustAuth(), app.Method(http.MethodGet)))
+
+
 	// NOTIFICATIONS
 	router.HandleFunc("/notifications", Chain(app.getNotificationHandler, app.Method(http.MethodGet)))
 
@@ -57,5 +62,5 @@ func (app *application) routes() http.Handler {
 	fileServer := http.FileServer(http.Dir(app.config.imagesFolder))
 	router.Handle("/static/", http.StripPrefix("/static", fileServer))
 
-	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.Authenticate(),app.EnableCORS())
+	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.Authenticate(), app.EnableCORS())
 }

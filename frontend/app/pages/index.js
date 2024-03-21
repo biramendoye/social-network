@@ -8,6 +8,7 @@ import VideoPopup from '@/components/VideoPopup';
 import ScrollToTop from '@/components/ScrollToTop';
 import GoLivePopup2 from '@/components/GoLivePopup2';
 import AllScript from '@/components/AllScript';
+import MainContentEvents from '@/components/MainContentEvents';
 
 export default function Home() {
   const router = useRouter();
@@ -77,6 +78,7 @@ export default function Home() {
       <Header />
       <BottomMenu />
       <MainContent posts={posts} user={user} comments={comments}/>
+      <MainContentEvents/>
       <GoLivePopup />
       <GoLivePopup2 />
       <VideoPopup />

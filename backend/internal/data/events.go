@@ -32,9 +32,11 @@ func (c EventModel) Insert(event *Event) error {
 	defer cancel()
 	return c.DB.QueryRowContext(ctx, query, args...).Scan(&event.ID, &event.CreatedAt)
 }
-func (c EventModel) ListEvent(event_id int) ([]Event, error) {
+
+func (c EventModel) ListEvent() ([]Event, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
+	
 	query := `SELECT 
 				events.id,
 				events.title,
@@ -44,10 +46,10 @@ func (c EventModel) ListEvent(event_id int) ([]Event, error) {
 				users.id,
 				users.firstname || ' ' || users.lastname AS full_name,
 				users.avatar
-			FROM events INNER JOIN users ON events.id=event.id
-			WHERE event_id=?`
+			FROM events INNER JOIN users ON events.id=event.id 
+			ORDER BY events.created_at DESC`
 	var listEvent []Event
-	rows, err := c.DB.QueryContext(ctx, query, event_id)
+	rows, err := c.DB.QueryContext(ctx, query)
 	if err != nil {
 		log.Fatal(err)
 		return []Event{}, err
@@ -76,4 +78,3 @@ func ValidateEvent(v *validator.Validator, event *Event) {
 	v.Check(event.Description != "", "description", "must be provided")
 	v.Check(event.ImageURL != "", "image_url", "must be provided")
 }
-
