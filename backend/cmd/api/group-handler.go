@@ -2,10 +2,12 @@ package main
 
 import (
 	"fmt"
+	"html"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
 	"strconv"
+	"strings"
 )
 
 func (app *application) CreateGroupHandler(w http.ResponseWriter, r *http.Request) {
@@ -33,8 +35,8 @@ func (app *application) CreateGroupHandler(w http.ResponseWriter, r *http.Reques
 	user := app.contextGetUser(r)
 
 	group := &data.Group{
-		Title:       r.PostFormValue("title"),
-		Description: r.PostFormValue("description"),
+		Title:       strings.TrimSpace(html.EscapeString(r.PostFormValue("title"))),
+		Description: strings.TrimSpace(html.EscapeString(r.PostFormValue("description"))),
 		AdminID:     user.ID,
 		AdminName:   user.FirstName + user.LastName,
 		AdminAvatar: user.Avatar,
@@ -54,7 +56,7 @@ func (app *application) CreateGroupHandler(w http.ResponseWriter, r *http.Reques
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-	
+
 	err = app.models.Groups.SendRequest(group.ID, user.ID, "accepted")
 	if err != nil {
 		app.serverErrorResponse(w, r, err)

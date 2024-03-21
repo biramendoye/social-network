@@ -38,6 +38,49 @@ func (p PostModel) Insert(post *Post) error {
 	return p.DB.QueryRowContext(ctx, query, args...).Scan(&post.ID, &post.CreatedAt)
 }
 
+func (p PostModel) InsertPostWithSpecificUsers(post *Post, userIDs []int) error {
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	queryPost := `
+		INSERT INTO posts (content,status,image_url,user_id) 
+		VALUES (?,?,?,?) 
+		RETURNING id, created_at`
+
+	queryVisibilities := `INSERT INTO post_visibilities(user_id, post_id) VALUES (?,?)`
+
+	args := []interface{}{post.Content, post.Status, post.ImageURL, post.AuthorID}
+
+	tx, err := p.DB.BeginTx(ctx, nil)
+	if err != nil {
+		return tx.Rollback()
+	}
+
+	err = tx.QueryRowContext(ctx, queryPost, args...).Scan(&post.ID, &post.CreatedAt)
+	if err != nil {
+		return tx.Rollback()
+	}
+
+	for _, id := range userIDs {
+		result, err := tx.ExecContext(ctx, queryVisibilities, id, post.ID)
+		if err != nil {
+			return tx.Rollback()
+		}
+
+		numRows, err := result.RowsAffected()
+		if err != nil {
+			return tx.Rollback()
+		}
+
+		if numRows == 0 {
+			return tx.Rollback()
+		}
+
+	}
+
+	return tx.Commit()
+}
+
 func (p PostModel) Exist(id int) (bool, error) {
 	query := `SELECT id FROM posts WHERE id = ? `
 
@@ -56,78 +99,10 @@ func (p PostModel) Exist(id int) (bool, error) {
 	return true, nil
 }
 
-func (p PostModel) GetAll(filters Filters) ([]*Post, Metadata, error) {
+// GetUserPosts retrieve all posts created by a specific user
+func (p PostModel) GetUserPosts(userID int64) ([]*Post, error) {
 	query := `
 		SELECT 
-			(SELECT COUNT(*) FROM posts) AS  total_posts,
-			posts.id,
-			posts.content,
-			posts.status,
-			posts.image_url,
-			posts.created_at,
-			posts.user_id,
-			users.firstname || ' ' || users.lastname AS full_name,
-			users.avatar,
-			COUNT(likes.post_id) AS num_likes
-		FROM posts 
-		JOIN users 
-		ON posts.user_id = users.id 
-		LEFT JOIN likes 
-		ON posts.id = likes.post_id 
-		GROUP BY posts.id 
-		ORDER BY posts.id ASC 
-		LIMIT ? OFFSET ?`
-
-	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
-	defer cancel()
-
-	args := []interface{}{filters.limit(), filters.offset()}
-
-	rows, err := p.DB.QueryContext(ctx, query, args...)
-	if err != nil {
-		return nil, Metadata{}, err
-	}
-	defer rows.Close()
-
-	totalRecords := 0
-	posts := []*Post{}
-
-	for rows.Next() {
-		var post Post
-		err := rows.Scan(
-			&totalRecords,
-			&post.ID,
-			&post.Content,
-			&post.Status,
-			&post.ImageURL,
-			&post.CreatedAt,
-			&post.AuthorID,
-			&post.AuthorName,
-			&post.AuthorImage,
-			&post.NumLikes,
-		)
-		if err != nil {
-			return nil, Metadata{}, err
-		}
-
-		posts = append(posts, &post)
-	}
-
-	if err = rows.Err(); err != nil {
-		return nil, Metadata{}, err
-	}
-
-	metadata := calculateMetadata(totalRecords, filters.Page, filters.PageSize)
-
-	return posts, metadata, nil
-}
-
-// func (p PostModel) GetPostByID() {}
-
-func (p PostModel) GetUserPosts(userID int, filters Filters) ([]*Post, Metadata, error) {
-	query := `
-		SELECT 
-			(SELECT COUNT(*) FROM posts WHERE posts.user_id = ?) AS  total_posts,
 			posts.id,
 			posts.content,
 			posts.status,
@@ -139,27 +114,24 @@ func (p PostModel) GetUserPosts(userID int, filters Filters) ([]*Post, Metadata,
 		JOIN users 
 		ON posts.user_id = users.id 
 		WHERE users.id = ? 
-		ORDER BY posts.id ASC 
-		LIMIT ? OFFSET ?`
+		ORDER BY posts.created_at DESC`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{userID, userID, filters.limit(), filters.offset()}
+	args := []interface{}{userID, userID}
 
 	rows, err := p.DB.QueryContext(ctx, query, args...)
 	if err != nil {
-		return nil, Metadata{}, err
+		return nil, err
 	}
 	defer rows.Close()
 
-	totalRecords := 0
 	posts := []*Post{}
 
 	for rows.Next() {
 		var post Post
 		err := rows.Scan(
-			&totalRecords,
 			&post.ID,
 			&post.Content,
 			&post.Status,
@@ -169,19 +141,17 @@ func (p PostModel) GetUserPosts(userID int, filters Filters) ([]*Post, Metadata,
 			&post.AuthorName,
 		)
 		if err != nil {
-			return nil, Metadata{}, err
+			return nil, err
 		}
 
 		posts = append(posts, &post)
 	}
 
 	if err = rows.Err(); err != nil {
-		return nil, Metadata{}, err
+		return nil, err
 	}
 
-	metadata := calculateMetadata(totalRecords, filters.Page, filters.PageSize)
-
-	return posts, metadata, nil
+	return posts, nil
 }
 
 func (p PostModel) Delete(id int) error {
@@ -211,5 +181,99 @@ func (p PostModel) Delete(id int) error {
 }
 
 func ValidatePost(v *validator.Validator, post *Post) {
-	v.Check(post.Content != "", "content", "must be provided")
+	v.Check(post.Content != "" || post.ImageURL != "", "content or post image", "must be provided")
+	v.Check(validator.In(post.Status, "public", "private", "followers"), "status", "invalid post status")
+}
+
+// GetFeedPosts is a combination of all public posts, posts that are not public created by the specified user
+// , private posts created by user you follow  and posts allowed
+func (p PostModel) GetFeedPosts(userID int64) ([]*Post, error) {
+	query := `
+		SELECT 
+		posts.id,
+		posts.content,
+		posts.status,
+		posts.image_url,
+		posts.created_at,
+		posts.user_id,
+		users.firstname || ' ' || users.lastname AS full_name,
+		users.avatar,
+		COUNT(likes.post_id) AS num_likes 
+		FROM posts 
+		JOIN users ON posts.user_id = users.id 
+		LEFT JOIN likes ON posts.id = likes.post_id 
+		WHERE 
+		posts.status = 'public' 
+		OR (
+			posts.user_id = ? 
+			AND 
+			posts.status != 'public'
+		) 
+		OR (
+			posts.status = 'private' 
+			AND 
+			posts.user_id IN (
+				SELECT 
+				followers.target_id 
+				FROM followers 
+				WHERE 
+				followers.status = 'accepted' 
+				AND 
+				followers.initiator_id = ?
+			)
+		)
+		OR (
+			posts.status = 'followers' 
+			AND 
+			? IN (
+				SELECT 
+					v.user_id 
+					FROM post_visibilities AS v
+			)
+		) 
+		GROUP BY posts.id 
+		ORDER BY posts.created_at DESC`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	args := []interface{}{userID, userID, userID}
+
+	rows, err := p.DB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	posts := []*Post{}
+	totalPosts := 0
+
+	for rows.Next() {
+		var post Post
+		err := rows.Scan(
+			&post.ID,
+			&post.Content,
+			&post.Status,
+			&post.ImageURL,
+			&post.CreatedAt,
+			&post.AuthorID,
+			&post.AuthorName,
+			&post.AuthorImage,
+			&post.NumLikes,
+		)
+		if err != nil {
+			return nil, err
+		}
+
+		totalPosts++
+		posts = append(posts, &post)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+
+	// metadata := calculateMetadata(totalPosts, filters.Page, filters.PageSize)
+
+	return posts, nil
 }

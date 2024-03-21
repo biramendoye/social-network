@@ -33,7 +33,7 @@ func SaveImage(filename, folder string, file multipart.File) error {
 	return nil
 }
 
-func RenameImage(fileHeader *multipart.FileHeader) (string, error) {
+func GenerateImageName(fileHeader *multipart.FileHeader) (string, error) {
 	uniqueID, err := uuid.NewV7()
 	if err != nil {
 		return "", err
@@ -59,7 +59,12 @@ func ProcessImage(file multipart.File, fileHeader *multipart.FileHeader, folder 
 
 	file.Seek(0, io.SeekStart)
 
-	filename, err := RenameImage(fileHeader)
+	filename, err := GenerateImageName(fileHeader)
+	if err != nil {
+		return "", err
+	}
+
+	err = os.MkdirAll(folder, os.ModePerm)
 	if err != nil {
 		return "", err
 	}

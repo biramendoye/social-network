@@ -9,6 +9,7 @@ import (
 
 func (app *application) LikePostHandler(w http.ResponseWriter, r *http.Request) {
 	post_id, err := strconv.Atoi(r.URL.Query().Get("post-id"))
+
 	if err != nil {
 		app.badRequestResponse(w, r, err)
 		return

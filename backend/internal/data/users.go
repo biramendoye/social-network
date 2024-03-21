@@ -22,6 +22,8 @@ type User struct {
 	ProfileStatus string    `json:"status"`
 	OnlineStatus  int       `json:"isonline"`
 	CreatedAt     time.Time `json:"createdat"`
+	// Relationship will help us to know the relationship between two users
+	Relationship string `json:"relationship"`
 }
 
 var AnonymousUser = &User{}
@@ -34,6 +36,7 @@ type UserModel struct {
 	DB *sql.DB
 }
 
+// Insert creates a new user row into the database
 func (u UserModel) Insert(user *User) error {
 	pwdHash, err := HashPassword(user.Password)
 	if err != nil {
@@ -73,6 +76,7 @@ func (u UserModel) Insert(user *User) error {
 	return nil
 }
 
+// GetUserByEmail find a user with a corresponding email
 func (u UserModel) GetUserByEmail(email string) (*User, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
@@ -123,6 +127,7 @@ func (u UserModel) GetUserByEmail(email string) (*User, error) {
 	return &user, nil
 }
 
+// GetUserByID find a user identified with a specific ID
 func (u UserModel) GetUserByID(id int) (*User, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
@@ -130,7 +135,7 @@ func (u UserModel) GetUserByID(id int) (*User, error) {
 	var user User
 
 	query := `
-	SELECT 
+	SELECT
 		id,
 		email,
 		password_hash,
@@ -142,8 +147,8 @@ func (u UserModel) GetUserByID(id int) (*User, error) {
 		bio,
 		profile_status,
 		isonline,
-		created_at 
-	FROM users 
+		created_at
+	FROM users
 	WHERE id = ?`
 
 	err := u.DB.QueryRowContext(ctx, query, id).Scan(
@@ -228,27 +233,74 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 	return &user, nil
 }
 
-func (u UserModel) ListUsers() ([]*User, error) {
+// ListUsers gets all users categorized with their relation with a user identified by userID
+func (u UserModel) ListUsers(userID int64) ([]*User, error) {
 	query := `
-		SELECT 
-			id,
-			email,
-			firstname,
-			lastname,
-			date_of_birth,
-			avatar,
-			nickname,
-			bio,
-			profile_status,
-			isonline,
-			created_at 
-		FROM users 
-		ORDER BY firstname, lastname`
+	SELECT distinct 
+	relationship,
+    id,
+	email,
+	firstname,
+	lastname,
+	date_of_birth,
+	avatar,
+	nickname,
+	bio,
+	profile_status,
+	isonline  
+FROM (
+    SELECT DISTINCT 
+		IIF(f.initiator_id = ?, 'following', 'is following' ) AS relationship,
+        u.id,
+        u.email,
+        u.firstname,
+        u.lastname,
+        u.date_of_birth,
+        u.avatar,
+        u.nickname,
+        u.bio,
+        u.profile_status,
+        u.isonline 
+        FROM users AS u 
+        JOIN followers AS f 
+        ON f.initiator_id = u.id OR f.target_id = u.id
+        WHERE 
+            (f.initiator_id = ? OR f.target_id = ?)
+            AND 
+            u.id != ? 
+			AND 
+			f.status = 'accepted'
+
+    UNION ALL
+
+    SELECT DISTINCT 
+		'follow' AS relationship,
+        u.id,
+        u.email,
+        u.firstname,
+        u.lastname,
+        u.date_of_birth,
+        u.avatar,
+        u.nickname,
+        u.bio,
+        u.profile_status,
+        u.isonline 
+        FROM users AS u 
+    WHERE u.id NOT IN(
+        SELECT u.id 
+        FROM users AS u
+        JOIN followers AS f 
+        ON f.initiator_id = u.id OR f.target_id = u.id 
+		WHERE f.initiator_id IS NULL AND f.target_id IS NULL
+    )
+    AND u.id != ?
+) AS results
+ORDER BY firstname,lastname`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{}
+	args := []interface{}{userID, userID, userID, userID, userID, userID, userID}
 
 	rows, err := u.DB.QueryContext(ctx, query, args...)
 	if err != nil {
@@ -258,9 +310,12 @@ func (u UserModel) ListUsers() ([]*User, error) {
 
 	users := []*User{}
 
+	uniqueVal := map[int64]struct{}{}
+
 	for rows.Next() {
 		var user User
 		err := rows.Scan(
+			&user.Relationship,
 			&user.ID,
 			&user.Email,
 			&user.FirstName,
@@ -271,13 +326,17 @@ func (u UserModel) ListUsers() ([]*User, error) {
 			&user.Bio,
 			&user.ProfileStatus,
 			&user.OnlineStatus,
-			&user.CreatedAt,
 		)
 		if err != nil {
 			return nil, err
 		}
 
-		users = append(users, &user)
+		if _, ok := uniqueVal[user.ID]; !ok {
+			users = append(users, &user)
+
+			uniqueVal[user.ID] = struct{}{}
+		}
+
 	}
 
 	if err = rows.Err(); err != nil {
@@ -305,4 +364,35 @@ func ValidateUser(v *validator.Validator, user *User) {
 		v.Check(len(user.Password) >= 8, "password", "must be at least 8 bytes long")
 		v.Check(len(user.Password) <= 72, "password", "must not be more than 72 bytes long")
 	}
+}
+
+// UpdateProfile updates the status of the profile
+func (u UserModel) UpdateProfile(user *User) error {
+	query := `
+	UPDATE users SET profile_status = ? 
+	WHERE id = ?`
+
+	args := []interface{}{
+		user.ProfileStatus,
+		user.ID,
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	result, err := u.DB.ExecContext(ctx, query, args...)
+	if err != nil {
+		return err
+	}
+
+	numRows, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if numRows == 0 {
+		return ErrRecordNotFound
+	}
+
+	return nil
 }

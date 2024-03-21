@@ -34,11 +34,16 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 	user := app.contextGetUser(r)
 
 	post := &data.Post{
-		Status:     r.PostFormValue("status"),
+		Status:     strings.ToLower(strings.TrimSpace(r.PostFormValue("status"))),
 		Content:    strings.TrimSpace(html.EscapeString(r.PostFormValue("content"))),
 		AuthorID:   user.ID,
 		AuthorName: user.FirstName + user.LastName,
 	}
+
+	if post.Content == "null" {
+		post.Content = ""
+	}
+	fmt.Println("STATUS", post.Status)
 
 	if filename != "" {
 		post.ImageURL = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
@@ -49,10 +54,25 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	err = app.models.Posts.Insert(post)
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
-		return
+	if post.Status == "followers" {
+		followerIDs, err := app.cleanIDs(strings.TrimSpace(r.PostFormValue("followers")))
+		if err != nil {
+			v.AddError("specific user IDs", err.Error())
+			app.failedValidationResponse(w, r, v.Errors)
+			return
+		}
+
+		err = app.models.Posts.InsertPostWithSpecificUsers(post, followerIDs)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
+	} else {
+		err = app.models.Posts.Insert(post)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
 	}
 
 	err = app.writeJSON(w, http.StatusCreated, envelope{"post": post}, nil)
@@ -62,56 +82,30 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 }
 
 func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request) {
-	inputFilters := data.Filters{}
+	user := app.contextGetUser(r)
 
-	v := validator.New()
-
-	qs := r.URL.Query()
-
-	inputFilters.Page = app.readInt(qs, "page", 1, v)
-	inputFilters.PageSize = app.readInt(qs, "page_size", 10, v)
-
-	if data.ValidateFilters(v, inputFilters); !v.Valid() {
-		app.failedValidationResponse(w, r, v.Errors)
-		return
-	}
-
-	posts, metadata, err := app.models.Posts.GetAll(inputFilters)
+	posts, err := app.models.Posts.GetFeedPosts(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"user": app.contextGetUser(r), "posts": posts, "metadata": metadata}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "user": user}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
 }
 
 func (app *application) getUserPostsHandler(w http.ResponseWriter, r *http.Request) {
-	inputFilters := data.Filters{}
-
-	v := validator.New()
-
-	qs := r.URL.Query()
-
-	inputFilters.Page = app.readInt(qs, "page", 1, v)
-	inputFilters.PageSize = app.readInt(qs, "page_size", 10, v)
-
-	if data.ValidateFilters(v, inputFilters); !v.Valid() {
-		app.failedValidationResponse(w, r, v.Errors)
-		return
-	}
-
 	user := app.contextGetUser(r)
 
-	posts, metadata, err := app.models.Posts.GetUserPosts(int(user.ID), inputFilters)
+	posts, err := app.models.Posts.GetUserPosts(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "metadata": metadata}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"posts": posts, "user": user}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
