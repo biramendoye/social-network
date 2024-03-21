@@ -305,7 +305,6 @@ func (g GroupModel) GetGroupInfo(group_id int) (*Group, error) {
 	}
 	return &group, nil
 }
-
 func (g GroupModel) GetMember(group_id, user_id int) (*Member, error) {
 	query := `SELECT group_id, user_id, status from members 
 			  WHERE user_id = ? AND group_id= ?`
@@ -325,6 +324,42 @@ func (g GroupModel) GetMember(group_id, user_id int) (*Member, error) {
 		}
 	}
 	return &member, nil
+}
+
+// Pour recuperer les membres d'un groupe donné
+func (g GroupModel) GetMembersInfo(group_id int, status string) ([]User, error) {
+	query := `SELECT 
+				users.id,
+				users.firstname,
+				users.lastname,
+				users.avatar
+			FROM users INNER JOIN members 
+			ON users.id = members.user_id
+			WHERE status = ? AND group_id= ?`
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	rows, err := g.DB.QueryContext(ctx, query, status, group_id)
+	if err != nil {
+		return []User{}, err
+	}
+	users := []User{}
+	for rows.Next() {
+		var user User
+		err := rows.Scan(
+			&user.ID,
+			&user.FirstName,
+			&user.LastName,
+			&user.Avatar,
+		)
+		if err != nil {
+			return []User{}, err
+		}
+
+		users = append(users, user)
+	}
+
+	return users, nil
 }
 
 func ValidateGroup(v *validator.Validator, group *Group) {

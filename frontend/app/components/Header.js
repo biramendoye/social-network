@@ -16,39 +16,43 @@ export default function Header() {
 
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState({});
-
+  let ero=""
  
   useEffect(() => {
     const token = localStorage.getItem("token");
-    if (token) {
-      setIsAuthenticated(true);
-    } else {
+
+    if (!setIsAuthenticated) {
       router.push("/signin");
     }
 
-    const userposts = fetch("http://localhost:11111/posts/list", {
-      method: "GET", // or 'POST'
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
-      },
-    });
+    
       
     const fetchData = async () => {
-      Promise.all([userposts])
-        .then((responses) =>
-          Promise.all(responses.map((response) => response.json()))
-        )
-        .then(([data1]) => {
-          setUser(data1.user)
-        })
-        .catch((error) => {
-         
-          console.error(error);
+      try {
+        const response = await fetch("http://localhost:11111/posts/list", {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ` + token,
+          },
+          
         });
+
+        const data = await response.json();
+        if (response.ok) {
+          setIsAuthenticated(true);
+          setUser(data.user)
+        } else {
+          setIsAuthenticated(false);
+          console.log("Data.error:",data.error)
+        }
+      } catch (err) {
+        localStorage.removeItem("token");
+        router.push("/signin");
+      }
+  
     };
     fetchData();
-  }, []);
+  }, [setIsAuthenticated]);
 
   if (!isAuthenticated) {
     return null;
@@ -444,7 +448,7 @@ export default function Header() {
                     </div>
                     <div className="view-profile my-2">
                       <a
-                        href="./profilpost"
+                        href="/profilpost"
                         className="mdtxt w-100 text-center py-2"
                       >
                         View profile

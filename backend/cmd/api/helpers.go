@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/image"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -147,3 +148,20 @@ func (app *application) saveMessage(body string, receiver int, senderID int, mes
 // 	})
 // 	return jsonData
 // }
+
+func (app *application) cleanIDs(str string) ([]int, error) {
+	followerIDs := strings.Split(str[1:len(str)-1], ",")
+
+	var output []int 
+
+	for _, id := range followerIDs{
+		n, err := strconv.Atoi(id)
+		if err != nil{
+			return nil, err 
+		}
+
+		output = append(output, n)
+	}
+
+	return output, nil
+}
