@@ -1,9 +1,26 @@
 import React, { useState, useEffect } from 'react';
+import CustomAlert from './CustomAlert';
+
 
 export default function MainContentFriendRequest() {
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalMessage, setModalMessage] = useState('');
   const [requests, setRequests] = useState([]);
   const [error, setError] = useState(null);
+
+
+  const handleOpenModal = (message) => {
+    console.log("Opening modal with message:", message);
+    setModalMessage(message);
+    setIsModalOpen(true);
+  };
+
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
+
   const defaultImage =
     "https://as1.ftcdn.net/v2/jpg/06/93/76/84/1000_F_693768458_NHS6zs08cwjCeQnQEnBiMkdecPaXnbnh.jpg";
   
@@ -51,15 +68,15 @@ export default function MainContentFriendRequest() {
       if (!response.ok) {
         const error = await response.json()
         console.log("==========", error)
-        alert('il y a un probléme avec l\'acceptation')
+        handleOpenModal('il y a un probléme avec l\'acceptation')
       } else {
-        alert('probléme avec l\'acceptation résolu')
+        handleOpenModal('probléme avec l\'acceptation résolu')
         setRequests(requests.filter(request => request.id !== id)); // Supprimer la demande d'abonnement acceptée de la liste
       }
 
     } catch (error) {
       console.error('Failed to accept the request:', error);
-      alert('Failed to accept the request. Please try again later.');
+      handleOpenModal('Failed to accept the request. Please try again later.');
     }
   };
 
@@ -81,15 +98,15 @@ export default function MainContentFriendRequest() {
       if (!response.ok) {
         const error = await response.json()
         console.log("==========", error)
-        alert('il y a un probléme avec le refus')
+        handleOpenModal('il y a un probléme avec le refus')
       } else {
-        alert('probléme avec le refus résolu')
+        handleOpenModal('probléme avec le refus résolu')
         setRequests(requests.filter(request => request.id !== id)); // Supprimer la demande d'abonnement refusée de la liste
       }
 
     } catch (error) {
       console.error('Failed to reject the request:', error);
-      alert('Failed to reject the request. Please try again later.');
+      handleOpenModal('Failed to reject the request. Please try again later.');
     }
   };
 
