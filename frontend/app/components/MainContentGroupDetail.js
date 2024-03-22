@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import AddIcon from "../assets/images/add.png";
 
 export default function MainContentGroupDetail({id}) {
   const router = useRouter();
@@ -91,6 +92,8 @@ export default function MainContentGroupDetail({id}) {
     async function joinGroup() {
       const token = localStorage.getItem("token");
         try {
+
+
           const response = await fetch(`http://localhost:11111/groups/response/user?group-id=${id}&status=${status}`, {
             method: "GET",
             headers: {
@@ -99,6 +102,7 @@ export default function MainContentGroupDetail({id}) {
             },
           });
           if (response.ok){
+            console.log("UserResponse", re)
             setStatus(status)
           }else{
             if (response.status === 401){
@@ -127,6 +131,7 @@ export default function MainContentGroupDetail({id}) {
             },
           });
           if (response.ok){
+
             setStatus("join-sended")
           }else{
             if (response.status === 401){
@@ -158,6 +163,7 @@ export default function MainContentGroupDetail({id}) {
           },
         });
         if (response.ok){
+
           let datagroup = await response.json()
           setStatus(datagroup.status)
           setGroupDetail({...datagroup.group_infos})
@@ -180,6 +186,7 @@ export default function MainContentGroupDetail({id}) {
             setSuggestedMembers([...suggestedMembers])
           }
           if (Array.isArray(datagroup.group_member)){
+            console.log("Alim",datagroup.group_member);
             setMembers([...datagroup.group_member]);
           }
         }else{
@@ -251,6 +258,33 @@ export default function MainContentGroupDetail({id}) {
                       </i>
                       <span>New Group</span>
                     </a>
+                  </li>
+                  <li>
+
+                  <button>
+                  <ul className="d-flex justify-content-between flex-wrap mt-3 gap-3">
+                    <li
+                      className="d-flex align-items-center gap-2"
+                      data-bs-toggle="modal"
+                      data-bs-target="#activityMod"
+                    >
+                      <Image
+                        src={AddIcon}
+                        className="max-un"
+                        width={35}
+                        height={35}
+                        alt="icon"
+                        style={{
+                          filter: "invert(1)",
+                          maxHeight: "500px",
+                          objectFit: "cover",
+                        }}
+                      />
+
+                      <span>Create Post</span>
+                    </li>
+                  </ul>
+                </button>
                   </li>
                 </ul>
               </div>
