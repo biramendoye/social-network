@@ -65,7 +65,7 @@ func (app *application) socketMessageHandler(w http.ResponseWriter, r *http.Requ
 			Message    string `json:"message"`
 			ReceiverID int    `json:"receiver_id"`
 			GroupID    int    `json:"group_id"`
-			IsTyping   bool   `json:"istyping"`
+			Entity     string `json:"entity"`
 		}
 
 		// checking error *************

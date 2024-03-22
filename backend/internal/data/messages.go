@@ -159,12 +159,15 @@ func (m MessageModel) GetChatList(userID int64) ([]*User, error) {
 	defer cancel()
 
 	query := `
-		SELECT id, name, last_message_time
+		SELECT 
+			combined_result.id,
+			combined_result.name,
+			private_messages.body   
 		FROM (
 			SELECT 
 				u.id,
 				u.nickname AS name,
-				MAX(m.created_at) AS last_message_time
+				MAX(m.created_at) AS last_message_time 
 			FROM users AS u
 			JOIN private_messages m ON u.id = m.sender OR u.id = m.receiver 
 			WHERE 
@@ -175,17 +178,19 @@ func (m MessageModel) GetChatList(userID int64) ([]*User, error) {
 	
 			SELECT 
 				g.id,
-				g.name, 
-				MAX(gm.created_at) AS last_message_time
-			FROM groups g 
+				g.title AS name, 
+				MAX(gm.created_at) AS last_message_time 
+			FROM groups AS g 
 			JOIN group_messages gm ON g.id = gm.group_id
 			WHERE 
-				gm.sender_id = ?
-			GROUP BY g.id, g.name
-		) combined_result
-		ORDER BY last_message_time DESC;`
+				gm.sender = ?
+			GROUP BY g.id, g.title
+		) combined_result  
+		LEFT JOIN private_messages ON private_messages.created_at = combined_result.last_message_time 
+		WHERE combined_result.id != ? 
+		ORDER BY combined_result.last_message_time DESC;`
 
-	args := []interface{}{userID, userID, userID}
+	args := []interface{}{userID, userID, userID, userID}
 	rows, err := m.DB.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, err
@@ -195,7 +200,7 @@ func (m MessageModel) GetChatList(userID int64) ([]*User, error) {
 
 	for rows.Next() {
 		var user User
-		err = rows.Scan(&user.ID, user.Nickname, user.CreatedAt)
+		err = rows.Scan(&user.ID, &user.Nickname, &user.Bio)
 		if err != nil {
 			return nil, err
 		}

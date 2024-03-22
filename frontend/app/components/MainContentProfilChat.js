@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import emojiData from 'emojilib'
 import "@/styles/Home.module.css"
+import { useEffect } from 'react';
 
 export default function MainContentPorfilChat() {
   const [showEmoji, setShowEmoji] = useState(true);
@@ -8,6 +9,7 @@ export default function MainContentPorfilChat() {
   const [inputText, setInputText] = useState('');
   const [thumbnail, setThumbnail] = useState(null);
   const [file, setFile] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
 
 
@@ -50,6 +52,76 @@ export default function MainContentPorfilChat() {
     }
   };
 
+   
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    // if (!setIsAuthenticated) {
+    //   router.push("/signin");
+    // }
+ 
+    const fetchData = async () => {
+      try {
+        const response = await fetch("http://localhost:11111/chat/list", {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ` + token,
+          },
+          
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          console.log(data);
+        } else {
+         
+        }
+      } catch (err) {
+       
+        router.push("/signin");
+      }
+  
+    };
+    fetchData();
+  }, []);
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    // if (!setIsAuthenticated) {
+    //   router.push("/signin");
+    // }
+ 
+    const fetchData = async () => {
+      try {
+        const response = await fetch("http://localhost:11111/chat/private/6", {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ` + token,
+          },
+          
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          console.log(data);
+        } else {
+         
+        }
+      } catch (err) {
+       
+        router.push("/signin");
+      }
+  
+    };
+    fetchData();
+  }, []);
+
+  /*
+  const websocket = new WebSocket("ws://localhost:11111/chat/ws?token=AIT2DI6U2DWRTKUTLQM2Y7LSHQ");
+websocket.onmessage = function(evt) {console.log('RESPONSE: ' + evt.data);};
+function onmessage(evt)
+
+websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"entity":"private"}))  */
 
 
   return (
