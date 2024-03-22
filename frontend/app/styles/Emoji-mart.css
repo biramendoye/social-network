@@ -1,0 +1,26 @@
+.emoji-picker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+ }
+ .selected-emoji {
+    font-size: 36px;
+    font-family: sans-serif;
+    background-color: #f2f2f2; 
+    padding: 16px;
+    border-radius: 50%;
+    margin: 1rem 0;
+ }
+ .emoji-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background-color: #f2f2f2;
+    padding: 16px;
+ }
+ .emoji-item {
+    font-size: 24px;
+    font-family: sans-serif;
+    padding: 8px;
+    cursor: pointer;
+ }
