@@ -54,10 +54,9 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/chat/group/", Chain(app.getGroupMessageHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/chat/list", Chain(app.getChatList, app.MustAuth(), app.Method(http.MethodGet)))
 
-
 	// STATIC FILES
 	fileServer := http.FileServer(http.Dir(app.config.imagesFolder))
 	router.Handle("/static/", http.StripPrefix("/static", fileServer))
 
-	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.Authenticate(),app.EnableCORS())
+	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.Authenticate(), app.EnableCORS())
 }
