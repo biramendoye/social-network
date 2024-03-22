@@ -67,6 +67,8 @@ export default function GoLivePopup2() {
       formData.append("image", image);
     }
     if (status === "specificfriends") {
+      console.log("SELECT",selectedFollowers)
+
       formData.append("selectedFollowers", JSON.stringify(selectedFollowers));
     }
     console.log('formdata:', formData);

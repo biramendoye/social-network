@@ -1,15 +1,14 @@
 import { useRouter } from "next/router";
 import React, { useState, useEffect } from "react";
 
-export default function GoLivePopup3() {
+
+
+export default function GoLivePopup3({ id }) {
+  const [members, setMembers] = useState([]);
   const [content, setContent] = useState(null);
   const [image, setImage] = useState(null);
-  const [status, setStatus] = useState("public");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-  const [followers, setFollowers] = useState([]);
-  const [selectedFollowers, setSelectedFollowers] = useState([]);
-  const [followerCheckboxes, setFollowerCheckboxes] = useState([]);
   const [imagePreviewUrl, setImagePreviewUrl] = useState("");
   const [isPostButtonDisabled, setIsPostButtonDisabled] = useState(false);
   const [imageError, setImageError] = useState("");
@@ -57,11 +56,11 @@ export default function GoLivePopup3() {
     setError("");
 
     const formData = new FormData();
-        
-            formData.append("content", content);
-          
-     
-  
+
+    formData.append("content", content);
+
+
+
     formData.append("status", status);
     if (image) {
       formData.append("image", image);
@@ -98,61 +97,52 @@ export default function GoLivePopup3() {
     setIsLoading(false);
   };
 
-  useEffect(() => {
 
+
+
+  async function fetchGroups(idgroupe) {
     const token = localStorage.getItem("token");
+    console.log("token:", token)
+    let url = window.location.href
+    try {
+      var id = url.match(/\d+$/)[0];
+      const response = await fetch(`http://localhost:11111/groups/list/members?group-id=${id}&status=accepted`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+      });
+      if (response.ok) {
 
-    const userfollowers = fetch("http://localhost:11111/followers/list/followees", {
-      method: "GET", // or 'POST'
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
-      },
-    });
-
-
-    const fetchData = async () => {
-      Promise.all([userfollowers])
-        .then((responses) =>
-          Promise.all(responses.map((response) => response.json()))
-        )
-        .then(([data1]) => {
-          // Process the data from both requests
-
-          setFollowers(data1.followers)
+        let datagroup = await response.json()
+   
 
 
-          console.log("DONNEEE: ", data1);
+        if (Array.isArray(datagroup.group_member)) {
+          console.log("Alim", datagroup.group_member);
+          setMembers([...datagroup.group_member]);
+        }
+      } else {
+        if (response.status === 401) {
+          router.push("/signin");
+        } else {
+          const error = await response.json()
+          setError(error)
+        }
 
-        })
-        .catch((error) => {
-          // Handle any errors
-          console.error(error);
-        });
-    };
-    fetchData();
-  }, []);
+      }
+    } catch (error) {
+      console.log(error)
+      setError("error when loading data")
+    }
+  }
+
+
 
   useEffect(() => {
-    setFollowerCheckboxes(
-      followers.map((follower) => ({ id: follower.id, checked: false }))
-    );
-    console.log("followerCheckboxes:", followerCheckboxes);
-  }, [followers]);
-
-  const handleCheckboxChange = (id) => {
-    setFollowerCheckboxes(
-      followerCheckboxes.map((checkbox) =>
-        checkbox.id === id ? { ...checkbox, checked: !checkbox.checked } : checkbox
-      )
-    );
-
-    setSelectedFollowers((prevSelectedFollowers) =>
-      prevSelectedFollowers.includes(id)
-        ? prevSelectedFollowers.filter((followerId) => followerId !== id)
-        : [...prevSelectedFollowers, id]
-    );
-  };
+    fetchGroups(id);
+  }, []);
 
   return (
     <>
@@ -202,7 +192,7 @@ export default function GoLivePopup3() {
                         <div className="file-upload">
                           <label>Upload attachment</label>
                           <label className="file mt-1">
-                            <input type="file" onChange={handleImageChange}/>
+                            <input type="file" onChange={handleImageChange} />
                             <span className="file-custom pt-8 pb-8 d-grid text-center">
                               <i className="material-symbols-outlined mat-icon">
                                 perm_media
@@ -217,13 +207,7 @@ export default function GoLivePopup3() {
                         </div>
                       </div>
                       <div className="footer-area d-flex justify-content-between pt-5">
-                        <div className="left-area">
-                          <select value={status} onChange={handleStatusChange}>
-                            <option value="specificfriends">Specific friends</option>
-
-                          </select>
-
-                        </div>
+                     
                         <div className="btn-area d-flex justify-content-end gap-2">
                           <button
                             type="button"
@@ -240,26 +224,12 @@ export default function GoLivePopup3() {
                           >
                             {isLoading ? "Posting..." : "Post"}
                           </button>
-                          
+
                         </div>
 
                       </div>
                       {imageError && <div className="error">{imageError}</div>}
-                      {status === "specificfriends" && (
-                        <div>
-                          {followers.map((follower, index) => (
-                            <div key={follower.id} style={{ display: 'flex' }}>
-                              <input
-                                type="checkbox"
-                                id={`follower-${follower.id}`}
-                                checked={followerCheckboxes[index]?.checked || false}
-                                onChange={() => handleCheckboxChange(follower.id)}
-                              />
-                              <label htmlFor={`follower-${follower.id}`}>{follower.name}</label>
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                  
                     </form>
                     {error && <div className="error">{error}</div>}
                   </div>
