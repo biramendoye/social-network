@@ -15,7 +15,7 @@ export default function MainContentProfilPost({
   const [token, setToken] = useState(localStorage.getItem("token"));
   const [selectedPostId, setSelectedPostId] = useState(null); // État pour suivre la publication sélectionnée
   const [file, setFile] = useState(null);
-
+  const [profile_status, setProfile_status] = useState(null);
 
   const handleButtonClick = () => {
     setShowForm(true);
@@ -25,7 +25,28 @@ export default function MainContentProfilPost({
     setShowForm(false);
   };
 
-  const handleValidate = () => {
+  const handleValidate = async () => {
+    const requestBody = { profile_status: profile_status };
+  
+    try {
+      const response = await fetch("http://localhost:11111/users/update", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(requestBody),
+      });
+  
+      if (response.ok) {
+        console.log("comme:", profile_status);
+      } else {
+        console.log("ERROR");
+      }
+    } catch (error) {
+      console.error("Une erreur s'est produite lors de la mise à jour du profil :", error);
+    }
+  
     setShowForm(false);
   };
 
@@ -95,6 +116,7 @@ export default function MainContentProfilPost({
     }
   
   };
+
 
   const handleCommentsClick = (postId) => {
     setSelectedPostId(postId);
@@ -260,18 +282,35 @@ export default function MainContentProfilPost({
 
                   {showForm && (
                     <div className="overlay">
-                      <div className="form-container">
-                        <select>
-                          <option value="option1">public</option>
-                          <option value="option2">private</option>
+                    <div className="form-container p-4 bg-light bg-opacity-75 rounded shadow">
+                      <div className="mb-3 mt-2">
+                       
+                        <select
+                          id="profile-status"
+                          value={profile_status}
+                          onChange={(e) => setProfile_status(e.target.value)}
+                          className="form-select form-select-sm mt-1 bg-light bg-opacity-75"
+                        >
+                          <option value="public">Public</option>
+                          <option value="private">Private</option>
                         </select>
-
-                        <div className="button-container">
-                          <button onClick={handleValidate}>Validate</button>
-                          <button onClick={handleCancel}>Cancel</button>
-                        </div>
+                      </div>
+                      <div className="button-container d-flex justify-content-center gap-2">
+                        <button
+                          onClick={handleValidate}
+                          className="btn btn-primary btn-sm"
+                        >
+                          Validate
+                        </button>
+                        <button
+                          onClick={handleCancel}
+                          className="btn btn-outline-secondary btn-sm"
+                        >
+                          Cancel
+                        </button>
                       </div>
                     </div>
+                  </div>
                   )}
                 </div>
                 <div className="sidebar-area mt-5">

@@ -76,5 +76,5 @@ func (c CommentModel) GetPostComments(idPost int) ([]Comment, error) {
 	return listComment, nil
 }
 func ValidateComment(v *validator.Validator, comment *Comment) {
-	v.Check(comment.Content != "", "content", "must be provided")
+	v.Check(comment.Content != "" || comment.ImageURL != "", "content or comment image", "must be provided")
 }

@@ -58,7 +58,7 @@ func main() {
 			FirstName:   "Mouhamed",
 			LastName:    "NGOM",
 			DateOfBirth: "1979-11-14",
-			Avatar:      "",
+			Avatar:      "./cmd/cli/img/users/mohngom.jpeg",
 			Nickname:    "mohngom",
 			Bio:         "",
 		},
@@ -80,7 +80,7 @@ func main() {
 			FirstName:   "Abel",
 			LastName:    "SDAKODO",
 			DateOfBirth: "1999-11-14",
-			Avatar:      "",
+			Avatar:      "./cmd/cli/img/users/sdakodo.jpeg",
 			Nickname:    "sdakodo",
 			Bio:         "",
 		},
@@ -153,6 +153,7 @@ func main() {
 		2: {3},
 		3: {2, 1},
 		6: {1, 2, 3},
+		4: {1, 3},
 	}
 
 	groups := map[int]Group{
@@ -166,7 +167,7 @@ func main() {
 			Description:     "A group for IT enthusiasts to share knowledge and discuss latest tech trends.",
 			ImageCouverture: "./cmd/cli/img/groups/it.jpeg",
 		},
-		3: {
+		6: {
 			Title:           "Panafricanism Tribune",
 			Description:     "A forum for discussing the ideals and struggles of Pan-Africanism, inspired by the Fifth Pan-African Congress held in Manchester in 1945. This group aims to foster dialogue on the future of Africa, the importance of unity among African diaspora, and the fight against imperialism and neocolonialism.",
 			ImageCouverture: "./cmd/cli/img/groups/pan.jpeg",
@@ -316,7 +317,7 @@ func Follow(followerID int, token string) {
 	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/followers/follow",
 		"-H", "Content-Type: application/json",
 		"-H", fmt.Sprintf("Authorization: Bearer %v", token),
-		"-d", fmt.Sprintf(`{"follower":%v}`, followerID))
+		"-d", fmt.Sprintf(`{"follower":%v,"status":"public"}`, followerID))
 
 	// Execute the command
 	output, err := cmd.CombinedOutput()

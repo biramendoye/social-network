@@ -176,7 +176,7 @@ func (app *application) updateUserProfileHandler(w http.ResponseWriter, r *http.
 	user := app.contextGetUser(r)
 	user.ProfileStatus = input.ProfileStatus
 
-	err = app.models.Users.Update(user)
+	err = app.models.Users.UpdateProfile(user)
 	if err != nil {
 		switch {
 		case errors.Is(err, data.ErrRecordNotFound):
@@ -229,16 +229,12 @@ func (app *application) getUserProfileHandler(w http.ResponseWriter, r *http.Req
 	}
 
 	exists, err := app.models.Followers.IsFollower(user.ID, userProfile.ID)
-	fmt.Println("\n\n", exists, "\n\n")
 	if err != nil {
-		fmt.Println("\n\n",err,)
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
-
 	if userProfile.ProfileStatus == "private" && !exists {
-
 		err = app.writeJSON(w, http.StatusCreated, envelope{"message": "this is an private account, you have to follow first!"}, nil)
 		if err != nil {
 			app.serverErrorResponse(w, r, err)
