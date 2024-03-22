@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 
 export default function GoLivePopup3({ id }) {
   const [members, setMembers] = useState([]);
+  const [status, setStatus] = useState("followers");
   const [content, setContent] = useState(null);
   const [image, setImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -12,6 +13,8 @@ export default function GoLivePopup3({ id }) {
   const [imagePreviewUrl, setImagePreviewUrl] = useState("");
   const [isPostButtonDisabled, setIsPostButtonDisabled] = useState(false);
   const [imageError, setImageError] = useState("");
+  const [datagroupMembers, setDatagroupMembers] = useState([]);
+
 
   let tokend = "";
 
@@ -65,9 +68,11 @@ export default function GoLivePopup3({ id }) {
     if (image) {
       formData.append("image", image);
     }
-    if (status === "specificfriends") {
-      formData.append("selectedFollowers", JSON.stringify(selectedFollowers));
-    }
+    console.log("Alimoudine",datagroupMembers)
+
+  
+    formData.append("followers", JSON.stringify(datagroupMembers.map(obj => obj.id))); 
+
     console.log('formdata:', formData);
 
     try {
@@ -121,8 +126,9 @@ export default function GoLivePopup3({ id }) {
 
         if (Array.isArray(datagroup.group_member)) {
           console.log("Alim", datagroup.group_member);
-          setMembers([...datagroup.group_member]);
-        }
+          setDatagroupMembers([...datagroup.group_member]); // Update this line
+         }
+         
       } else {
         if (response.status === 401) {
           router.push("/signin");
