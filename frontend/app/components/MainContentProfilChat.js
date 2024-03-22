@@ -119,7 +119,6 @@ export default function MainContentPorfilChat() {
   /*
   const websocket = new WebSocket("ws://localhost:11111/chat/ws?token=AIT2DI6U2DWRTKUTLQM2Y7LSHQ");
 websocket.onmessage = function(evt) {console.log('RESPONSE: ' + evt.data);};
-function onmessage(evt)
 
 websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"entity":"private"}))  */
 
