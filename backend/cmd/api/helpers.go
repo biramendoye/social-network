@@ -139,13 +139,10 @@ func (app *application) saveMessage(body string, receiver int, senderID int, mes
 
 func (app *application) toJSON(userID, groupID int, body, entity string) []byte {
 	jsonData, _ := json.Marshal(map[string]interface{}{
-		"success": true,
-		"data": map[string]interface{}{
-			"user_id":  userID,
-			"group_id": groupID,
-			"body":     body,
-			"entity":   entity,
-		},
+		"user_id":  userID,
+		"group_id": groupID,
+		"body":     body,
+		"entity":   entity,
 	})
 	return jsonData
 }

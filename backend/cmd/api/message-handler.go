@@ -112,7 +112,7 @@ func (app *application) socketMessageHandler(w http.ResponseWriter, r *http.Requ
 			for _, member := range groupMembers {
 				if receiverConn, ok := app.clients[int(member.ID)]; ok {
 					jsonData := app.toJSON(int(member.ID), input.GroupID, input.Message, "GROUP")
-					if err := receiverConn.WriteMessage(websocket.TextMessage, jsondata); err != nil {
+					if err := receiverConn.WriteMessage(websocket.TextMessage, jsonData); err != nil {
 						app.logger.Error("error sending message to ", slog.Group("user", "id", input.ReceiverID))
 						continue
 					}
