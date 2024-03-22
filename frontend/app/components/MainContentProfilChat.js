@@ -10,8 +10,35 @@ export default function MainContentPorfilChat() {
   const [thumbnail, setThumbnail] = useState(null);
   const [file, setFile] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [websocket, setWebsocket] = useState(null);
 
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    const ws = new WebSocket(`ws://localhost:11111/chat/ws?token=${token}`);
 
+    ws.onopen = () => {
+      console.log("WebSocket is open now.");
+      ws.send(JSON.stringify({"message":inputText,"receiver_id":6,"group_id":1,"entity":"private"}));
+    };
+
+    ws.onmessage = (event) => {
+      console.log('RESPONSE: ' + event.data);
+    };
+
+    ws.onerror = (error) => {
+      console.error('WebSocket error:', error);
+    };
+
+    ws.onclose = () => {
+      console.log('WebSocket is closed now.');
+    };
+
+    setWebsocket(ws);
+
+    return () => {
+      ws.close();
+    };
+ }, []);
 
   const handleEmojiClick = emoji => {
     setSelectedEmoji(emoji)
@@ -29,11 +56,15 @@ export default function MainContentPorfilChat() {
 
   const handleSubmit = event => {
     event.preventDefault();
-   
-    console.log("Message envoyé :", inputText,thumbnail);
-    setInputText(''); 
-    setThumbnail(null)
-  };
+    if (websocket && websocket.readyState === WebSocket.OPEN) {
+      websocket.send(JSON.stringify({"message":inputText,"receiver_id":6,"group_id":0,"entity":"private"}));
+      console.log("Message envoyé :", inputText, thumbnail);
+      setInputText('');
+      setThumbnail(null);
+    } else {
+      console.error('WebSocket is not open. readyState:', websocket ? websocket.readyState : 'WebSocket not initialized');
+    }
+ };
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
