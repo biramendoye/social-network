@@ -169,7 +169,7 @@ func (m MessageModel) GetChatList(userID int64) ([]*Chat, error) {
 		SELECT 
 			combined_result.id,
 			combined_result.name,
-			combined_result.type
+			combined_result.type,
 			private_messages.body   
 		FROM (
 			SELECT 
