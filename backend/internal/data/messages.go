@@ -19,6 +19,13 @@ type Message struct {
 	ReceiverImage string    `json:"receiver_image"`
 }
 
+type Chat struct {
+	EntityID    int    `json:"entity"`
+	Type        string `json:"type"`
+	Name        string `json:"name"`
+	LastMessage string `json:"last_message"`
+}
+
 type MessageModel struct {
 	DB *sql.DB
 }
@@ -154,7 +161,7 @@ func (m MessageModel) GetGroupMessages(groupID int64) ([]*Message, error) {
 	return messages, nil
 }
 
-func (m MessageModel) GetChatList(userID int64) ([]*User, error) {
+func (m MessageModel) GetChatList(userID int64) ([]*Chat, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
@@ -162,11 +169,13 @@ func (m MessageModel) GetChatList(userID int64) ([]*User, error) {
 		SELECT 
 			combined_result.id,
 			combined_result.name,
+			combined_result.type
 			private_messages.body   
 		FROM (
 			SELECT 
 				u.id,
-				u.nickname AS name,
+				u.firstname || ' ' || u.lastname AS name,
+				'USER' AS type,
 				MAX(m.created_at) AS last_message_time 
 			FROM users AS u
 			JOIN private_messages m ON u.id = m.sender OR u.id = m.receiver 
@@ -178,7 +187,8 @@ func (m MessageModel) GetChatList(userID int64) ([]*User, error) {
 	
 			SELECT 
 				g.id,
-				g.title AS name, 
+				g.title AS name,
+				'GROUP' AS type,
 				MAX(gm.created_at) AS last_message_time 
 			FROM groups AS g 
 			JOIN group_messages gm ON g.id = gm.group_id
@@ -196,22 +206,22 @@ func (m MessageModel) GetChatList(userID int64) ([]*User, error) {
 		return nil, err
 	}
 
-	var users []*User
+	var chatList []*Chat
 
 	for rows.Next() {
-		var user User
-		err = rows.Scan(&user.ID, &user.Nickname, &user.Bio)
+		var chat Chat
+		err = rows.Scan(&chat.EntityID, &chat.Name, &chat.Type, &chat.LastMessage)
 		if err != nil {
 			return nil, err
 		}
 
-		users = append(users, &user)
+		chatList = append(chatList, &chat)
 	}
 	if err = rows.Err(); err != nil {
 		return nil, err
 	}
 
-	return users, nil
+	return chatList, nil
 }
 
 func (m MessageModel) MostActiveGroups() {

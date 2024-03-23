@@ -178,13 +178,13 @@ func (app *application) getGroupMessageHandler(w http.ResponseWriter, r *http.Re
 func (app *application) getChatList(w http.ResponseWriter, r *http.Request) {
 	user := app.contextGetUser(r)
 
-	users, err := app.models.Messages.GetChatList(user.ID)
+	chatList, err := app.models.Messages.GetChatList(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
 	}
 
-	err = app.writeJSON(w, http.StatusOK, envelope{"users": users}, nil)
+	err = app.writeJSON(w, http.StatusOK, envelope{"chats": chatList}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
