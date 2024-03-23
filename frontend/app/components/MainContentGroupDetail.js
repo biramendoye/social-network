@@ -13,6 +13,19 @@ export default function MainContentGroupDetail({id}) {
   const [message, setMessage] = useState("");
   const [suggestedMembers, setSuggestedMembers] = useState([]); 
   const [invitedMembers, setInvitedMembers] = useState([]);
+
+
+  const { id } = router.query;
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [posts, setPosts] = useState([]);
+  const [user, setUser] = useState({});
+  const [comments, setComments] = useState([]);
+  const [token, setToken] = useState(localStorage.getItem("token"));
+  const [comment, setComment] = useState(null);
+  const [file, setFile] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+
   const toJoinAdminHandler = (idUser, idGroup) =>{
     async function joinGroup() {
       const token = localStorage.getItem("token");
@@ -206,6 +219,48 @@ export default function MainContentGroupDetail({id}) {
     useEffect(() => {
       fetchGroups(id);
     }, []); 
+
+
+
+    useEffect(() => {
+   
+  
+      const userposts = fetch("http://localhost:11111/posts/list?group-id", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+      });
+      const userfollowers = fetch("http://localhost:11111/followers/list/followees", {
+        method: "GET", // or 'POST'
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+      });
+      const fetchData = async () => {
+        Promise.all([userposts, userfollowers])
+          .then((responses) =>
+            Promise.all(responses.map((response) => response.json()))
+          )
+          .then(([data1, data2]) => {
+            // Process the data from both requests
+            setPosts(data1.posts);
+            setUser(data1.user);
+            setFollowers(data2.followers)
+            console.log("papa", data2);
+            console.log("Donnée1: ", data1.posts);
+          })
+          .catch((error) => {
+            // Handle any errors
+            console.error(error);
+          });
+      };
+  
+      fetchData();
+    }, []);
+  
     return (
         <>
             <main className="main-content">
