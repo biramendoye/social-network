@@ -4,23 +4,19 @@ import React, { useState, useEffect } from "react";
 
 
 export default function GoLivePopup3({ id }) {
-  const [members, setMembers] = useState([]);
-  const [status, setStatus] = useState("followers");
   const [content, setContent] = useState(null);
   const [image, setImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [imagePreviewUrl, setImagePreviewUrl] = useState("");
-  const [isPostButtonDisabled, setIsPostButtonDisabled] = useState(false);
   const [imageError, setImageError] = useState("");
-  const [datagroupMembers, setDatagroupMembers] = useState([]);
+  const [idgroup, setDatagroupId] = useState();
 
 
   let tokend = "";
 
   useEffect(() => {
     tokend = localStorage.getItem("token");
-    setIsPostButtonDisabled(!image && !content);
   }, [image, content]);
 
   const handleContentChange = (e) => {
@@ -49,9 +45,6 @@ export default function GoLivePopup3({ id }) {
     reader.readAsDataURL(file);
   };
 
-  const handleStatusChange = (e) => {
-    setStatus(e.target.value);
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -64,19 +57,17 @@ export default function GoLivePopup3({ id }) {
 
 
 
-    formData.append("status", status);
+    formData.append("status", "group");
     if (image) {
       formData.append("image", image);
     }
-    console.log("Alimoudine",datagroupMembers)
 
   
-    formData.append("followers", JSON.stringify(datagroupMembers.map(obj => obj.id))); 
 
     console.log('formdata:', formData);
 
     try {
-      const response = await fetch("http://localhost:11111/posts/create", {
+      const response = await fetch(`http://localhost:11111/posts/create?group-id=${idgroup}`, {
         method: "POST",
         body: formData,
         headers: {
@@ -111,7 +102,7 @@ export default function GoLivePopup3({ id }) {
     let url = window.location.href
     try {
       var id = url.match(/\d+$/)[0];
-      const response = await fetch(`http://localhost:11111/groups/list/members?group-id=${id}&status=accepted`, {
+      const response = await fetch(`http://localhost:11111/groups/list/members?group-id=${id}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -125,8 +116,8 @@ export default function GoLivePopup3({ id }) {
 
 
         if (Array.isArray(datagroup.group_member)) {
-          console.log("Alim", datagroup.group_member);
-          setDatagroupMembers([...datagroup.group_member]); // Update this line
+          console.log("Dataaa", datagroup);
+          setDatagroupId(datagroup.group_infos.id); // Update this line
          }
          
       } else {
@@ -226,7 +217,6 @@ export default function GoLivePopup3({ id }) {
                           <button
                             type="submit"
                             className="cmn-btn"
-                            disabled={isLoading || isPostButtonDisabled}
                           >
                             {isLoading ? "Posting..." : "Post"}
                           </button>

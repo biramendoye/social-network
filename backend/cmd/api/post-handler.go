@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
+	"strconv"
 	"strings"
 )
 
@@ -67,7 +68,35 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 			app.serverErrorResponse(w, r, err)
 			return
 		}
-	} else {
+	} else if post.Status == "group"{
+
+		group_id, err := strconv.Atoi(r.URL.Query().Get("group-id"))
+		if err != nil {
+			app.badRequestResponse(w, r, err)
+			fmt.Println("--------error1------------")
+			return
+		}
+		//to check if a group with this ID exist
+		group, err := app.models.Groups.GetGroupInfo(group_id)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			fmt.Println("--------error2------------")
+			return
+		}
+		err = app.models.Posts.Insert(post)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
+
+		err = app.models.Posts.InsertPostGroup(int(post.ID), int(group.ID))
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
+
+
+	}else {
 		err = app.models.Posts.Insert(post)
 		if err != nil {
 			app.serverErrorResponse(w, r, err)

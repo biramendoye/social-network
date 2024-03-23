@@ -16,6 +16,7 @@ func (app *application) routes() http.Handler {
 
 	// POSTS
 	router.HandleFunc("/posts/create", Chain(app.createPostHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	
 	router.HandleFunc("/posts/list", Chain(app.listPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
 	// COMMENTS
