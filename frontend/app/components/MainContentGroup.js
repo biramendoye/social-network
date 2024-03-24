@@ -1,18 +1,14 @@
 import Image from "next/image";
-import image1 from "../assets/images/avatar-1.png"
-<<<<<<< HEAD
-
-export default function MainContentGroup(){
-=======
+import image1 from "../assets/images/avatar-1.png";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-export default function MainContentGroup(){
+export default function MainContentGroup() {
   const router = useRouter();
-  const [groups, setGroups] = useState([]); 
-  const [error, setError] = useState(""); 
-  const [message, setMessage] = useState(""); 
-  const toJoinHandler = (id) =>{
+  const [groups, setGroups] = useState([]);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const toJoinHandler = (id) => {
     async function joinGroup() {
       const token = localStorage.getItem("token");
         try {
@@ -22,65 +18,68 @@ export default function MainContentGroup(){
               "Content-Type": "application/json",
               Authorization: "Bearer " + token,
             },
-          });
-          if (response.ok){
-            let datagroup = await response.json()
-           let newGroups = groups.map((group)=> {
-              if (group.id === datagroup.group.id){
-                group.joined = true
-              }
-              return group
-            })
-            setGroups([...newGroups]);
-          }else{
-            if (response.status === 401){
-              router.push("/signin");
-            }else{
-              const error = await response.json()
-              setError(error)
+          }
+        );
+        if (response.ok) {
+          let datagroup = await response.json();
+          let newGroups = groups.map((group) => {
+            if (group.id === datagroup.group.id) {
+              group.joined = true;
             }
-          }    
-        } catch (error) {
-          console.log(error)
-          setError("error when loading data")
+            return group;
+          });
+          setGroups([...newGroups]);
+        } else {
+          if (response.status === 401) {
+            router.push("/signin");
+          } else {
+            const error = await response.json();
+            setError(error);
+          }
+        }
+      } catch (error) {
+        console.log(error);
+        setError("error when loading data");
+      }
+    }
+    joinGroup();
+  };
+  async function fetchGroups() {
+    const token = localStorage.getItem("token");
+    console.log("token:", token);
+    try {
+      const response = await fetch(
+        "http://localhost:11111/groups/list/suggested-group",
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+        }
+      );
+      if (response.ok) {
+        let datagroup = await response.json();
+        if (datagroup.suggested_groups === null) {
+          setMessage("There are no group to suggest you");
+          return;
+        }
+        let groups = datagroup.suggested_groups.map((group) => {
+          group.joined = false;
+          return group;
+        });
+        setGroups(groups);
+      } else {
+        if (response.status === 401) {
+          router.push("/signin");
+        } else {
+          const error = await response.json();
+          setError(error);
         }
       }
-      joinGroup()
-  }
-  async function fetchGroups() {
-  const token = localStorage.getItem("token");
-  console.log("token:", token)
-    try {
-      const response = await fetch('http://localhost:11111/groups/list/suggested-group', {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
-        },
-      });
-      if (response.ok){
-        let datagroup = await response.json()
-        if (datagroup.suggested_groups === null){
-          setMessage("There are no group to suggest you")
-          return
-        }
-        let groups = datagroup.suggested_groups.map(group =>{
-          group.joined = false
-          return group
-        })
-        setGroups(groups);
-      }else{
-        if (response.status === 401){
-          router.push("/signin");
-        }else{
-          const error = await response.json()
-          setError(error)
-        }
-
-      }    
     } catch (error) {
-      console.log(error)
-      setError("error when loading data")
+      console.log(error);
+      setError("error when loading data");
     }
   }
   useEffect(() => {
@@ -1960,23 +1959,14 @@ export default function MainContentGroup(){
                 </a>
               </li>
               <li>
-                    <a href="/group" className="d-flex gap-4">
-                      <i className="material-symbols-outlined mat-icon">
-                        {" "}
-                        group{" "}
-                      </i>
-                      <span>Group</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/group/new" className="d-flex gap-4">
-                      <i className="material-symbols-outlined mat-icon">
-                        {" "}
-                        group_add{" "}
-                      </i>
-                      <span>New Group</span>
-                    </a>
-                  </li>
+                <a href="group.html" className="d-flex gap-4">
+                  <i className="material-symbols-outlined mat-icon">
+                    {" "}
+                    workspaces{" "}
+                  </i>
+                  <span>Group</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -2005,7 +1995,7 @@ export default function MainContentGroup(){
               </li>
             </ul>
             <div className="btn-item">
-              <a href="/group/new" className="cmn-btn gap-1">
+              <a href="#" className="cmn-btn gap-1">
                 <i className="material-symbols-outlined mat-icon"> add </i>
                 Create Group
               </a>
@@ -2046,17 +2036,15 @@ export default function MainContentGroup(){
   </div>
   })
 
-  /* end list group*/
-  }
-
+                    /* end list group*/
+                  }
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
->>>>>>> origin/amadoutidiallo
-      </div>
-    </div>
-  </main>
-  {/* Main Content end */}
-        </>
-    )
+      </main>
+      {/* Main Content end */}
+    </>
+  );
 }

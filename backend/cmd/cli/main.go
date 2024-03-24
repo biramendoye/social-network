@@ -153,13 +153,14 @@ func main() {
 		2: {3},
 		3: {2, 1},
 		6: {1, 2, 3},
+		4: {1, 3},
 	}
 
 	groups := map[int]Group{
 		1: {
 			Title:           "Droit Au But OM",
 			Description:     "Ce groupe réunit les supporters de l'Oluympique de Marseille. On craint dégun !",
-			ImageCouverture: "./cmd/cli/img/groups/om.png",
+			ImageCouverture: "./cmd/cli/img/groups/om.jpg",
 		},
 		4: {
 			Title:           "IT Fellows",

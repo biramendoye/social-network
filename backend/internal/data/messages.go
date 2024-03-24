@@ -107,34 +107,25 @@ func (m MessageModel) GetPrivateMessages(sender, receiver int64) ([]*Message, er
 	return messages, nil
 }
 
-func (m MessageModel) GetGroupMessages(sender, receiver int64) ([]*Message, error) {
+func (m MessageModel) GetGroupMessages(groupID int64) ([]*Message, error) {
 	query := `
 	SELECT 
 		m.id, 
 		m.created_at, 
 		m.body, 
-		m.sender, 
-		m.receiver, 
+		m.sender,
 		u.lastname,
-		u.avatar,
-		g.title,
-		g.image_url 
+		u.avatar 
 	FROM 
 		group_messages AS m 
-		LEFT JOIN users AS u ON u.id = m.sender 
-		LEFT JOIN groups AS g ON g.id = m.group_id 
-	WHERE 
-		(m.sender = ? AND m.group_id = ?) 
-		OR 
-		(m.sender = ? AND m.group_id = ?) 
-	ORDER BY m.created_at`
+		JOIN users AS u ON u.id = m.sender 
+	WHERE m.group_id = ? 
+	ORDER BY m.created_at ASC`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{sender, receiver, receiver, sender}
-
-	rows, err := m.DB.QueryContext(ctx, query, args...)
+	rows, err := m.DB.QueryContext(ctx, query, groupID)
 	if err != nil {
 		return nil, err
 	}
@@ -149,11 +140,8 @@ func (m MessageModel) GetGroupMessages(sender, receiver int64) ([]*Message, erro
 			&message.CreatedAt,
 			&message.Body,
 			&message.Sender,
-			&message.Receiver,
 			&message.SenderName,
 			&message.SenderImage,
-			&message.ReceiverName,
-			&message.ReceiverImage,
 		)
 		if err != nil {
 			return nil, err
@@ -166,7 +154,10 @@ func (m MessageModel) GetGroupMessages(sender, receiver int64) ([]*Message, erro
 	return messages, nil
 }
 
-func (m MessageModel) ListUsersAndGroups() {
+func (m MessageModel) GetChatList(userID int64) ([]*User, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
 	query := `
 		SELECT id, name, last_message_time
 		FROM (
@@ -194,7 +185,28 @@ func (m MessageModel) ListUsersAndGroups() {
 		) combined_result
 		ORDER BY last_message_time DESC;`
 
-	fmt.Println(query)
+	args := []interface{}{userID, userID, userID}
+	rows, err := m.DB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, err
+	}
+
+	var users []*User
+
+	for rows.Next() {
+		var user User
+		err = rows.Scan(&user.ID, user.Nickname, user.CreatedAt)
+		if err != nil {
+			return nil, err
+		}
+
+		users = append(users, &user)
+	}
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return users, nil
 }
 
 func (m MessageModel) MostActiveGroups() {

@@ -38,6 +38,7 @@ type UserModel struct {
 	DB *sql.DB
 }
 
+// Insert creates a new user row into the database
 func (u UserModel) Insert(user *User) error {
 	pwdHash, err := HashPassword(user.Password)
 	if err != nil {
@@ -77,6 +78,7 @@ func (u UserModel) Insert(user *User) error {
 	return nil
 }
 
+// GetUserByEmail find a user with a corresponding email
 func (u UserModel) GetUserByEmail(email string) (*User, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
@@ -127,6 +129,7 @@ func (u UserModel) GetUserByEmail(email string) (*User, error) {
 	return &user, nil
 }
 
+// GetUserByID find a user identified with a specific ID
 func (u UserModel) GetUserByID(id int) (*User, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
@@ -134,7 +137,7 @@ func (u UserModel) GetUserByID(id int) (*User, error) {
 	var user User
 
 	query := `
-	SELECT 
+	SELECT
 		id,
 		email,
 		password_hash,
@@ -146,8 +149,8 @@ func (u UserModel) GetUserByID(id int) (*User, error) {
 		bio,
 		profile_status,
 		isonline,
-		created_at 
-	FROM users 
+		created_at
+	FROM users
 	WHERE id = ?`
 
 	err := u.DB.QueryRowContext(ctx, query, id).Scan(
@@ -232,6 +235,7 @@ func (u UserModel) GetForToken(tokenPlaintext string) (*User, error) {
 	return &user, nil
 }
 
+// ListUsers gets all users categorized with their relation with a user identified by userID
 func (u UserModel) ListUsers(userID int64) ([]*User, error) {
 	query := `
 	SELECT distinct 
@@ -265,7 +269,9 @@ FROM (
         WHERE 
             (f.initiator_id = ? OR f.target_id = ?)
             AND 
-            u.id != ?
+            u.id != ? 
+			AND 
+			f.status = 'accepted'
 
     UNION ALL
 
@@ -404,7 +410,8 @@ func ValidateUser(v *validator.Validator, user *User) {
 	}
 }
 
-func (u UserModel) Update(user *User) error {
+// UpdateProfile updates the status of the profile
+func (u UserModel) UpdateProfile(user *User) error {
 	query := `
 	UPDATE users SET profile_status = ? 
 	WHERE id = ?`
