@@ -23,6 +23,7 @@ type User struct {
 	OnlineStatus  int       `json:"isonline"`
 	CreatedAt     time.Time `json:"createdat"`
 	StatusGroup   string    `json:"statusgroup"`
+	StatusEvent   string    `json:"statusevent"`
 	// Relationship will help us to know the relationship between two users
 	Relationship string `json:"relationship"`
 }
