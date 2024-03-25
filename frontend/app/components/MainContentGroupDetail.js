@@ -14,7 +14,15 @@ export default function MainContentGroupDetail({ id }) {
   const [events, setEvents] = useState([])
   const [invitedMembers, setInvitedMembers] = useState([]);
   const [groupPosts, setGroupPosts] = useState([]);
-  let mygroup_id
+  const [user, setUser] = useState({});
+  const [thumbnail, setThumbnail] = useState(null);
+  const [selectedPostId, setSelectedPostId] = useState(null); 
+  const [showForm, setShowForm] = useState(false);
+
+  var tokens
+
+
+
   const toJoinAdminHandler = (idUser, idGroup) => {
     async function joinGroup() {
       const token = localStorage.getItem("token");
@@ -51,6 +59,97 @@ export default function MainContentGroupDetail({ id }) {
     }
     joinGroup()
   }
+
+
+
+  const handleSubmit = async (e, postId) => {
+
+    console.log(postId);
+    e.preventDefault();
+    setIsLoading(true);
+    setSelectedPostId(postId);
+    setError("");
+
+    // Create a FormData object
+    const formData = new FormData();
+    formData.append("content", comment);
+    formData.append("image", file);
+    formData.append("post-id", postId); // Add the post-id to the form data
+
+    try {
+      const response = await fetch("http://localhost:11111/comments/create", {
+        method: "POST",
+        body: formData,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (response.ok) {
+
+        console.log("comme:", comments);
+        handleCommentsClick(postId);
+        setComment("");
+        setFile(null);
+        console.log("Commentaire envoyé avec succès");
+      } else {
+        const data = await response.json();
+        setError(data.error || "Erreur lors de l'envoi du commentaire");
+        console.error(data.error || "Erreur lors de l'envoi du commentaire");
+      }
+    } catch (error) {
+      setError("Une erreur s'est produite lors de l'envoi du commentaire");
+      console.error(
+        "Une erreur s'est produite lors de l'envoi du commentaire :",
+        error
+      );
+    }
+
+    setIsLoading(false);
+
+  };
+
+
+
+  const handleCommentsClick = (postId) => {
+    setThumbnail(null)
+    setSelectedPostId(postId);
+    setShowForm(true);
+    console.log(postId);
+    const token = localStorage.getItem("token");
+    const postcomments = fetch(
+      `http://localhost:11111/comments/list?id-post=${postId}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+      }
+    );
+
+    const fetchData = async () => {
+      Promise.all([postcomments])
+        .then((responses) =>
+          Promise.all(responses.map((response) => response.json()))
+        )
+        .then(([data1]) => {
+          if (Array.isArray(data1.comments)) {
+            setComments(data1.comments);
+          }
+
+          console.log("Donnée2: ", data1.comments);
+        })
+        .catch((error) => {
+          // Handle any errors
+          console.error(error);
+        });
+    };
+
+    fetchData();
+  };
+
+  
   const responseAdminHandler = (idGuess, idGroup, status) => {
     async function joinGroup() {
       const token = localStorage.getItem("token");
@@ -149,6 +248,7 @@ export default function MainContentGroupDetail({ id }) {
   }
   async function fetchGroups(id) {
     const token = localStorage.getItem("token");
+    tokens =token
     console.log("token:", token)
     let url = window.location.href
     try {
@@ -227,6 +327,8 @@ export default function MainContentGroupDetail({ id }) {
         if (response.ok) {
           const data = await response.json();
           setGroupPosts(data.posts);
+          setUser(data.user);
+
         } else {
           // Handle error
           console.error('Failed to fetch group posts');
@@ -542,19 +644,161 @@ export default function MainContentGroupDetail({ id }) {
                       }
                     </div>
 
-
-
-                    <div>
-                      {groupPosts.map((post, index) => (
-                        <div key={index}>
-                          <h3>{post.author_name}</h3>
-                          <p>{post.content}</p>
-                          <p>Posted at: {post.createdat}</p>
-                          <p>Likes: {post.likes}</p>
-                        </div>
-                      ))}
-                    </div>
                   </div>
+
+
+
+<div className="col-xxl-5 col-xl-6 col-lg-8 d-flex flex-column gap-7 mt-0 mt-lg-12 mt-xl-0">
+{/* *** groupPosts* */}
+{groupPosts.map((post, index) => (
+  <div className="post-item d-flex flex-column gap-5 gap-md-7">
+    <div className="post-single-box p-3 p-sm-5">
+      <div className="top-area pb-5">
+        <div className="profile-area d-center justify-content-between">
+          <div className="avatar-item d-flex gap-3 align-items-center">
+            <div className="avatar position-relative">
+              <Image
+                className="avatar-img max-un"
+                src={post.author_image}
+                alt="avatar"
+                width={50}
+                height={50}
+                style={{ borderRadius: "50px" }}
+              />
+            </div>
+            <div className="info-area">
+              <h6 className="m-0">
+                <a href={user.id !== post.author_id ? `/publicprofileabout/${post.author_id}` : '/profilpost'}>
+                  {post.author_name}
+                </a>
+              </h6>
+              {/* <span className="mdtxt status">Active</span> */}
+            </div>
+          </div>
+          <div className="btn-group cus-dropdown">
+            <button
+              type="button"
+              className="dropdown-btn"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i className="material-symbols-outlined fs-xxl m-0">
+                {" "}
+                more_horiz{" "}
+              </i>
+            </button>
+            <ul className="dropdown-menu p-4 pt-2">
+              <li>
+                <a
+                  className="droplist d-flex align-items-center gap-2"
+                  href="#"
+                >
+                  <i className="material-symbols-outlined mat-icon">
+                    {" "}
+                    bookmark_add{" "}
+                  </i>
+                  <span>Saved Post</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="droplist d-flex align-items-center gap-2"
+                  href="#"
+                >
+                  <i className="material-symbols-outlined mat-icon">
+                    {" "}
+                    person_remove{" "}
+                  </i>
+                  <span>Unfollow</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="droplist d-flex align-items-center gap-2"
+                  href="#"
+                >
+                  <i className="material-symbols-outlined mat-icon">
+                    {" "}
+                    hide_source{" "}
+                  </i>
+                  <span>Hide Post</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="droplist d-flex align-items-center gap-2"
+                  href="#"
+                >
+                  <i className="material-symbols-outlined mat-icon">
+                    {" "}
+                    lock{" "}
+                  </i>
+                  <span>Block</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="droplist d-flex align-items-center gap-2"
+                  href="#"
+                >
+                  <i className="material-symbols-outlined mat-icon">
+                    {" "}
+                    flag{" "}
+                  </i>
+                  <span>Report Post</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="py-4">
+          <p className="description">{post.content}</p>
+        </div>
+        {post.image && (
+          <div className="post-img">
+            <Image
+              src={`${post.image}`}
+              width={700}
+              height={500}
+              alt="Picture of the author"
+              style={{ maxHeight: "500px", objectFit: "cover" }}
+            />
+          </div>
+        )}
+      </div>
+
+      <div className="like-comment-share py-5 d-center flex-wrap gap-3 gap-md-0 justify-content-between">
+        <button
+          className="d-center gap-1 gap-sm-2 mdtxt"
+          onClick={() => handleLike(post.id)}
+        >
+          <i className="material-symbols-outlined mat-icon">
+            {" "}
+            favorite{" "}
+          </i>
+          {post.likes == 0 ? 0 : post.likes}
+        </button>
+
+        <a
+          id={post.id}
+          onClick={() => handleCommentsClick(post.id)}
+        >
+          <button className="d-center gap-1 gap-sm-2 mdtxt">
+            <i className="material-symbols-outlined mat-icon">
+              {" "}
+              chat{" "}
+            </i>
+            Comments
+          </button>
+        </a>
+      </div>
+ 
+    </div>
+  </div>
+))}
+
+</div>
 
                 </>
               }
