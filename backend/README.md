@@ -72,11 +72,7 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer HNILWDEDSEJRB
 curl -H "Content-Type: application/json" -H "Authorization: Bearer CFJQXKAKGVPT4OUYJRKGDHEO4Q" 'localhost:11111/users/profile/6'
 
 #request friendship
-<<<<<<< HEAD
 curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":29}' 'localhost:11111/followers/follow'
-=======
-curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer B3UGOA5LOGBXXTBU2DZBZMGTCA" -d '{"follower":2}' 'localhost:11111/followers/follow'
->>>>>>> origin/bindoye
 
 # update status friendship
 curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'

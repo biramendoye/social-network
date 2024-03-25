@@ -110,6 +110,7 @@ func (app *application) createPostHandler(w http.ResponseWriter, r *http.Request
 }
 
 func (app *application) listPostsHandler(w http.ResponseWriter, r *http.Request) {
+	
 	user := app.contextGetUser(r)
 	var posts []*data.Post
 	var err error

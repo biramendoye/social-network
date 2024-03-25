@@ -13,6 +13,8 @@ export default function MainContentGroupDetail({ id }) {
   const [suggestedMembers, setSuggestedMembers] = useState([]);
   const [events, setEvents] = useState([])
   const [invitedMembers, setInvitedMembers] = useState([]);
+  const [groupPosts, setGroupPosts] = useState([]);
+  let mygroup_id
   const toJoinAdminHandler = (idUser, idGroup) => {
     async function joinGroup() {
       const token = localStorage.getItem("token");
@@ -145,7 +147,7 @@ export default function MainContentGroupDetail({ id }) {
     }
     joinGroup()
   }
-  async function fetchGroups(idgroupe) {
+  async function fetchGroups(id) {
     const token = localStorage.getItem("token");
     console.log("token:", token)
     let url = window.location.href
@@ -202,6 +204,45 @@ export default function MainContentGroupDetail({ id }) {
       setError("error when loading data")
     }
   }
+
+
+
+
+  useEffect(() => {
+    const fetchGroupPosts = async () => {
+
+      const token = localStorage.getItem("token");
+      let url = window.location.href
+
+      try {
+        var id = url.match(/\d+$/)[0];
+        console.log("Alimouid ", id);
+        const response = await fetch(`http://localhost:11111/posts/list?group-id=${id}`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+        });
+        if (response.ok) {
+          const data = await response.json();
+          setGroupPosts(data.posts);
+        } else {
+          // Handle error
+          console.error('Failed to fetch group posts');
+        }
+      } catch (error) {
+        console.error('Error fetching group posts:', error);
+      }
+    };
+
+    fetchGroupPosts();
+  }, [id]);
+
+
+
+
+
   useEffect(() => {
     fetchGroups(id);
   }, []);
@@ -500,11 +541,31 @@ export default function MainContentGroupDetail({ id }) {
                         })
                       }
                     </div>
+
+
+
+                    <div>
+                      {groupPosts.map((post, index) => (
+                        <div key={index}>
+                          <h3>{post.author_name}</h3>
+                          <p>{post.content}</p>
+                          <p>Posted at: {post.createdat}</p>
+                          <p>Likes: {post.likes}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                 </>
               }
             </div>
+
+
+
+
+
+
+
           </div>
         </div>
       </main>
