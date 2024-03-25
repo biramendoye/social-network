@@ -376,8 +376,8 @@ func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Re
 		if len(members) == 0 {
 			suggestedMembers = users
 		} else {
-			fmt.Println("members: ", members)
-			fmt.Println("users: ", users)
+			// fmt.Println("members: ", members)
+			// fmt.Println("users: ", users)
 			for _, userG := range users {
 				count := 0
 				for _, member := range members {
@@ -404,13 +404,19 @@ func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Re
 			}
 		}
 	}
-
+	//to get events for the group
+	listEvent, err := app.models.Events.ListEvent(int(group.ID))
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
 	//fmt.Println(members, group, status)
 	err = app.writeJSON(w, http.StatusCreated, envelope{"group_infos": group,
 		"status":            status,
 		"group_member":      acceptedMembers,
 		"invited_members":   invitedMembers,
 		"suggested_members": suggestedMembers,
+		"events": listEvent,
 	}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)

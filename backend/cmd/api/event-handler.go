@@ -93,14 +93,14 @@ func (app *application) ParticipateEventHandler(w http.ResponseWriter, r *http.R
 		return
 	}
 	status := r.URL.Query().Get("status")
-	if status != "yes" && status != "no" {
+	if status != "accepted" && status != "rejected" {
 		fmt.Println("---------erreur9--------------")
 		app.badRequestResponse(w, r, err)
 		return
 	}
 
 	going := false
-	if status == "yes" {
+	if status == "accepted" {
 		going = true
 	}
 	user := app.contextGetUser(r)
@@ -109,13 +109,6 @@ func (app *application) ParticipateEventHandler(w http.ResponseWriter, r *http.R
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		fmt.Println("--------error2------------")
-		return
-	}
-	// to check if this user is a member of the group
-	_, err = app.models.Groups.GetMember(int(event.GroupID), int(user.ID))
-	if err != nil {
-		fmt.Println("---------erreur1--------------")
-		app.serverErrorResponse(w, r, err)
 		return
 	}
 	err = app.models.Events.Participate(event.ID, user.ID, going)
@@ -146,19 +139,31 @@ func (app *application) ParticipantEventHandler(w http.ResponseWriter, r *http.R
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-	// to check if this user is a member of the group
-	_, err = app.models.Groups.GetMember(int(event.GroupID), int(user.ID))
+	users, err := app.models.Events.GetParticipantInfo(int(event.ID))
 	if err != nil {
-		fmt.Println("---------erreur1--------------")
 		app.serverErrorResponse(w, r, err)
-		return
 	}
-	participant, err := app.models.Events.GetParticipantInfo(int(event.ID))
-	if err != nil {
-		app.serverErrorResponse(w, r, err)
+	var participant []data.User
+	var notParticipant []data.User
+	status := "invite"
+	for _, userE := range users{
+		if userE.StatusEvent == "going"{
+			participant = append(participant, userE)
+		}else{
+			notParticipant = append(notParticipant, userE)
+		}
+		if user.ID == userE.ID{
+			if userE.StatusEvent == "going"{
+				status = "accepted"
+			}else{
+				status = "rejected"
+			}
+		}
 	}
 	err = app.writeJSON(w, http.StatusCreated, envelope{"event_infos": event,
 		"participant": participant,
+		"not_participant": notParticipant,
+		"status": status,
 	}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)

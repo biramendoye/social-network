@@ -11,6 +11,7 @@ export default function MainContentGroupDetail({id}) {
   const [status, setStatus] = useState("")
   const [message, setMessage] = useState("");
   const [suggestedMembers, setSuggestedMembers] = useState([]); 
+  const [events, setEvents] = useState([])
   const [invitedMembers, setInvitedMembers] = useState([]);
   const toJoinAdminHandler = (idUser, idGroup) =>{
     async function joinGroup() {
@@ -159,6 +160,7 @@ export default function MainContentGroupDetail({id}) {
         });
         if (response.ok){
           let datagroup = await response.json()
+         // console.log("data group------:", datagroup)
           setStatus(datagroup.status)
           setGroupDetail({...datagroup.group_infos})
           if (datagroup.group_member.length === 0){
@@ -182,6 +184,10 @@ export default function MainContentGroupDetail({id}) {
           if (Array.isArray(datagroup.group_member)){
             setMembers([...datagroup.group_member]);
           }
+          if (Array.isArray(datagroup.events)){
+            setEvents([...datagroup.events]);
+          }
+          
         }else{
           if (response.status === 401){
             router.push("/signin");
@@ -308,7 +314,14 @@ export default function MainContentGroupDetail({id}) {
                                             <div className="text-area text-start">
                                                 <h5 className="m-0 mb-1">Admin</h5>
                                                 <p className="mdtxt">{groupDetail.admin_name}</p>
+                                                
                                             </div>
+                                             <div className="btn-item">
+                                             <a href={`/event/new/${groupDetail.id}`} className="cmn-btn gap-1">
+                                               <i className="material-symbols-outlined mat-icon"> add </i>
+                                               Create event
+                                             </a>
+                                           </div>
                                         </div>
                                         
                                     </div>
@@ -329,7 +342,7 @@ export default function MainContentGroupDetail({id}) {
       <div className="profile-area d-center justify-content-between">
         <div className="avatar-item d-flex gap-3 align-items-center">
           <div className="avatar-item">
-          <a href={"/profilabout/"+groupDetail.admin_id} className="navbar-brand">
+          <a href={"/profilabout/"+member.id} className="navbar-brand">
                 <Image
                   src={
                     member.avatar
@@ -367,7 +380,7 @@ export default function MainContentGroupDetail({id}) {
             <div className="profile-area d-center justify-content-between">
               <div className="avatar-item d-flex gap-3 align-items-center">
                 <div className="avatar-item">
-                <a href={"/profilabout/"+groupDetail.admin_id} className="navbar-brand">
+                <a href={"/profilabout/"+member.id} className="navbar-brand">
                       <Image
                         src={
                           member.avatar
@@ -417,7 +430,7 @@ export default function MainContentGroupDetail({id}) {
       <div className="profile-area d-center justify-content-between">
         <div className="avatar-item d-flex gap-3 align-items-center">
           <div className="avatar-item">
-          <a href={"/profilabout/"+groupDetail.admin_id} className="navbar-brand">
+          <a href={"/profilabout/"+member.id} className="navbar-brand">
                 <Image
                   src={
                     member.avatar
@@ -449,12 +462,40 @@ export default function MainContentGroupDetail({id}) {
     </div>
     </div>
   })
-}        
+}  
 
+{
+  events.length > 0 && <h5 className="p-5">Events created in this groupe</h5>
+}
+
+{/* les events du groupe*/}
+<div class="events-card">
+{
+events.map((event)=>{
+  return  <div key ={event.id}className="event_card avatar-item d-flex  gap-3 align-items-center">
+  <div className="single-box member-single p-3 events">
+    <div className="profile-area">
+    <div className="icon-group" >
+
+    <svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48"><path d="M720-440v-80h160v80H720Zm48 280-128-96 48-64 128 96-48 64Zm-80-480-48-64 128-96 48 64-128 96ZM200-200v-160h-40q-33 0-56.5-23.5T80-440v-80q0-33 23.5-56.5T160-600h160l200-120v480L320-360h-40v160h-80Zm240-182v-196l-98 58H160v80h182l98 58Zm120 36v-268q27 24 43.5 58.5T620-480q0 41-16.5 75.5T560-346ZM300-480Z"/></svg>
+      </div>
+        <div className="avatar-item">
+        <a href={"/event/"+event.id} className="navbar-brand event-link">
+             <h6 >{event.title}</h6>
+            </a>
+        </div> 
+        <div>
+          </div>  
+    </div>
+  </div>
+  </div>
+})
+}  
+</div>
 </div>
 
-                               </> 
-                            }
+ </> 
+}
 </div>
 </div>
 </div>                    

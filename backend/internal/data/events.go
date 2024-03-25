@@ -12,7 +12,7 @@ import (
 type Event struct {
 	ID           int64     `json:"id"`
 	Title        string    `json:"title"`
-	Description  string    `json:"decription"`
+	Description  string    `json:"description"`
 	ImageURL     string    `json:"image_event"`
 	CreatedAt    time.Time `json:"createdat"`
 	AuthorID     int64     `json:"author_id"`
@@ -35,20 +35,20 @@ func (c EventModel) Insert(event *Event) error {
 	defer cancel()
 	return c.DB.QueryRowContext(ctx, query, args...).Scan(&event.ID)
 }
-func (c CommentModel) ListEvent(group_id int) ([]Event, error) {
+func (c EventModel) ListEvent(group_id int) ([]Event, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 	query := `SELECT 
 				events.id,
 				events.title,
+				events.description,
 				events.image_url,
 				events.group_id,
 				events.date_event,
-				events.description,
 				users.id,
 				users.firstname || ' ' || users.lastname AS full_name,
 				users.avatar
-			FROM events INNER JOIN users ON events.group_id=group.id
+			FROM events INNER JOIN users ON events.group_id=users.id
 			WHERE group_id=?`
 	var listEvent []Event
 	rows, err := c.DB.QueryContext(ctx, query, group_id)
@@ -60,8 +60,8 @@ func (c CommentModel) ListEvent(group_id int) ([]Event, error) {
 		var event Event
 		err = rows.Scan(
 			&event.ID,
-			&event.Description,
 			&event.Title,
+			&event.Description,
 			&event.ImageURL,
 			&event.GroupID,
 			&event.CreatedAt,
@@ -167,7 +167,7 @@ func (e EventModel) GetParticipantInfo(event_id int) ([]User, error) {
 				participations.status
 			FROM users INNER JOIN participations 
 			ON users.id = participations.user_id
-			WHERE events_id= ? AND status="yes"`
+			WHERE participations.event_id= ?`
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 

@@ -44,7 +44,10 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/groups/list/demand-group", Chain(app.ListDemandGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/list/suggested-group", Chain(app.ListSuggestedGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/list/members", Chain(app.ListMemberGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
-
+	
+	//EVENTS
+	router.HandleFunc("/event/info", Chain(app.ParticipantEventHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/event/participate", Chain(app.ParticipateEventHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	// NOTIFICATIONS
 	router.HandleFunc("/notifications", Chain(app.getNotificationHandler, app.Method(http.MethodGet)))
 

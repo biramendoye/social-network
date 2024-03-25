@@ -13,7 +13,7 @@ import (
 type Group struct {
 	ID              int64     `json:"id"`
 	Title           string    `json:"title"`
-	Description     string    `json:"decription"`
+	Description     string    `json:"description"`
 	ImageCouverture string    `json:"group_image"`
 	Status          string    `json:"status"`
 	CreatedAt       time.Time `json:"createdat"`

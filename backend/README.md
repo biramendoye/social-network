@@ -3,47 +3,38 @@
 ```bash
 
 # register
-curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "kassa@gmail.com",
-"password": "secretpassword",
-"firstname": "amadou",
-"lastname": "Diallo",
-"dob": "1990-01-01",
-"avatar": "http://example.com/avatar.jpg",
-"nickname": "tidiane",
-"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-}' \
- localhost:11111/users/register
 
 curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "moussa@gmail.com",
-"password": "moussadiop",
-"firstname": "moussa",
-"lastname": "diop",
-"dob": "1996-01-01",
-"avatar": "http://example.com/avatar.jpg",
-"nickname": "moudiop",
-"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-}' \
- localhost:11111/users/register
+  -F "email=kassa@gmail.com" \
+  -F "password=secretpassword" \
+  -F "firstname=amadou" \
+  -F "lastname=Diallo" \
+  -F "dob=1990-01-01" \
+  -F "nickname=tidiane" \
+  -F "bio=Lorem ipsum dolor sit amet, consectetur adipiscing elit." \
+  localhost:11111/users/register
 
+
+curl -i -X POST \
+  -F "email=moussa@gmail.com" \
+  -F "password=moussadiop" \
+  -F "firstname=moussa" \
+  -F "lastname=diop" \
+  -F "dob=1996-01-01" \
+  -F "nickname=moudiop" \
+  -F "bio=Lorem ipsum dolor sit amet, consectetur adipiscing elit." \
+  localhost:11111/users/register
+
+  
  curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "birame@gmail.com",
-"password": "biramendoye",
-"firstname": "birame",
-"lastname": "ndoye",
-"dob": "1996-01-01",
-"avatar": "http://example.com/avatar.jpg",
-"nickname": "ndoyebirame",
-"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-}' \
- localhost:11111/users/register
+  -F "email=birame@gmail.com" \
+  -F "password=biramendoye" \
+  -F "firstname=birame" \
+  -F "lastname=ndoye" \
+  -F "dob=1996-01-01" \
+  -F "nickname=ndoyebirame" \
+  -F "bio=Lorem ipsum dolor sit amet, consectetur adipiscing elit." \
+  localhost:11111/users/register
 
 # login
 curl -i -X POST \
