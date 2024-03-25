@@ -12,7 +12,7 @@ export default function groupdetail(){
             <Header/>
             <AllScript/>
             <MainContentGroupDetail id ={router.query.id}/>
-            <GoLivePopup3   id ={router.query.id}/>
+            <GoLivePopup3   routid ={router.query.id}/>
             <AllScript/>
         </>
     )
