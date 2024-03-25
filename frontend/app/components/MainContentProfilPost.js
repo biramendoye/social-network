@@ -10,12 +10,35 @@ export default function MainContentProfilPost({
   followees,
 }) {
   const [showForm, setShowForm] = useState(false);
+  const [showFormComment, setShowFormComment] = useState(false);
   const [comments, setComments] = useState([]);
   const [comment, setComment] = useState("");
   const [token, setToken] = useState(localStorage.getItem("token"));
   const [selectedPostId, setSelectedPostId] = useState(null); // État pour suivre la publication sélectionnée
   const [file, setFile] = useState(null);
   const [profile_status, setProfile_status] = useState(null);
+  const [error, setError] = useState("");
+  const [thumbnail, setThumbnail] = useState(null);
+
+
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const fileType = file.type;
+      const validImageTypes = ['image/jpeg', 'image/png', 'image/gif'];
+      if (validImageTypes.includes(fileType)) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setFile(file);
+          setThumbnail(reader.result);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        alert('Please select a JPEG, PNG, or GIF image.');
+      }
+    }
+  };
 
   const handleButtonClick = () => {
     setShowForm(true);
@@ -39,9 +62,9 @@ export default function MainContentProfilPost({
       });
   
       if (response.ok) {
-        console.log("comme:", profile_status);
+        // console.log("comme:", profile_status);
       } else {
-        console.log("ERROR");
+        // console.log("ERROR");
       }
     } catch (error) {
       console.error("Une erreur s'est produite lors de la mise à jour du profil :", error);
@@ -64,7 +87,7 @@ export default function MainContentProfilPost({
       );
 
       if (response.ok) {
-        console.log("ali");
+        // console.log("ali");
       } else {
         console.error("Failed to like the post");
       }
@@ -74,7 +97,7 @@ export default function MainContentProfilPost({
   };
   const handleSubmit = async (e, postId) => {
    
-    console.log(postId);
+    // console.log(postId);
     e.preventDefault();
    
     setSelectedPostId(postId);
@@ -97,11 +120,11 @@ export default function MainContentProfilPost({
 
       if (response.ok) {
         
-        console.log("comme:", comments);
+        // console.log("comme:", comments);
         handleCommentsClick(postId);
         setComment("");
         setFile(null);
-        console.log("Commentaire envoyé avec succès");
+        // console.log("Commentaire envoyé avec succès");
       } else {
         const data = await response.json();
         setError(data.error || "Erreur lors de l'envoi du commentaire");
@@ -119,9 +142,10 @@ export default function MainContentProfilPost({
 
 
   const handleCommentsClick = (postId) => {
+    setThumbnail(null)
     setSelectedPostId(postId);
-    setShowForm(true); 
-    console.log(postId);
+    setShowFormComment(true);
+    // console.log(postId);
     const postcomments = fetch(
       `http://localhost:11111/comments/list?id-post=${postId}`,
       {
@@ -143,7 +167,7 @@ export default function MainContentProfilPost({
             setComments(data1.comments);
           }
 
-          console.log("Donnée2: ", data1.comments);
+          // console.log("Donnée2: ", data1.comments);
         })
         .catch((error) => {
           // Handle any errors
@@ -195,13 +219,7 @@ export default function MainContentProfilPost({
                       </div>
                     </div>
                     <div className="btn-item d-center gap-3">
-                      <a href="#" className="cmn-btn d-center gap-1">
-                        <i className="material-symbols-outlined mat-icon fs-2">
-                          {" "}
-                          edit_note{" "}
-                        </i>
-                        Edit Profile
-                      </a>
+                     
                       <div className="btn-group cus-dropdown dropend">
                         <button
                           type="button"
@@ -380,7 +398,7 @@ export default function MainContentProfilPost({
                           </div>
                           <div className="info-area">
                             <h6 className="m-0">
-                              <a href="/publicprofilepost">
+                              <a>
                                 {post.author_name}
                               </a>
                             </h6>
@@ -505,7 +523,7 @@ export default function MainContentProfilPost({
                         </button>
                       </a>
                     </div>
-                    {showForm && selectedPostId===post.id &&(
+                    {showFormComment && selectedPostId===post.id &&(
                     <form onSubmit={(e) => handleSubmit(e, post.id)}>
                       <div className="d-flex mt-5 gap-3">
                         <div className="profile-box d-none d-xxl-block">
@@ -528,11 +546,18 @@ export default function MainContentProfilPost({
                           />
                           <div className="file-upload">
                             <label className="file">
-                              <input
-                                type="file"
-                                onChange={(e) => setFile(e.target.files[0])}
-                              />
+                           
+                               <input
+                                  type="file"
+                                  onChange={(e) => {
+                                    setFile(e.target.files[0]);
+                                    handleFileChange(e); // Appel de la fonction handleFileChange avec l'événement e en argument
+                                  }}
+                                />
                               <span className="file-custom border-0 d-grid text-center">
+                              {thumbnail && (
+                                    <img src={thumbnail} alt="Selected" style={{ width: '40px', height: '40px' }} />
+                                  )}
                                 <span className="material-symbols-outlined mat-icon m-0 xxltxt">
                                   {" "}
                                   perm_media{" "}
@@ -554,7 +579,7 @@ export default function MainContentProfilPost({
                     </form>
                     )
                   }
-                     {showForm && selectedPostId===post.id &&(
+                     {showFormComment && selectedPostId===post.id &&(
                     <div
                       className="comments-area mt-5"
                       style={{ maxHeight: "30vh", overflowY: "auto" }}
