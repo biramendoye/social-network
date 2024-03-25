@@ -8,7 +8,7 @@ export default function groupdetail(){
     return(
         <>
             <AllScript/>
-            
+            <Header />
             <AllScript/>
             <MainContentGroupDetail id ={router.query.id}/>
             <AllScript/>
