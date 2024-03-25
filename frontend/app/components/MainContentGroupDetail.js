@@ -18,6 +18,7 @@ export default function MainContentGroupDetail({ id }) {
   const [thumbnail, setThumbnail] = useState(null);
   const [selectedPostId, setSelectedPostId] = useState(null); 
   const [showForm, setShowForm] = useState(false);
+  
 
   var tokens
 

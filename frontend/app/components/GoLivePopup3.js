@@ -10,6 +10,8 @@ export default function GoLivePopup3({ id }) {
   const [error, setError] = useState("");
   const [imagePreviewUrl, setImagePreviewUrl] = useState("");
   const [imageError, setImageError] = useState("");
+  const [isPostButtonDisabled, setIsPostButtonDisabled] = useState(false);
+
   const [idgroup, setDatagroupId] = useState();
 
 
