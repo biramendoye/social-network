@@ -50,7 +50,7 @@ export default function MainContentPorfilChat() {
     const ws = new WebSocket(`ws://localhost:11111/chat/ws?token=${token}`);
 
     ws.onopen = () => {
-      console.log("WebSocket is open now.");
+      // console.log("WebSocket is open now.");
       ws.send(
         JSON.stringify({
           message: inputText,
@@ -62,7 +62,7 @@ export default function MainContentPorfilChat() {
     };
 
     ws.onmessage = (event) => {
-      console.log("RESPONSE $: " + event.data);
+      // console.log("RESPONSE $: " + event.data);
     setIsupdateData(true)
       
     };
@@ -72,7 +72,7 @@ export default function MainContentPorfilChat() {
     };
 
     ws.onclose = () => {
-      console.log("WebSocket is closed now.");
+      // console.log("WebSocket is closed now.");
     };
 
     setWebsocket(ws);
@@ -88,7 +88,7 @@ export default function MainContentPorfilChat() {
   };
   const toggleEmojiPanel = () => {
     setShowEmoji((prevState) => !prevState);
-    console.log(showEmoji);
+    // console.log(showEmoji);
   };
 
   const handleInputChange = (event) => {
@@ -107,9 +107,9 @@ export default function MainContentPorfilChat() {
         })
       );
  
-      console.log("id sub:", receiverID);
-      console.log("Message envoyé :", inputText);
-      console.log(messages);
+      // console.log("id sub:", receiverID);
+      // console.log("Message envoyé :", inputText);
+      // console.log(messages);
       setInputText("");
       setThumbnail(null);
     } else {
@@ -202,7 +202,7 @@ export default function MainContentPorfilChat() {
   const handleGetID = (event) => {
     const chatEntity = event.currentTarget.dataset.entity;
     setReceiverID(chatEntity);
-    console.log("ID: ", chatEntity);
+    // console.log("ID: ", chatEntity);
     setShowForm(true);
  
     for (let i = 0; i < chats.length; i++) {
@@ -216,7 +216,7 @@ export default function MainContentPorfilChat() {
    
 
   };
-  console.log("interloguctor: ",interlocutor);
+  // console.log("interloguctor: ",interlocutor);
   useEffect(() => {
     const token = localStorage.getItem("token");
 
@@ -256,7 +256,7 @@ export default function MainContentPorfilChat() {
 
   /*
   const websocket = new WebSocket("ws://localhost:11111/chat/ws?token=AIT2DI6U2DWRTKUTLQM2Y7LSHQ");
-websocket.onmessage = function(evt) {console.log('RESPONSE: ' + evt.data);};
+// websocket.onmessage = function(evt) {console.log('RESPONSE: ' + evt.data);};
 
 websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"entity":"private"}))  */
 
