@@ -1,7 +1,7 @@
-import React, { useState } from "react";
 import emojiData from "emojilib";
 import "@/styles/Home.module.css";
-import { useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
+import { data } from "jquery";
 
 function handleScroll() {
   const ulElement = document.querySelector(".main-chat-box");
@@ -32,12 +32,18 @@ export default function MainContentPorfilChat() {
   const [showForm, setShowForm] = useState(false);
   const [user, setUser] = useState("");
   const [receiverImage, setReceiverImage] = useState("");
- 
+  const [interlocutor, setInterlocutor] = useState({name: "", image:""});
+  const [isupdateData, setIsupdateData] = useState(false);
+  const mainChatBoxRef = useRef(null); 
+
 
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    if (mainChatBoxRef.current) {
+      mainChatBoxRef.current.scrollTop = mainChatBoxRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -56,7 +62,9 @@ export default function MainContentPorfilChat() {
     };
 
     ws.onmessage = (event) => {
-      console.log("RESPONSE: " + event.data);
+      console.log("RESPONSE $: " + event.data);
+    setIsupdateData(true)
+      
     };
 
     ws.onerror = (error) => {
@@ -98,8 +106,10 @@ export default function MainContentPorfilChat() {
           entity: "private",
         })
       );
+ 
       console.log("id sub:", receiverID);
       console.log("Message envoyé :", inputText);
+      console.log(messages);
       setInputText("");
       setThumbnail(null);
     } else {
@@ -175,7 +185,7 @@ export default function MainContentPorfilChat() {
         const data = await response.json();
         if (response.ok) {
           setChats(data.chats);
-          
+          // console.log("CHATS: ",chats);
         } else {
         }
       } catch (err) {
@@ -183,17 +193,30 @@ export default function MainContentPorfilChat() {
       }
     };
     fetchData();
-    const interval = setInterval(fetchData, 1000);
-    return () => clearInterval(interval);
-  }, []);
+    if (isupdateData) {
+      fetchData();
+      setIsupdateData(false); 
+    }
+  }, [isupdateData]);
 
   const handleGetID = (event) => {
     const chatEntity = event.currentTarget.dataset.entity;
     setReceiverID(chatEntity);
     console.log("ID: ", chatEntity);
     setShowForm(true);
-  };
+ 
+    for (let i = 0; i < chats.length; i++) {
+   
+      if (+chats[i].entity === +chatEntity) {
+        // setInterlocutor(chats[i].name)
+        interlocutor.name = chats[i].name
+        break; 
+      }
+    }
+   
 
+  };
+  console.log("interloguctor: ",interlocutor);
   useEffect(() => {
     const token = localStorage.getItem("token");
 
@@ -223,9 +246,13 @@ export default function MainContentPorfilChat() {
       }
     };
     fetchData();
-    const interval = setInterval(fetchData, 1000);
-    return () => clearInterval(interval);
-  }, [receiverID]);
+    if (isupdateData) {
+      fetchData();
+      setIsupdateData(false); 
+    }
+    // const interval = setInterval(fetchData, 500);
+    // return () => clearInterval(interval);
+  }, [receiverID,isupdateData]);
 
   /*
   const websocket = new WebSocket("ws://localhost:11111/chat/ws?token=AIT2DI6U2DWRTKUTLQM2Y7LSHQ");
@@ -262,8 +289,11 @@ websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"e
                           <div className="avatar-item">
                             <img
                               className="avatar-img max-un"
-                              src="assets/images/avatar-1.png"
+                              src={user.avatar}
                               alt="avatar"
+                              width={50}
+                              height={50}
+                              style={{borderRadius: "50px"}}
                             />
                           </div>
                           <div className="info-area">
@@ -274,7 +304,8 @@ websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"e
                     </div>
                     <div className="header-menu cus-scrollbar">
                       <div className="single-item messages-area pb-5">
-                        {chats.map((chat, index) => (
+                      
+                        {chats && chats.map((chat, index) => (
                           <div
                             className="text-start d-flex justify-content-between chat-single p-4 mb-2"
                             data-entity={chat.entity}
@@ -314,24 +345,25 @@ websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"e
                       <img src="assets/images/avatar-2.png" alt="image" />
                       <div className="profile-status">
                         <h5 className="m-0">
-                          <a href="public-profile-post.html" className="m-0">
-                            Piter Maio
+                          <a href="/profilpost" className="m-0">
+                           {interlocutor.name}
                           </a>
                         </h5>
-                        <span className="mdtxt">online</span>
+                        {/* <span className="mdtxt">online</span> */}
                       </div>
                     </div>
                   </div>
                   <ul
+                  ref={mainChatBoxRef}
                     className="py-4 px-5 cus-scrollbar bottom-0 main-chat-box"
-                    style={{ position: "relative" }}
+                    style={{ position: "relative", height : "80vh"}}
                   >
                     {showEmoji && (
                       <div
                         className="emoji-list gb wi"
                         style={{
                           position: "fixed",
-                          marginLeft: "400px",
+                          marginLeft: "600px",
                           width: "35vh",
                           height: "20vh",
                           bottom: "20vh",
@@ -356,28 +388,25 @@ websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"e
                         <li className="me" key={index}>
                           <div className="message">
                             <p>{message.body}</p>{" "}
-                            {/* Utilisez le texte du message ici */}
                             <span className="mdtxt">{message.createdat.substring(0, 10)}. {message.createdat.substring(11,16)} </span>{" "}
-                            {/* Utilisez l'heure du message ici */}
                           </div>
-                          <div className="entete">
-                            <img src={message.sender_image} alt="image" />
+                          <div className="entete">                            
+                            <img src={message.sender_image} alt="image"  style={{borderRadius: "50px"}}/>
                           </div>
                         </li>
                       ) : (
                         <li className="you" key={index}>
                           <div className="entete">
-                            <img src={message.sender_image} alt="image" />
+                            <img src={message.sender_image} alt="image"  style={{borderRadius: "50px"}} />
                           </div>
                           <div className="message">
                             <p>{message.body}</p>{" "}
-                            {/* Utilisez le texte du message ici */}
-                            <span className="mdtxt">{message.createdat.substring(0, 10)}. {message.createdat.substring(11,16)} </span>{" "}
-                            {/* Utilisez l'heure du message ici */}
+                            <span className="mdtxt">{message.createdat.substring(0, 10)}. {message.createdat.substring(11,16)} </span>{" "}     
                           </div>
                         </li>
                       )
                     )}
+                    
                   </ul>
                 </div>
                 <div className="m-4 text-end chat-footer">
