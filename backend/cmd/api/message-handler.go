@@ -102,7 +102,7 @@ func (app *application) socketMessageHandler(w http.ResponseWriter, r *http.Requ
 
 		if input.GroupID != 0 {
 			// get all members of the group
-			groupMembers, err := app.models.Groups.GetMembersInfo(input.GroupID, "accepted")
+			groupMembers, err := app.models.Groups.GetMembersInfo(input.GroupID)
 			if err != nil {
 				app.serverErrorResponse(w, r, err)
 				return
