@@ -58,7 +58,7 @@ func main() {
 			FirstName:   "Mouhamed",
 			LastName:    "NGOM",
 			DateOfBirth: "1979-11-14",
-			Avatar:      "",
+			Avatar:      "./cmd/cli/img/users/mohngom.jpeg",
 			Nickname:    "mohngom",
 			Bio:         "",
 		},
@@ -80,12 +80,11 @@ func main() {
 			FirstName:   "Abel",
 			LastName:    "SDAKODO",
 			DateOfBirth: "1999-11-14",
-			Avatar:      "",
+			Avatar:      "./cmd/cli/img/users/sdakodo.jpeg",
 			Nickname:    "sdakodo",
 			Bio:         "",
 		},
 	}
-
 	userposts := map[int][]Post{
 		1: {
 			{
@@ -147,7 +146,6 @@ func main() {
 			},
 		},
 	}
-
 	userFollowers := map[int][]int{
 		1: {2},
 		2: {3},
@@ -155,30 +153,26 @@ func main() {
 		6: {1, 2, 3},
 		4: {1, 3},
 	}
-
 	groups := map[int]Group{
 		1: {
 			Title:           "Droit Au But OM",
 			Description:     "Ce groupe réunit les supporters de l'Oluympique de Marseille. On craint dégun !",
-			ImageCouverture: "./cmd/cli/img/groups/om.jpg",
+			ImageCouverture: "./cmd/cli/img/groups/om.png",
 		},
 		4: {
 			Title:           "IT Fellows",
 			Description:     "A group for IT enthusiasts to share knowledge and discuss latest tech trends.",
 			ImageCouverture: "./cmd/cli/img/groups/it.jpeg",
 		},
-		3: {
+		6: {
 			Title:           "Panafricanism Tribune",
 			Description:     "A forum for discussing the ideals and struggles of Pan-Africanism, inspired by the Fifth Pan-African Congress held in Manchester in 1945. This group aims to foster dialogue on the future of Africa, the importance of unity among African diaspora, and the fight against imperialism and neocolonialism.",
 			ImageCouverture: "./cmd/cli/img/groups/pan.jpeg",
 		},
 	}
-
 	for _, user := range users {
 		RegisterUser(user)
-
 		token := Authenticate(user.Email, user.Password)
-
 		if posts, ok := userposts[user.ID]; ok {
 			for _, post := range posts {
 				CreatePost(post, token)
@@ -187,10 +181,8 @@ func main() {
 		}
 		<-time.After(time.Second)
 	}
-
 	for _, user := range users {
 		token := Authenticate(user.Email, user.Password)
-
 		if ids, ok := userFollowers[user.ID]; ok {
 			for _, i := range ids {
 				Follow(i, token)
@@ -199,18 +191,14 @@ func main() {
 		}
 		<-time.After(time.Second)
 	}
-
 	for _, user := range users {
 		token := Authenticate(user.Email, user.Password)
-
 		if group, ok := groups[user.ID]; ok {
 			CreateGroup(group, token)
 		}
-
 		<-time.After(time.Second)
 	}
 }
-
 func SendPostRequest(url, bearerToken string, jsonData []byte) (*http.Response, error) {
 	req, err := http.NewRequest(http.MethodPost, url, bytes.NewBuffer(jsonData))
 	if err != nil {
@@ -221,16 +209,13 @@ func SendPostRequest(url, bearerToken string, jsonData []byte) (*http.Response, 
 	if bearerToken != "" {
 		req.Header.Set("Authorization", "Bearer "+bearerToken)
 	}
-
 	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, err
 	}
-
 	return resp, nil
 }
-
 func RegisterUser(user User) {
 	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/users/register",
 		"-H", "Content-Type: multipart/form-data",
@@ -241,11 +226,9 @@ func RegisterUser(user User) {
 		"-F", fmt.Sprintf("dob=%v", user.DateOfBirth),
 		"-F", fmt.Sprintf("nickname=%v", user.Nickname),
 		"-F", fmt.Sprintf("bio=%v", user.Bio))
-
 	if user.Avatar != "" {
 		cmd.Args = append(cmd.Args, "-F", fmt.Sprintf(`avatar=@%v`, user.Avatar))
 	}
-
 	// Execute the command
 	output, err := cmd.CombinedOutput()
 	if err != nil {
@@ -254,18 +237,15 @@ func RegisterUser(user User) {
 		fmt.Printf("✅ %v \n", user.Email)
 	}
 }
-
 func CreatePost(post Post, token string) {
 	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/posts/create",
 		"-H", "Content-Type: multipart/form-data",
 		"-H", fmt.Sprintf("Authorization: Bearer %v", token),
 		"-F", fmt.Sprintf("content=%v", post.Content),
 		"-F", fmt.Sprintf("status=%v", post.Status))
-
 	if post.ImageURL != "" {
 		cmd.Args = append(cmd.Args, "-F", fmt.Sprintf(`image=@%v`, post.ImageURL))
 	}
-
 	// Execute the command
 	output, err := cmd.CombinedOutput()
 	if err != nil {
@@ -274,7 +254,6 @@ func CreatePost(post Post, token string) {
 		fmt.Println("Post ✅")
 	}
 }
-
 func CreateGroup(group Group, token string) {
 	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/groups/create",
 		"-H", "Content-Type: multipart/form-data",
@@ -282,7 +261,6 @@ func CreateGroup(group Group, token string) {
 		"-F", fmt.Sprintf(`image=@%v`, group.ImageCouverture),
 		"-F", fmt.Sprintf("description=%v", group.Description),
 		"-F", fmt.Sprintf("title=%v", group.Title))
-
 	// Execute the command
 	output, err := cmd.CombinedOutput()
 	if err != nil {
@@ -291,7 +269,6 @@ func CreateGroup(group Group, token string) {
 		fmt.Println("Group ✅")
 	}
 }
-
 func Authenticate(email, password string) string {
 	jsonData := fmt.Sprintf(`{"password": %q, "email": %q}`, password, email)
 	res, err := SendPostRequest("http://localhost:11111/users/login", "", []byte(jsonData))
@@ -303,22 +280,18 @@ func Authenticate(email, password string) string {
 	if err != nil {
 		panic(err)
 	}
-
 	var response AuthResponse
 	err = json.Unmarshal(body, &response)
 	if err != nil {
 		panic(err)
 	}
-
 	return response.AuthenticationToken.Token
 }
-
 func Follow(followerID int, token string) {
 	cmd := exec.Command("curl", "-X", "POST", "localhost:11111/followers/follow",
 		"-H", "Content-Type: application/json",
 		"-H", fmt.Sprintf("Authorization: Bearer %v", token),
-		"-d", fmt.Sprintf(`{"follower":%v}`, followerID))
-
+		"-d", fmt.Sprintf(`{"follower":%v,"status":"public"}`, followerID))
 	// Execute the command
 	output, err := cmd.CombinedOutput()
 	if err != nil {

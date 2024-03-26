@@ -219,7 +219,7 @@ button {
   margin-bottom: 16px;
 }
 
-input,
+input[type=text],
 textarea {
   padding: 15px 20px;
   color: var(--para-1st-color);
@@ -2480,7 +2480,7 @@ li {
     line-height: 24px;
     margin-top: -4px;
   }
-  a, p, span, li, .cmn-btn, thead tr th, tbody tr th, tbody tr td, input, label, textarea, h6, h6 > a {
+  a, p, span, li, .cmn-btn, thead tr th, tbody tr th, tbody tr td, input[type=text], label, textarea, h6, h6 > a {
     font-size: 15px;
     line-height: 19px;
   }
@@ -2589,3 +2589,59 @@ li {
   height: 30px; /* Ajustez la hauteur selon vos besoins */
  }
  
+/* ajouter par tidiane */
+ .abs-avatar-item{
+  display: flex;
+  justify-content: center;
+}
+
+.icon-group{
+  display: flex;
+  justify-content: center;
+}
+
+.couverture-groupe{
+  background-color: rgba(0, 0, 255, 0.435);
+  height: 200px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+}
+
+.couverture-event{
+  background-color: rgba(193, 193, 229, 0.435);
+  height: 200px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+}
+.events-card{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8;
+}
+
+.events-card .event_card{
+  margin: 8px;
+}
+.event_card:hover{
+  color: #0085FF;
+}
+
+.eventlink:hover{
+  color: #01AC5A;
+}
+
+.participate-choice{
+  display: flex;
+  flex-direction: row;
+  gap: 6;
+}
+.participate-choice label, .participate-choice input{
+  margin: 6px;
+}
+
+/* -----------------*/

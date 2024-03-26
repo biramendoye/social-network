@@ -2,8 +2,10 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"log/slog"
 	"net/http"
+	"social-network/internal/data"
 	"strconv"
 
 	"github.com/gorilla/websocket"
@@ -93,6 +95,59 @@ func (app *application) socketMessageHandler(w http.ResponseWriter, r *http.Requ
 	}
 }
 
-func (app *application) getPrivateMessagesHandler(w http.ResponseWriter, r *http.Request) {}
+func (app *application) getPrivateMessagesHandler(w http.ResponseWriter, r *http.Request) {
+	userID, err := strconv.Atoi(r.URL.Path[len("/chat/private/"):])
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
 
-func (app *application) getGroupMessageHandler(w http.ResponseWriter, r *http.Request) {}
+	user := app.contextGetUser(r)
+
+	messages, err := app.models.Messages.GetPrivateMessages(user.ID, int64(userID))
+
+	if err != nil {
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			app.notFoundResponse(w, r)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+	err = app.writeJSON(w, http.StatusOK, envelope{"messages": messages}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+func (app *application) getGroupMessageHandler(w http.ResponseWriter, r *http.Request) {
+	groupID, err := strconv.Atoi(r.URL.Path[len("/chat/group/"):])
+	if err != nil {
+		app.badRequestResponse(w, r, err)
+		return
+	}
+
+	messages, err := app.models.Messages.GetGroupMessages(int64(groupID))
+	if err != nil {
+		switch {
+		case errors.Is(err, data.ErrRecordNotFound):
+			app.notFoundResponse(w, r)
+		default:
+			app.serverErrorResponse(w, r, err)
+		}
+		return
+	}
+
+	err = app.writeJSON(w, http.StatusOK, envelope{"messages": messages}, nil)
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+	}
+}
+
+func (app *application) getChatList(w http.ResponseWriter, r *http.Request) {
+	user := app.contextGetUser(r)
+	
+	app.models.Messages.GetChatList(user.ID)
+}

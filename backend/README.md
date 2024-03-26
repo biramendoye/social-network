@@ -3,33 +3,38 @@
 ```bash
 
 # register
-curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "kassa@gmail.com",
-"password": "secretpassword",
-"firstname": "amadou",
-"lastname": "Diallo",
-"dob": "1990-01-01",
-"avatar": "http://example.com/avatar.jpg",
-"nickname": "tidiane",
-"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-}' \
- localhost:11111/users/register
 
 curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "moussa@gmail.com",
-"password": "moussadiop",
-"firstname": "moussa",
-"lastname": "diop",
-"dob": "1996-01-01",
-"avatar": "http://example.com/avatar.jpg",
-"nickname": "moudiop",
-"bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-}' \
- localhost:11111/users/register
+  -F "email=kassa@gmail.com" \
+  -F "password=secretpassword" \
+  -F "firstname=amadou" \
+  -F "lastname=Diallo" \
+  -F "dob=1990-01-01" \
+  -F "nickname=tidiane" \
+  -F "bio=Lorem ipsum dolor sit amet, consectetur adipiscing elit." \
+  localhost:11111/users/register
+
+
+curl -i -X POST \
+  -F "email=moussa@gmail.com" \
+  -F "password=moussadiop" \
+  -F "firstname=moussa" \
+  -F "lastname=diop" \
+  -F "dob=1996-01-01" \
+  -F "nickname=moudiop" \
+  -F "bio=Lorem ipsum dolor sit amet, consectetur adipiscing elit." \
+  localhost:11111/users/register
+
+  
+ curl -i -X POST \
+  -F "email=birame@gmail.com" \
+  -F "password=biramendoye" \
+  -F "firstname=birame" \
+  -F "lastname=ndoye" \
+  -F "dob=1996-01-01" \
+  -F "nickname=ndoyebirame" \
+  -F "bio=Lorem ipsum dolor sit amet, consectetur adipiscing elit." \
+  localhost:11111/users/register
 
 # login
 curl -i -X POST \
@@ -40,13 +45,7 @@ curl -i -X POST \
 }' \
  localhost:11111/users/login
 
- curl -i -X POST \
- -H "Content-Type: application/json" \
- -d '{
-"email": "kassa@gmail.com",
-"password": "secretpassword"
-}' \
- localhost:11111/users/login
+ 
 
 # new post
  curl -X POST -H "Authorization: Bearer 5N4WC54E5JGHNMKF6AHOX46NFU" -F 'image=@../python.jpg' -F 'content=Ceci est un test' -F 'status=private' localhost:11111/posts/create
@@ -64,7 +63,11 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer HNILWDEDSEJRB
 curl -H "Content-Type: application/json" -H "Authorization: Bearer CFJQXKAKGVPT4OUYJRKGDHEO4Q" 'localhost:11111/users/profile/6'
 
 #request friendship
-curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer HNILWDEDSEJRBKE42EXM6QCPR4" -d '{"follower":3}' 'localhost:11111/followers/follow'
+<<<<<<< HEAD
+curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":29}' 'localhost:11111/followers/follow'
+=======
+curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer B3UGOA5LOGBXXTBU2DZBZMGTCA" -d '{"follower":2}' 'localhost:11111/followers/follow'
+>>>>>>> origin/bindoye
 
 # update status friendship
 curl -X PUT -H "Content-Type: application/json" -H "Authorization: Bearer KZTQHDCC6MA2NQ7YSLNKX4JBCM" -d '{"follower":2, "status":"acc"}' 'localhost:11111/followers/status'
@@ -101,18 +104,21 @@ curl -H "Content-Type: application/json" -H "Authorization: Bearer KWUP4KIUQ27XI
 # pour inviter un utilisateur à rejoindre un groupe
 curl -H "Content-Type: application/json" -H "Authorization: Bearer KWUP4KIUQ27XIGEI4R4W6BY3MY" 'localhost:11111/groups/invite/member?group-id=1&guess-id=2'
 
-#Pour accepter um membre qui demande à inscrire à un groupe par l'admin
-curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/accept/admin?group-id=1&guess-id=1'
+#Pour accepter ou refuser um membre qui demande à inscrire à un groupe par l'admin
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/response/admin?group-id=1&guess-id=1&status=rejected'
 
-#Pour qu'un utilisateur accepte la demande d'adhésion à un groupe
-curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/accept/user?group-id=1'
+#Pour qu'un utilisateur accepte  ou refuse la demande d'adhésion à un groupe
+curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/response/user?group-id=1&status=accepted'
 
 #Pour lister les groupes suggérés par un utilisateur
-curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/suggested-group'
+curl -H "Content-Type: application/json" -H "Authorization: Bearer 2RTBIJ7CG5YF73HJVFUD3O5IOM" 'localhost:11111/groups/list/suggested-group'
 
 #Pour lister les groupes en demand
 curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/demand-group'
 
 #Pour lister les groupes acceptés par un utilisateur
 curl -H "Content-Type: application/json" -H "Authorization: Bearer EQE64I6KOMVEZENL5DQ4BK56L4" 'localhost:11111/groups/list/accepted-group'
+
+#Pour lister les membres d'un group
+curl -H "Content-Type: application/json" -H "Authorization: Bearer JGXZ75YH6KXMKSGS3T4X3AYWKA" 'localhost:11111/groups/list/members?group-id=2'
 ```

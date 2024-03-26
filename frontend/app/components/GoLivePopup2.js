@@ -18,8 +18,11 @@ export default function GoLivePopup2() {
 
   useEffect(() => {
     tokend = localStorage.getItem("token");
-    setIsPostButtonDisabled(!image && !content);
-  }, [image, content]);
+    setIsPostButtonDisabled(
+      (!image && !content) ||
+        (status === "followers" && selectedFollowers.length === 0)
+    );
+  }, [image, content, status, selectedFollowers]);
 
   const handleContentChange = (e) => {
     setContent(e.target.value);

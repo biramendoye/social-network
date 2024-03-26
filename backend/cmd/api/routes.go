@@ -38,23 +38,31 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/groups/create", Chain(app.CreateGroupHandler, app.MustAuth(), app.Method(http.MethodPost)))
 	router.HandleFunc("/groups/demand/member", Chain(app.DemandJoinGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/invite/member", Chain(app.InviteJoinGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
-	router.HandleFunc("/groups/accept/admin", Chain(app.AcceptJoinByAdminHandler, app.MustAuth(), app.Method(http.MethodGet)))
-	router.HandleFunc("/groups/accept/user", Chain(app.AcceptJoinByUserHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/groups/response/admin", Chain(app.ResponseJoinByAdminHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/groups/response/user", Chain(app.ResponseJoinByUserHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/list/accepted-group", Chain(app.ListAcceptedGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/list/demand-group", Chain(app.ListDemandGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/groups/list/suggested-group", Chain(app.ListSuggestedGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/groups/list/members", Chain(app.ListMemberGroupHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	
+	//EVENTS
+	router.HandleFunc("/event/info", Chain(app.ParticipantEventHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/event/participate", Chain(app.ParticipateEventHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/event/create", Chain(app.CreateEventHandler, app.MustAuth(), app.Method(http.MethodPost)))
 
 	// NOTIFICATIONS
 	router.HandleFunc("/notifications", Chain(app.getNotificationHandler, app.Method(http.MethodGet)))
 
 	// MESSAGES
-	router.HandleFunc("/messages", Chain(app.socketMessageHandler, app.MustAuth(), app.Method(http.MethodPost)))
-	router.HandleFunc("/messages/private", Chain(app.getPrivateMessagesHandler, app.MustAuth(), app.Method(http.MethodGet)))
-	router.HandleFunc("/messages/group", Chain(app.getGroupMessageHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/chat/ws", Chain(app.socketMessageHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	router.HandleFunc("/chat/private/", Chain(app.getPrivateMessagesHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/chat/group/", Chain(app.getGroupMessageHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/chat/list", Chain(app.getChatList, app.MustAuth(), app.Method(http.MethodGet)))
+
 
 	// STATIC FILES
 	fileServer := http.FileServer(http.Dir(app.config.imagesFolder))
 	router.Handle("/static/", http.StripPrefix("/static", fileServer))
 
-	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.EnableCORS(), app.Authenticate())
+	return Chain(http.HandlerFunc(router.ServeHTTP), app.RecoverPanic(), app.Authenticate(),app.EnableCORS())
 }

@@ -24,7 +24,6 @@ export default function MainContent() {
   const [followers, setFollowers] = useState([]);
   const [thumbnail, setThumbnail] = useState(null);
 
-
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -80,6 +79,7 @@ export default function MainContent() {
         .catch((error) => {
           // Handle any errors
           console.error(error);
+          router.push("/signin");
         });
     };
 
@@ -195,6 +195,8 @@ export default function MainContent() {
   if (!isAuthenticated) {
     return null;
   }
+  console.log("-----user------------", user)
+
   return (
     <>
       {/* Main Content start */}
