@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"log/slog"
+	"net/http"
 	"os"
 	"social-network/internal/data"
 	"sync"
@@ -44,11 +45,13 @@ func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
 
 	app := application{
-		config:   cfg,
-		logger:   logger,
-		upgrader: websocket.Upgrader{},
-		mutex:    sync.RWMutex{},
-		clients:  make(map[int]*websocket.Conn),
+		config: cfg,
+		logger: logger,
+		upgrader: websocket.Upgrader{
+			CheckOrigin: func(r *http.Request) bool { return true },
+		},
+		mutex:   sync.RWMutex{},
+		clients: make(map[int]*websocket.Conn),
 	}
 
 	db, err := data.OpenDB(cfg.dbName)
