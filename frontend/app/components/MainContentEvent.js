@@ -7,7 +7,7 @@ export default function MainContentEvent({id}) {
   const router = useRouter();
   const [status, setStatus] = new useState("")
   const [error, setError] = new useState("")
-  const [message, seMessage] = new useState("")
+  const [message, setMessage] = new useState("")
   const [event, setEvent] = new useState({})
   const [participated, setParticipated] = new useState([])
   const [notParticipated, setNotParticipated] = new useState([])
@@ -29,7 +29,8 @@ export default function MainContentEvent({id}) {
               router.push("/signin");
             }else{
               const error = await response.json()
-              setError(error)
+              console.log(error)
+              setError("error when loading data")
             }
           }    
         } catch (error) {
@@ -57,8 +58,8 @@ export default function MainContentEvent({id}) {
          // console.log("data group------:", datagroup)
           setStatus(dataEvent.status)
           setEvent({...dataEvent.event_infos})
-          if (dataEvent.participant.length === 0){
-            setMessage("There are no for this event")
+          if (dataEvent.participant=== null){
+            setMessage("There are no participant for this event")
             return
           }
           if (Array.isArray(dataEvent.participant)){
@@ -72,7 +73,8 @@ export default function MainContentEvent({id}) {
             router.push("/signin");
           }else{
             const error = await response.json()
-            setError(error)
+            console.log(error)
+            setError("error when loading data")
           }
   
         }    

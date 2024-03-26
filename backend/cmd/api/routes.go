@@ -48,6 +48,8 @@ func (app *application) routes() http.Handler {
 	//EVENTS
 	router.HandleFunc("/event/info", Chain(app.ParticipantEventHandler, app.MustAuth(), app.Method(http.MethodGet)))
 	router.HandleFunc("/event/participate", Chain(app.ParticipateEventHandler, app.MustAuth(), app.Method(http.MethodGet)))
+	router.HandleFunc("/event/create", Chain(app.CreateEventHandler, app.MustAuth(), app.Method(http.MethodPost)))
+
 	// NOTIFICATIONS
 	router.HandleFunc("/notifications", Chain(app.getNotificationHandler, app.Method(http.MethodGet)))
 

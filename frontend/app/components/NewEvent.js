@@ -1,21 +1,24 @@
 import React, { useState } from 'react';
 import { useRouter } from "next/router";
 
-export default function EventForm() {
+export default function EventForm({id}) {
+ // console.log("--------id-------", id)
   const router = useRouter();
-
-  const [formData, setFormData] = useState({
+  // let url = window.location.href
+  //  id = url.match(/\d+$/)[0];
+  let [formData, setFormData] = useState({
     eventName: '',
     eventDescription: '',
     eventDate: '',
-    attendance: 'going' // Nouveau champ pour l'assistance
+    attendance: 'going',
+    groupId: id // Nouveau champ pour l'assistance
   });
 
   const [formErrors, setFormErrors] = useState({
     eventName: '',
     eventDescription: '',
     eventDate: '',
-    attendance: '' // Erreur de validation pour l'assistance
+    attendance: '',
   });
 
   const [error, setError] = useState(""); 
@@ -33,6 +36,7 @@ export default function EventForm() {
     const token = localStorage.getItem("token");
     if (validateForm()) {
       try {
+        console.log("form data:", formData)
         const response = await fetch('http://localhost:11111/event/create', {
           method: 'POST',
           headers: {
@@ -43,12 +47,13 @@ export default function EventForm() {
         });
         if (response.ok) {
           // Réinitialiser le formulaire
-          setFormData({
-            eventName: '',
-            eventDescription: '',
-            eventDate: '',
-            attendance: 'going' // Réinitialiser l'assistance
-          });
+          // setFormData({
+          //   eventName: '',
+          //   eventDescription: '',
+          //   eventDate: '',
+          //   attendance: 'going',
+          //   groupID: id // Réinitialiser l'assistance
+          // });
           let event = await response.json()
           const eventURL = `/event/${event.event.id}`
           router.push(eventURL);
@@ -94,7 +99,7 @@ export default function EventForm() {
     setFormErrors(errors);
     return valid;
   };
-
+//console.log("form datet init::::::", formData)
   return (
     <div className="container mt-5">
       <div className="row justify-content-center">
@@ -131,7 +136,7 @@ export default function EventForm() {
                     <label  htmlFor="going">
                       Going
                     </label>
-                    <input type="radio" name="attendance" id="notGoing" value="not going" checked={formData.attendance === 'not going'} onChange={handleChange} />
+                    <input type="radio" name="attendance" id="notGoing" value="not_going" checked={formData.attendance === 'not_going'} onChange={handleChange} />
                     <label htmlFor="notGoing">
                       Not Going
                     </label>

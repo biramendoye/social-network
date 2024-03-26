@@ -44,7 +44,7 @@ export default function MainContentGroup(){
       joinGroup()
   }
   async function fetchGroups() {
-  //localStorage.setItem("token", "3FFW4IIOE4SDI5XMUB5BI3FPDU")
+  localStorage.setItem("token", "KS2OKLV7TTAERB6FKOJHD63AFU")
   const token = localStorage.getItem("token");
   console.log("token:", token)
     try {
