@@ -20,9 +20,10 @@ type Message struct {
 }
 
 type Chat struct {
-	EntityID    int    `json:"entity"`
+	EntityID    int64  `json:"entity"`
 	Type        string `json:"type"`
 	Name        string `json:"name"`
+	Avatar      string `json:"avatar"`
 	LastMessage string `json:"last_message"`
 }
 
@@ -169,12 +170,14 @@ func (m MessageModel) GetChatList(userID int64) ([]*Chat, error) {
 		SELECT 
 			combined_result.id,
 			combined_result.name,
+			combined_result.avatar,
 			combined_result.type,
-			private_messages.body   
+			private_messages.body 
 		FROM (
 			SELECT 
 				u.id,
 				u.firstname || ' ' || u.lastname AS name,
+				u.avatar AS avatar,
 				'USER' AS type,
 				MAX(m.created_at) AS last_message_time 
 			FROM users AS u
@@ -188,6 +191,7 @@ func (m MessageModel) GetChatList(userID int64) ([]*Chat, error) {
 			SELECT 
 				g.id,
 				g.title AS name,
+				g.image_url AS avatar,
 				'GROUP' AS type,
 				MAX(gm.created_at) AS last_message_time 
 			FROM groups AS g 
@@ -205,16 +209,21 @@ func (m MessageModel) GetChatList(userID int64) ([]*Chat, error) {
 	if err != nil {
 		return nil, err
 	}
+	defer rows.Close()
 
 	var chatList []*Chat
 
+	var (
+		body sql.NullString
+	)
 	for rows.Next() {
 		var chat Chat
-		err = rows.Scan(&chat.EntityID, &chat.Name, &chat.Type, &chat.LastMessage)
+		err = rows.Scan(&chat.EntityID, &chat.Name, &chat.Avatar, &chat.Type, &body)
 		if err != nil {
 			return nil, err
 		}
 
+		chat.LastMessage = body.String
 		chatList = append(chatList, &chat)
 	}
 	if err = rows.Err(); err != nil {

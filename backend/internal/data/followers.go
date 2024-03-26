@@ -270,3 +270,54 @@ func (f FollowerModel) IsFollower(initiator, target int64) (bool, error) {
 
 	return exists, nil
 }
+
+func (f FollowerModel) AllFriends(userID int64) ([]*Chat, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	query := `
+		SELECT 
+			followers.initiator_id,
+			users.firstname || ' ' || users.lastname AS full_name,
+			users.avatar,
+			'USER' AS type 
+		FROM followers 
+		JOIN users 
+		ON followers.initiator_id = users.id 
+		WHERE followers.status = 'accepted' AND followers.target_id = ? 
+
+		UNION 
+
+		SELECT 
+			followers.target_id,
+			users.firstname || ' ' || users.lastname AS full_name,
+			users.avatar,
+			'USER' AS type 
+		FROM followers 
+		JOIN users 
+		ON followers.target_id = users.id 
+		WHERE followers.status = 'accepted' AND followers.initiator_id = ?`
+
+	args := []interface{}{userID, userID}
+	rows, err := f.DB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, err
+	}
+
+	var chatList []*Chat
+
+	for rows.Next() {
+		var chat Chat
+		err = rows.Scan(&chat.EntityID, &chat.Name, &chat.Avatar, &chat.Type)
+		if err != nil {
+			return nil, err
+		}
+
+		chatList = append(chatList, &chat)
+	}
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return chatList, nil
+}

@@ -1,7 +1,6 @@
 import emojiData from "emojilib";
 import "@/styles/Home.module.css";
 import { useState, useRef, useEffect } from "react";
-import { data } from "jquery";
 
 function handleScroll() {
   const ulElement = document.querySelector(".main-chat-box");
@@ -35,6 +34,7 @@ export default function MainContentPorfilChat() {
   const [interlocutor, setInterlocutor] = useState({name: "", image:""});
   const [isupdateData, setIsupdateData] = useState(false);
   const mainChatBoxRef = useRef(null); 
+  const [type, setType] = useState("") 
 
 
   useEffect(() => {
@@ -51,18 +51,29 @@ export default function MainContentPorfilChat() {
 
     ws.onopen = () => {
       // console.log("WebSocket is open now.");
-      ws.send(
-        JSON.stringify({
-          message: inputText,
-          receiver_id: +receiverID,
-          group_id: 0,
-          entity: "private",
-        })
-      );
+      if (type === "USER") {
+        websocket.send(
+          JSON.stringify({
+            message: inputText,
+            receiver_id: +receiverID,
+            group_id: 0,
+            entity: "private",
+          })
+        );
+      } else if (type === "GROUP") {
+        websocket.send(
+          JSON.stringify({
+            message: inputText,
+            receiver_id: 0,
+            group_id: +receiverID,
+            entity: "group",
+          })
+        );
+      }
     };
 
     ws.onmessage = (event) => {
-      // console.log("RESPONSE $: " + event.data);
+      console.log("RESPONSE $: " + event.data);
     setIsupdateData(true)
       
     };
@@ -98,14 +109,28 @@ export default function MainContentPorfilChat() {
   const handleSubmit = (event) => {
     event.preventDefault();
     if (websocket && websocket.readyState === WebSocket.OPEN) {
-      websocket.send(
-        JSON.stringify({
-          message: inputText,
-          receiver_id: +receiverID,
-          group_id: 0,
-          entity: "private",
-        })
-      );
+
+      if (type === "USER") {
+        websocket.send(
+          JSON.stringify({
+            message: inputText,
+            receiver_id: +receiverID,
+            group_id: 0,
+            entity: "PRIVATE",
+          })
+        );
+      } else if (type === "GROUP") {
+        websocket.send(
+          JSON.stringify({
+            message: inputText,
+            receiver_id: 0,
+            group_id: +receiverID,
+            entity: "GROUP",
+          })
+        );
+      }
+
+      // console.log("TYPE: ", type);
  
       // console.log("id sub:", receiverID);
       // console.log("Message envoyé :", inputText);
@@ -185,7 +210,7 @@ export default function MainContentPorfilChat() {
         const data = await response.json();
         if (response.ok) {
           setChats(data.chats);
-          // console.log("CHATS: ",chats);
+          console.log("CHATS: ",data.chats);
         } else {
         }
       } catch (err) {
@@ -204,12 +229,14 @@ export default function MainContentPorfilChat() {
     setReceiverID(chatEntity);
     // console.log("ID: ", chatEntity);
     setShowForm(true);
- 
+    setType(event.currentTarget.dataset.type)
+
+ console.log("typ3: ", event.currentTarget.dataset.type);
     for (let i = 0; i < chats.length; i++) {
-   
-      if (+chats[i].entity === +chatEntity) {
+      if (+chats[i].entity === +event.currentTarget.dataset.entity && chats[i].type === event.currentTarget.dataset.type) {
         // setInterlocutor(chats[i].name)
         interlocutor.name = chats[i].name
+        interlocutor.image = chats[i].avatar
         break; 
       }
     }
@@ -223,11 +250,15 @@ export default function MainContentPorfilChat() {
     // if (!setIsAuthenticated) {
     //   router.push("/signin");
     // }
+      let msg =`http://localhost:11111/chat/private/${receiverID}`
+      
+      if (type==="GROUP"){
+        msg =`http://localhost:11111/chat/group/${receiverID}`
+      }
 
     const fetchData = async () => {
       try {
-        const response = await fetch(
-          `http://localhost:11111/chat/private/${receiverID}`,
+        const response = await fetch(msg,
           {
             method: "GET",
             headers: {
@@ -308,15 +339,20 @@ websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"e
                         {chats && chats.map((chat, index) => (
                           <div
                             className="text-start d-flex justify-content-between chat-single p-4 mb-2"
+                            data-type={chat.type}
                             data-entity={chat.entity}
-                            onClick={handleGetID}
+                            onClick={handleGetID} 
+                            key={index}
                           >
                             <div className="d-flex gap-2 align-items-center">
                               <div className="avatar">
                                 <img
                                   className="avatar-img max-un"
-                                  src="assets/images/avatar-6.png"
+                                  src={chat.avatar}
                                   alt="avatar"
+                                  width={50}
+                                  height={50}
+                                  style={{borderRadius: "50px"}}
                                 />
                               </div>
                               <div className="text-area">
@@ -342,7 +378,7 @@ websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"e
                 <div className="main">
                   <div className="chat-head py-4 px-5 d-center justify-content-between">
                     <div className="d-flex gap-4 align-items-center">
-                      <img src="assets/images/avatar-2.png" alt="image" />
+                      <img src= {interlocutor.image} alt="image" width={50} height={50}  style={{borderRadius: "50px"}}/>
                       <div className="profile-status">
                         <h5 className="m-0">
                           <a href="/profilpost" className="m-0">

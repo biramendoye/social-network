@@ -80,27 +80,28 @@ func (app *application) socketMessageHandler(w http.ResponseWriter, r *http.Requ
 		}
 		// *************
 
-		fmt.Printf("\nNEW MESSAGE SOCKET %v, %v => %v\n\n", input.ReceiverID, input.GroupID, input.Message)
+		fmt.Printf("\nNEW MESSAGE SOCKET %v, %v => %v >> %v\n\n", input.ReceiverID, input.GroupID, input.Message, input.Entity)
 
 		// sending message
-		if input.ReceiverID != 0 {
+		if input.ReceiverID != 0 && input.Entity == "PRIVATE" {
 			jsonData := app.toJSON(input.ReceiverID, 0, input.Message, "PRIVATE")
 			if err := conn.WriteMessage(websocket.TextMessage, jsonData); err != nil {
 				app.logger.Error("error sending message", slog.Group("user", "id", user.ID))
 				continue
 			}
-
+			
+			fmt.Println("here")
 			if receiverConn, ok := app.clients[input.ReceiverID]; ok {
 				if err := receiverConn.WriteMessage(websocket.TextMessage, data); err != nil {
 					app.logger.Error("error sending message to ", slog.Group("user", "id", input.ReceiverID))
 					continue
 				}
 			}
-
+			
 			app.saveMessage(input.Message, input.ReceiverID, int(user.ID), "private")
 		}
 
-		if input.GroupID != 0 {
+		if input.GroupID != 0 && input.Entity == "GROUP" {
 			// get all members of the group
 			groupMembers, err := app.models.Groups.GetMembersInfo(input.GroupID)
 			if err != nil {
@@ -178,10 +179,59 @@ func (app *application) getGroupMessageHandler(w http.ResponseWriter, r *http.Re
 func (app *application) getChatList(w http.ResponseWriter, r *http.Request) {
 	user := app.contextGetUser(r)
 
-	chatList, err := app.models.Messages.GetChatList(user.ID)
+	allfriends, err := app.models.Followers.AllFriends(user.ID)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 		return
+	}
+
+	groups, err := app.models.Groups.GetGroups(int(user.ID))
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	chatList, err := app.models.Messages.GetChatList(user.ID)
+	if err != nil {
+		fmt.Println("here")
+
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	var find bool
+	for _, friend := range allfriends {
+		for _, user := range chatList {
+			if friend.EntityID == user.EntityID {
+				find = true
+			}
+		}
+
+		if !find {
+			chatList = append(chatList, friend)
+		}
+
+		find = false
+	}
+
+	for _, group := range groups {
+		for _, user := range chatList {
+			if group.ID == user.EntityID && user.Type == "GROUP" {
+				find = true
+			}
+		}
+
+		if !find {
+			chatList = append(chatList, &data.Chat{
+				EntityID: group.ID,
+				Type:     "GROUP",
+				Name:     group.Title,
+				Avatar:   group.ImageCouverture,
+			})
+		}
+
+		find = false
+
 	}
 
 	err = app.writeJSON(w, http.StatusOK, envelope{"chats": chatList}, nil)
