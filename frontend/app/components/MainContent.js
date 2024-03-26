@@ -16,7 +16,7 @@ export default function MainContent() {
   const [user, setUser] = useState({});
   const [comments, setComments] = useState([]);
   const [token, setToken] = useState(localStorage.getItem("token"));
-  const [comment, setComment] = useState(null);
+  const [comment, setComment] = useState("");
   const [file, setFile] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -73,8 +73,8 @@ export default function MainContent() {
           setPosts(data1.posts);
           setUser(data1.user);
           setFollowers(data2.followers)
-          console.log("papa", data2);
-          console.log("Donnée1: ", data1.posts);
+          // console.log("papa", data2);
+          // console.log("Donnée1: ", data1.posts);
         })
         .catch((error) => {
           // Handle any errors
@@ -100,7 +100,7 @@ export default function MainContent() {
       );
 
       if (response.ok) {
-        console.log("ali");
+        // console.log("ali");
       } else {
         console.error("Failed to like the post");
       }
@@ -110,7 +110,7 @@ export default function MainContent() {
   };
   const handleSubmit = async (e, postId) => {
 
-    console.log(postId);
+    // console.log(postId);
     e.preventDefault();
     setIsLoading(true);
     setSelectedPostId(postId);
@@ -133,11 +133,11 @@ export default function MainContent() {
 
       if (response.ok) {
 
-        console.log("comme:", comments);
+        // console.log("comme:", comments);
         handleCommentsClick(postId);
         setComment("");
         setFile(null);
-        console.log("Commentaire envoyé avec succès");
+        // console.log("Commentaire envoyé avec succès");
       } else {
         const data = await response.json();
         setError(data.error || "Erreur lors de l'envoi du commentaire");
@@ -159,7 +159,7 @@ export default function MainContent() {
     setThumbnail(null)
     setSelectedPostId(postId);
     setShowForm(true);
-    console.log(postId);
+    // console.log(postId);
     const postcomments = fetch(
       `http://localhost:11111/comments/list?id-post=${postId}`,
       {
@@ -181,7 +181,7 @@ export default function MainContent() {
             setComments(data1.comments);
           }
 
-          console.log("Donnée2: ", data1.comments);
+          // console.log("Donnée2: ", data1.comments);
         })
         .catch((error) => {
           // Handle any errors
@@ -201,6 +201,7 @@ export default function MainContent() {
     <>
       {/* Main Content start */}
       <main className="main-content sidebar-content">
+      {user &&(
         <div className="container-fluid">
           <div className="row justify-content-between">
             <div className="col-xxl-3 col-xl-3 col-lg-4 col-6 cus-z2">
@@ -543,7 +544,7 @@ export default function MainContent() {
                                     <div className="top-area px-4 py-3 d-flex gap-3 align-items-start justify-content-between">
                                       <div className="title-area">
                                         <h6 className="m-0 mb-3">
-                                          <a href="public-profile-post.html">
+                                          <a >
                                             {decodeURIComponent(
                                               comment.author_first_name
                                             )}{" "}
@@ -643,6 +644,7 @@ export default function MainContent() {
             </div>
           </div>
         </div>
+        )}
       </main>
       {/* Main Content end */}
     </>
