@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"social-network/internal/data"
 	"strconv"
+	"strings"
 
 	"github.com/gorilla/websocket"
 )
@@ -74,7 +75,7 @@ func (app *application) socketMessageHandler(w http.ResponseWriter, r *http.Requ
 			continue
 		}
 
-		if input.Message == "" {
+		if strings.TrimSpace(input.Message) == "" {
 			app.logger.Warn("bad socket message", slog.Group("error", "message", "empty message"))
 			continue
 		}
@@ -89,7 +90,7 @@ func (app *application) socketMessageHandler(w http.ResponseWriter, r *http.Requ
 				app.logger.Error("error sending message", slog.Group("user", "id", user.ID))
 				continue
 			}
-			
+
 			fmt.Println("here")
 			if receiverConn, ok := app.clients[input.ReceiverID]; ok {
 				if err := receiverConn.WriteMessage(websocket.TextMessage, data); err != nil {
@@ -97,7 +98,7 @@ func (app *application) socketMessageHandler(w http.ResponseWriter, r *http.Requ
 					continue
 				}
 			}
-			
+
 			app.saveMessage(input.Message, input.ReceiverID, int(user.ID), "private")
 		}
 
