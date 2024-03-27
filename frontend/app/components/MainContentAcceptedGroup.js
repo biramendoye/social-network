@@ -79,14 +79,23 @@ export default function MainContentAcceptedGroup(){
                 </a>
               </li>
               <li>
-                <a href="group.html" className="d-flex gap-4">
-                  <i className="material-symbols-outlined mat-icon">
-                    {" "}
-                    workspaces{" "}
-                  </i>
-                  <span>Group</span>
-                </a>
-              </li>
+                    <a href="/group" className="d-flex gap-4">
+                      <i className="material-symbols-outlined mat-icon">
+                        {" "}
+                        group{" "}
+                      </i>
+                      <span>Group</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/group/new" className="d-flex gap-4">
+                      <i className="material-symbols-outlined mat-icon">
+                        {" "}
+                        group_add{" "}
+                      </i>
+                      <span>New Group</span>
+                    </a>
+                  </li>
             </ul>
           </div>
         </div>
@@ -113,7 +122,7 @@ export default function MainContentAcceptedGroup(){
               </li>
             </ul>
             <div className="btn-item">
-              <a href="#" className="cmn-btn gap-1">
+              <a href="/group/new" className="cmn-btn gap-1">
                 <i className="material-symbols-outlined mat-icon"> add </i>
                 Create Group
               </a>

@@ -1,5 +1,4 @@
 package main
-
 type User struct {
 	ID          int
 	Email       string `json:"email"`
@@ -11,23 +10,21 @@ type User struct {
 	Nickname    string `json:"nickname"`
 	Bio         string `json:"bio"`
 }
-
 type Post struct {
 	Content  string `json:"content"`
 	ImageURL string `json:"image"`
 	Status   string `json:"status"`
 }
-
 type AuthResponse struct {
 	AuthenticationToken struct {
 		Token  string `json:"token"`
 		Expiry string `json:"expiry"`
 	} `json:"authentication_token"`
 }
-
 type Group struct {
 	Title           string `json:"title"`
 	Description     string `json:"decription"`
 	ImageCouverture string `json:"group_image"`
 	AdminID         int64  `json:"admin_id"`
 }
+

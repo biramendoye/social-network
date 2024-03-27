@@ -22,6 +22,8 @@ type User struct {
 	ProfileStatus string    `json:"status"`
 	OnlineStatus  int       `json:"isonline"`
 	CreatedAt     time.Time `json:"createdat"`
+	StatusGroup   string    `json:"statusgroup"`
+	StatusEvent   string    `json:"statusevent"`
 	// Relationship will help us to know the relationship between two users
 	Relationship string `json:"relationship"`
 }
@@ -344,6 +346,48 @@ ORDER BY firstname,lastname`
 	}
 
 	return users, nil
+}
+
+func (u UserModel) GetAllUsers() ([]User, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+	query := `
+	SELECT 
+		id,
+		firstname,
+		lastname,
+		avatar
+	FROM users`
+
+	rows, err := u.DB.QueryContext(ctx, query)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	users := []User{}
+
+	for rows.Next() {
+		var user User
+		err := rows.Scan(
+			&user.ID,
+			&user.FirstName,
+			&user.LastName,
+			&user.Avatar,
+		)
+		if err != nil {
+			return nil, err
+		}
+
+		users = append(users, user)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return users, nil
+
 }
 
 func ValidateUser(v *validator.Validator, user *User) {

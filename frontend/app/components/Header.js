@@ -57,7 +57,7 @@ export default function Header() {
   if (!isAuthenticated) {
     return null;
   }
-  
+  console.log("-----user------------", user)
   return (
     <>
       {/* header-section start */}

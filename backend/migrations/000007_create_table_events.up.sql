@@ -3,10 +3,9 @@ CREATE TABLE IF NOT EXISTS events(
 	title TEXT NOT NULL,
     description TEXT NOT NULL,
 	image_url TEXT DEFAULT "",
-    duration INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
     group_id INTEGER NOT NULL,
-	created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+	date_event DATETIME NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
     FOREIGN KEY (group_id) REFERENCES groups (id) ON DELETE CASCADE
 
