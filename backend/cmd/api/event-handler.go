@@ -47,6 +47,7 @@ func (app *application) CreateEventHandler(w http.ResponseWriter, r *http.Reques
 	groupID, err := strconv.Atoi(input.GroupID)
 	if err != nil {
 		app.badRequestResponse(w, r, err)
+		return
 	}
 	group, err := app.models.Groups.GetGroupInfo(groupID)
 	if err != nil {
@@ -82,6 +83,7 @@ func (app *application) CreateEventHandler(w http.ResponseWriter, r *http.Reques
 	err = app.writeJSON(w, http.StatusCreated, envelope{"event": event}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
+		return
 	}
 
 	// SEND NOTIFICATION
@@ -90,6 +92,7 @@ func (app *application) CreateEventHandler(w http.ResponseWriter, r *http.Reques
 		app.serverErrorResponse(w, r, err)
 		return
 	}
+
 	for _, member := range members {
 		if conn, ok := app.notificationClients[int(member.ID)]; ok {
 			if err := conn.WriteMessage(websocket.TextMessage, []byte(data.NotificationTypeGroupEvent+group.Title)); err != nil {
@@ -162,6 +165,7 @@ func (app *application) ParticipantEventHandler(w http.ResponseWriter, r *http.R
 		fmt.Println("error part2")
 
 		app.serverErrorResponse(w, r, err)
+		return
 	}
 	var participant []data.User
 	var notParticipant []data.User

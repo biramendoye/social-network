@@ -47,6 +47,7 @@ func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.
 	err = app.writeJSON(w, http.StatusCreated, envelope{"success": true}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
+		return
 	}
 
 	// SEND NOTIFICATION

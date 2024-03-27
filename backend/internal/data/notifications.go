@@ -9,8 +9,9 @@ import (
 const (
 	NotificationTypeGroupMessage    = "a new message has been posted in "
 	NotificationTypeGroupInvite     = "you're invited to join a group"
+	NotificationTypeGroupJoin       = "a user request to join"
 	NotificationTypeFriendRequest   = "you have a new friend request"
-	NotificationTypeGroupEvent       = "a new event is available on "
+	NotificationTypeGroupEvent      = "a new event is available on "
 	NotificationProfileStatusChange = "your profile is now private"
 )
 

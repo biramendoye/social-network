@@ -5,24 +5,33 @@ import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 import { data } from "jquery";
 
-
-
 export default function Header() {
   const router = useRouter();
+  const [notifications, setNotifications] = useState([]);
+  const [notificationsNum, setNotificationsNum] = useState(0);
+  const [isNitiView, setIsNitiView] = useState(false);
+
   const handleSignout = () => {
     localStorage.removeItem("token");
     router.push("/signin");
   };
-
+  const handlNotifView = () => {
+    setIsNitiView(true);
+    setNotificationsNum(0);
+  };
   const [websocket, setWebsocket] = useState(null);
 
-    useEffect(() => {
+  useEffect(() => {
     const token = localStorage.getItem("token");
-    const ws = new WebSocket(`ws://localhost:11111/notifications/ws?token=${token}`);
+    const ws = new WebSocket(
+      `ws://localhost:11111/notifications/ws?token=${token}`
+    );
 
     ws.onmessage = (event) => {
       console.log("NOTIFICATION $>: " + event.data);
-      
+      setNotifications((prev) => [...prev, event.data]);
+      setIsNitiView(false);
+      setNotificationsNum((prevNotificationsNum) => prevNotificationsNum + 1);
     };
 
     ws.onerror = (error) => {
@@ -36,10 +45,9 @@ export default function Header() {
     };
   }, []);
 
-
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState({});
-  let ero = ""
+  let ero = "";
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -48,8 +56,6 @@ export default function Header() {
       router.push("/signin");
     }
 
-
-
     const fetchData = async () => {
       try {
         const response = await fetch("http://localhost:11111/posts/list", {
@@ -57,24 +63,22 @@ export default function Header() {
           headers: {
             Authorization: `Bearer ` + token,
           },
-
         });
 
         const data = await response.json();
 
         if (response.ok) {
           setIsAuthenticated(true);
-          setUser(data.user)
+          setUser(data.user);
         } else {
           setIsAuthenticated(false);
-          console.log("Data.error:", data.error)
+          console.log("Data.error:", data.error);
         }
       } catch (err) {
         localStorage.removeItem("token");
         router.push("/signin");
         console.log("errrddd");
       }
-
     };
     fetchData();
   }, []);
@@ -99,7 +103,25 @@ export default function Header() {
                     height={50}
                     style={{ borderRadius: "10px" }}
                   />
-                </a><h5><a href="/" style={{ display: "block", textAlign: "start", marginRight: "20px", marginLeft: "-10px", marginTop: "5px", fontFamily: "Proxima Nova", color: "lightblue", fontWeight: "bold", cursor: "pointer" }}>SOCIAL<br></br>NETWORK</a></h5>
+                </a>
+                <h5>
+                  <a
+                    href="/"
+                    style={{
+                      display: "block",
+                      textAlign: "start",
+                      marginRight: "20px",
+                      marginLeft: "-10px",
+                      marginTop: "5px",
+                      fontFamily: "Proxima Nova",
+                      color: "lightblue",
+                      fontWeight: "bold",
+                      cursor: "pointer",
+                    }}
+                  >
+                    SOCIAL<br></br>NETWORK
+                  </a>
+                </h5>
                 <button className="button search-active d-block d-md-none">
                   <i className="d-center material-symbols-outlined fs-xxl mat-icon">
                     {" "}
@@ -107,7 +129,10 @@ export default function Header() {
                   </i>
                 </button>
 
-                <ul className="navbar-nav feed flex-row gap-xl-20 gap-lg-10 gap-sm-7 gap-1 py-4 py-lg-0 m-lg-auto ms-auto ms-aut align-self-center" style={{ visibility: "hidden" }}>
+                <ul
+                  className="navbar-nav feed flex-row gap-xl-20 gap-lg-10 gap-sm-7 gap-1 py-4 py-lg-0 m-lg-auto ms-auto ms-aut align-self-center"
+                  style={{ visibility: "hidden" }}
+                >
                   <li>
                     <a href="/" className="nav-icon home active">
                       <i className="mat-icon fs-xxl material-symbols-outlined mat-icon">
@@ -138,143 +163,40 @@ export default function Header() {
             </li> */}
                 </ul>
                 <div className="right-area position-relative d-flex gap-3 gap-xxl-6 align-items-center">
-                  <div className="single-item d-none d-lg-block messages-area">
-
-                  </div>
+                  <div className="single-item d-none d-lg-block messages-area"></div>
                   <div className="single-item d-none d-lg-block messages-area notification-area">
                     <div className="notification-btn cmn-head position-relative">
-                      <div className="icon-area d-center position-relative">
+                      <div
+                        className="icon-area d-center position-relative"
+                        onClick={handlNotifView}
+                      >
                         <i className="material-symbols-outlined mat-icon">
                           notifications
                         </i>
-                        <span className="abs-area position-absolute d-center mdtxt">
-                          3
-                        </span>
+                        {!isNitiView && notificationsNum !== 0 && (
+                          <span className="abs-area position-absolute d-center mdtxt">
+                            {notificationsNum}
+                          </span>
+                        )}
                       </div>
                     </div>
                     <div className="main-area p-5 notification-content">
                       <h5 className="mb-8">Notification</h5>
-                      <div className="single-box p-0 mb-7">
-                        <a
-                          href="./profilnotification"
-                          className="d-flex justify-content-between align-items-center"
-                        >
-                          <div className="left-item position-relative d-inline-flex gap-3">
-                            <div className="avatar position-relative d-inline-flex">
-                              <Image
-                                className="avatar-img max-un"
-                                src={image1}
-                                alt="avatar"
-                              />
-                              <Image
-                                className="abs-item position-absolute max-un"
-                                src={image1}
-                                alt="icon"
-                              />
+
+                      {notifications.map((notification, index) => (
+                        <div key={index} className="single-box p-0 mb-7">
+                          <a className="d-flex justify-content-between align-items-center">
+                            <div className="left-item position-relative d-inline-flex gap-3">
+                              <div className="text-area">
+                                <p className="mdtxt">{notification}</p>
+                              </div>
                             </div>
-                            <div className="text-area">
-                              <h6 className="m-0 mb-1">Piter Maio</h6>
-                              <p className="mdtxt">Comment on your post</p>
+                            <div className="time-remaining">
+                              {/* <p className="mdtxt">Time</p> */}
                             </div>
-                          </div>
-                          <div className="time-remaining">
-                            <p className="mdtxt">Just now</p>
-                          </div>
-                        </a>
-                      </div>
-                      <div className="single-box p-0 mb-7">
-                        <a
-                          href="./profilnotification"
-                          className="d-flex justify-content-between align-items-center"
-                        >
-                          <div className="left-item position-relative d-inline-flex gap-3">
-                            <div className="avatar position-relative d-inline-flex">
-                              <Image
-                                className="avatar-img max-un"
-                                src={image1}
-                                alt="avatar"
-                              />
-                              <Image
-                                className="abs-item position-absolute max-un"
-                                src={image1}
-                                alt="icon"
-                              />
-                            </div>
-                            <div className="text-area">
-                              <h6 className="m-0 mb-1">Kathryn Murphy</h6>
-                              <p className="mdtxt">Like your photo</p>
-                            </div>
-                          </div>
-                          <div className="time-remaining">
-                            <p className="mdtxt">2min</p>
-                          </div>
-                        </a>
-                      </div>
-                      <div className="single-box p-0 mb-7">
-                        <a
-                          href="./profilnotification"
-                          className="d-flex justify-content-between align-items-center"
-                        >
-                          <div className="left-item position-relative d-inline-flex gap-3">
-                            <div className="avatar position-relative d-inline-flex">
-                              <Image
-                                className="avatar-img max-un"
-                                src={image1}
-                                alt="avatar"
-                              />
-                              <Image
-                                className="abs-item position-absolute max-un"
-                                src={image1}
-                                alt="icon"
-                              />
-                            </div>
-                            <div className="text-area">
-                              <h6 className="m-0 mb-1">Jacob Jones</h6>
-                              <p className="mdtxt">Sent you a request</p>
-                            </div>
-                          </div>
-                          <div className="time-remaining">
-                            <p className="mdtxt">1hr</p>
-                          </div>
-                        </a>
-                        <div className="d-flex gap-3 mt-4">
-                          <button className="cmn-btn">Accept</button>
-                          <button className="cmn-btn alt">Delete</button>
+                          </a>
                         </div>
-                      </div>
-                      <div className="single-box p-0 mb-7">
-                        <a
-                          href="./profilnotification"
-                          className="d-flex justify-content-between align-items-center"
-                        >
-                          <div className="left-item position-relative d-inline-flex gap-3">
-                            <div className="avatar position-relative d-inline-flex">
-                              <Image
-                                className="avatar-img max-un"
-                                src={image1}
-                                alt="avatar"
-                              />
-                              <Image
-                                className="abs-item position-absolute max-un"
-                                src={image1}
-                                alt="icon"
-                              />
-                            </div>
-                            <div className="text-area">
-                              <h6 className="m-0 mb-1">Kathryn Murphy</h6>
-                              <p className="mdtxt">
-                                officia consequat duis enim...
-                              </p>
-                            </div>
-                          </div>
-                          <div className="time-remaining">
-                            <p className="mdtxt">2hr</p>
-                          </div>
-                        </a>
-                      </div>
-                      <div className="btn-area">
-                        <a href="./profilnotification">See all notification</a>
-                      </div>
+                      ))}
                     </div>
                   </div>
                   <div className="single-item d-none d-lg-block profile-area position-relative">

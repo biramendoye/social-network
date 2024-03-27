@@ -82,12 +82,12 @@ func (app *application) DemandJoinGroupHandler(w http.ResponseWriter, r *http.Re
 	err = app.writeJSON(w, http.StatusCreated, envelope{"group": group}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
-		fmt.Println("--------error4------------")
+		return
 	}
 
 	// SEND NOTIFICATION
 	if conn, ok := app.notificationClients[int(group.AdminID)]; ok {
-		if err := conn.WriteMessage(websocket.TextMessage, []byte(data.NotificationProfileStatusChange)); err != nil {
+		if err := conn.WriteMessage(websocket.TextMessage, []byte(data.NotificationTypeGroupJoin+" "+group.Title)); err != nil {
 			app.logger.Error("error sending message to ", slog.Group("user", "id", group.AdminID))
 		}
 	}
@@ -128,6 +128,7 @@ func (app *application) InviteJoinGroupHandler(w http.ResponseWriter, r *http.Re
 	// to check if the member is accepted
 	if member.Status != "accepted" {
 		app.serverErrorResponse(w, r, err)
+		return
 	}
 	err = app.models.Groups.SendRequest(group.ID, guess.ID, "invitation")
 	if err != nil {
@@ -137,6 +138,7 @@ func (app *application) InviteJoinGroupHandler(w http.ResponseWriter, r *http.Re
 	err = app.writeJSON(w, http.StatusCreated, envelope{"group": group, "user": guess}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
+		return
 	}
 
 	if conn, ok := app.notificationClients[int(guess.ID)]; ok {
@@ -206,7 +208,7 @@ func (app *application) ResponseJoinByAdminHandler(w http.ResponseWriter, r *htt
 	}
 	err = app.models.Groups.UpdateStatus(group.ID, guess.ID, status)
 	if err != nil {
-		fmt.Println("---------erreur2--------------")
+		fmt.Println("---------erreur2--------------", err)
 		app.serverErrorResponse(w, r, err)
 		return
 	}

@@ -316,7 +316,7 @@ export default function MainContent() {
             <div className="col-xxl-5 col-xl-6 col-lg-8 d-flex flex-column gap-7 mt-0 mt-lg-12 mt-xl-0">
               {/* *** Posts* */}
               {posts.map((post, index) => (
-                <div className="post-item d-flex flex-column gap-5 gap-md-7">
+                <div key={index} className="post-item d-flex flex-column gap-5 gap-md-7">
                   <div className="post-single-box p-3 p-sm-5">
                     <div className="top-area pb-5">
                       <div className="profile-area d-center justify-content-between">
@@ -521,7 +521,7 @@ export default function MainContent() {
                         {comments.map(
                           (comment, index) =>
                             post.id === comment.post_id && (
-                              <div
+                              <div key={index}
                                 className="single-comment-area ms-1 ms-xxl-15"
                                 style={{ marginBottom: "10px" }}
                               >
@@ -606,7 +606,7 @@ export default function MainContent() {
 
                       <div className="d-flex flex-column gap-6">
                         {followers && followers.map((follower, index) => (
-                          <div className="profile-area d-center position-relative align-items-center justify-content-between">
+                          <div key={index} className="profile-area d-center position-relative align-items-center justify-content-between">
                             <div className="avatar-item d-flex gap-3 align-items-center">
                               <div className="avatar-item">
                                 <img
