@@ -2,11 +2,14 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
 	"strconv"
 	"time"
+
+	"github.com/gorilla/websocket"
 )
 
 func (app *application) CreateEventHandler(w http.ResponseWriter, r *http.Request) {
@@ -19,7 +22,7 @@ func (app *application) CreateEventHandler(w http.ResponseWriter, r *http.Reques
 		Description  string `json:"eventDescription"`
 		DateCreation string `json:"eventDate"`
 		Going        string `json:"attendance"`
-		GroupID      string    `json:"groupId"`
+		GroupID      string `json:"groupId"`
 	}
 	err := app.readJSON(w, r, &input)
 	fmt.Println("-----event--------: ", input)
@@ -41,8 +44,8 @@ func (app *application) CreateEventHandler(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	// to check if a group with this ID exist
-	groupID, err := strconv.Atoi(input.GroupID);
-	if err != nil{
+	groupID, err := strconv.Atoi(input.GroupID)
+	if err != nil {
 		app.badRequestResponse(w, r, err)
 	}
 	group, err := app.models.Groups.GetGroupInfo(groupID)
@@ -50,7 +53,7 @@ func (app *application) CreateEventHandler(w http.ResponseWriter, r *http.Reques
 		app.serverErrorResponse(w, r, err)
 		return
 	}
-fmt.Println("groupppppppp", group)
+	fmt.Println("groupppppppp", group)
 	event := &data.Event{
 		Title:        input.Name,
 		Description:  input.Description,
@@ -60,7 +63,7 @@ fmt.Println("groupppppppp", group)
 		GroupID:      group.ID,
 		CreatedAt:    date_creation,
 	}
-fmt.Println("event--------------:", group)
+	fmt.Println("event--------------:", group)
 	err = app.models.Events.Insert(event)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
@@ -79,6 +82,20 @@ fmt.Println("event--------------:", group)
 	err = app.writeJSON(w, http.StatusCreated, envelope{"event": event}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
+	}
+
+	// SEND NOTIFICATION
+	members, err := app.models.Groups.GetMembersInfo(int(event.GroupID))
+	if err != nil {
+		app.serverErrorResponse(w, r, err)
+		return
+	}
+	for _, member := range members {
+		if conn, ok := app.notificationClients[int(member.ID)]; ok {
+			if err := conn.WriteMessage(websocket.TextMessage, []byte(data.NotificationTypeGroupEvent+group.Title)); err != nil {
+				app.logger.Error("error sending message to ", slog.Group("user", "id", member.ID))
+			}
+		}
 	}
 }
 
@@ -163,7 +180,7 @@ func (app *application) ParticipantEventHandler(w http.ResponseWriter, r *http.R
 			}
 		}
 	}
-	fmt.Println("error part2", )
+	fmt.Println("error part2")
 
 	err = app.writeJSON(w, http.StatusCreated, envelope{"event_infos": event,
 		"participant":     participant,

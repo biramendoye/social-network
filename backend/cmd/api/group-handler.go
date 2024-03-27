@@ -2,10 +2,13 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
 	"strconv"
+
+	"github.com/gorilla/websocket"
 )
 
 func (app *application) CreateGroupHandler(w http.ResponseWriter, r *http.Request) {
@@ -81,6 +84,13 @@ func (app *application) DemandJoinGroupHandler(w http.ResponseWriter, r *http.Re
 		app.serverErrorResponse(w, r, err)
 		fmt.Println("--------error4------------")
 	}
+
+	// SEND NOTIFICATION
+	if conn, ok := app.notificationClients[int(group.AdminID)]; ok {
+		if err := conn.WriteMessage(websocket.TextMessage, []byte(data.NotificationProfileStatusChange)); err != nil {
+			app.logger.Error("error sending message to ", slog.Group("user", "id", group.AdminID))
+		}
+	}
 }
 
 // Pour inviter un utilisateur à joindre le groupe
@@ -127,6 +137,12 @@ func (app *application) InviteJoinGroupHandler(w http.ResponseWriter, r *http.Re
 	err = app.writeJSON(w, http.StatusCreated, envelope{"group": group, "user": guess}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
+	}
+
+	if conn, ok := app.notificationClients[int(guess.ID)]; ok {
+		if err := conn.WriteMessage(websocket.TextMessage, []byte(data.NotificationTypeGroupInvite)); err != nil {
+			app.logger.Error("error sending message to ", slog.Group("user", "id", guess_id))
+		}
 	}
 }
 
@@ -416,7 +432,7 @@ func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Re
 		"group_member":      acceptedMembers,
 		"invited_members":   invitedMembers,
 		"suggested_members": suggestedMembers,
-		"events": listEvent,
+		"events":            listEvent,
 	}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)

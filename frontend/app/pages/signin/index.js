@@ -36,9 +36,11 @@ export default function Signin() {
         userinfo=responseData.user
         const token = responseData.authentication_token.token;      
         
+        console.log("TOKENEN", token);
         localStorage.setItem('token', token);
        
         window.location.href = '/';
+      console.log("YYY");
       } else {
         const errorResponse = await response.json();
         let errorMessage = [];

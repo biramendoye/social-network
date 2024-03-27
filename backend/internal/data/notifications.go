@@ -7,12 +7,11 @@ import (
 )
 
 const (
-	NotificationTypeMessageReceived = "send you a new message"
-	NotificationTypeGroupMessage    = "a new message has been posted in"
+	NotificationTypeGroupMessage    = "a new message has been posted in "
 	NotificationTypeGroupInvite     = "you're invited to join a group"
 	NotificationTypeFriendRequest   = "you have a new friend request"
-	NotificationTypeFollowerPost    = "created a new post "
-	NotificationTypeGroupPost       = "group has a new post"
+	NotificationTypeGroupEvent       = "a new event is available on "
+	NotificationProfileStatusChange = "your profile is now private"
 )
 
 type Notification struct {

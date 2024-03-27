@@ -14,6 +14,29 @@ export default function Header() {
     router.push("/signin");
   };
 
+  const [websocket, setWebsocket] = useState(null);
+
+    useEffect(() => {
+    const token = localStorage.getItem("token");
+    const ws = new WebSocket(`ws://localhost:11111/notifications/ws?token=${token}`);
+
+    ws.onmessage = (event) => {
+      console.log("NOTIFICATION $>: " + event.data);
+      
+    };
+
+    ws.onerror = (error) => {
+      console.error("WebSocket error:", error);
+    };
+
+    setWebsocket(ws);
+
+    return () => {
+      ws.close();
+    };
+  }, []);
+
+
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState({});
   let ero = ""

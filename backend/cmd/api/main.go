@@ -21,12 +21,13 @@ type config struct {
 
 // Define a new application
 type application struct {
-	config   config
-	logger   *slog.Logger
-	models   data.Models
-	upgrader websocket.Upgrader
-	mutex    sync.RWMutex
-	clients  map[int]*websocket.Conn
+	config              config
+	logger              *slog.Logger
+	models              data.Models
+	upgrader            websocket.Upgrader
+	mutex               sync.RWMutex
+	clients             map[int]*websocket.Conn
+	notificationClients map[int]*websocket.Conn
 }
 
 func main() {
@@ -50,8 +51,9 @@ func main() {
 		upgrader: websocket.Upgrader{
 			CheckOrigin: func(r *http.Request) bool { return true },
 		},
-		mutex:   sync.RWMutex{},
-		clients: make(map[int]*websocket.Conn),
+		mutex:               sync.RWMutex{},
+		clients:             make(map[int]*websocket.Conn),
+		notificationClients: make(map[int]*websocket.Conn),
 	}
 
 	db, err := data.OpenDB(cfg.dbName)

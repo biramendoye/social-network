@@ -52,6 +52,7 @@ func (app *application) routes() http.Handler {
 
 	// NOTIFICATIONS
 	router.HandleFunc("/notifications", Chain(app.getNotificationHandler, app.Method(http.MethodGet)))
+	router.HandleFunc("/notifications/ws", Chain(app.socketNotificationHandler, app.Method(http.MethodGet)))
 
 	// MESSAGES
 	router.HandleFunc("/chat/ws", Chain(app.socketMessageHandler, app.Method(http.MethodGet)))
