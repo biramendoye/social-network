@@ -48,8 +48,8 @@ test:
 build:
 	GOOS=linux GOARCH=amd64 go build  -ldflags='-s' -o=/tmp/bin/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
 	
-## run: run the cmd/api application
-.PHONY: run
+## run: migrate and run the cmd/api application
+.PHONY: migrations/up
 run:
 	go run ${MAIN_PACKAGE_PATH}
 

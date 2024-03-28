@@ -248,7 +248,7 @@ func (app *application) ResponseJoinByUserHandler(w http.ResponseWriter, r *http
 	// to check if the member is accepted
 	if member.Status == "accepted" {
 		app.notAutorizedAction(w, r)
-
+		return
 	}
 	err = app.models.Groups.UpdateStatus(group.ID, user.ID, status)
 	if err != nil {

@@ -106,7 +106,7 @@ func (group GroupModel) UpdateStatus(group_id, user_id int64, status string) err
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
-	args := []interface{}{status, group_id, user_id}
+	args := []interface{}{group_id, user_id}
 
 	result, err := group.DB.ExecContext(ctx, query, args...)
 	if err != nil {

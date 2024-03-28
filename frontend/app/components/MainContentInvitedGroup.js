@@ -34,7 +34,8 @@ export default function MainContentInvitedGroup(){
               router.push("/signin");
             }else{
               const error = await response.json()
-              setError(error)
+              console.log(error)
+              setError("erreur when loading data")
             }
           }    
         } catch (error) {
