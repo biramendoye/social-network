@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS posts(
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
 	content TEXT NOT NULL,
 	image_url TEXT DEFAULT "",
-    status TEXT CHECK (status IN ('public','private', 'followers')) DEFAULT 'public',
+    status TEXT CHECK (status IN ('public','private', 'followers','group')) DEFAULT 'public',
     user_id INTEGER NOT NULL,
 	created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
@@ -14,4 +14,11 @@ CREATE TABLE IF NOT EXISTS post_visibilities(
     post_id INTEGER NOT NULL,
     FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS postsgroup(
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+    group_id INTEGER NOT NULL,
+    post_id INTEGER NOT NULL,
+    FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
+    FOREIGN KEY (group_id) REFERENCES groups (id) ON DELETE CASCADE
 );

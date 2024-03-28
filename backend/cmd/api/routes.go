@@ -16,6 +16,7 @@ func (app *application) routes() http.Handler {
 
 	// POSTS
 	router.HandleFunc("/posts/create", Chain(app.createPostHandler, app.MustAuth(), app.Method(http.MethodPost)))
+	
 	router.HandleFunc("/posts/list", Chain(app.listPostsHandler, app.MustAuth(), app.Method(http.MethodGet)))
 
 	// COMMENTS
@@ -55,10 +56,6 @@ func (app *application) routes() http.Handler {
 	router.HandleFunc("/notifications/ws", Chain(app.socketNotificationHandler, app.Method(http.MethodGet)))
 
 	// MESSAGES
-	router.HandleFunc("/chat/ws", Chain(app.socketMessageHandler, app.Method(http.MethodGet)))
-	router.HandleFunc("/chat/private/", Chain(app.getPrivateMessagesHandler, app.MustAuth(), app.Method(http.MethodGet)))
-	router.HandleFunc("/chat/group/", Chain(app.getGroupMessageHandler, app.MustAuth(), app.Method(http.MethodGet)))
-	router.HandleFunc("/chat/list", Chain(app.getChatList, app.MustAuth(), app.Method(http.MethodGet)))
 
 	// STATIC FILES
 	fileServer := http.FileServer(http.Dir(app.config.imagesFolder))

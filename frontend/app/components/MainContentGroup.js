@@ -118,15 +118,15 @@ export default function MainContentGroup(){
                 </a>
               </li>
               <li>
-                    <a href="/group" className="d-flex gap-4">
-                      <i className="material-symbols-outlined mat-icon">
-                        {" "}
-                        group{" "}
-                      </i>
-                      <span>Group</span>
-                    </a>
-                  </li>
-                  <li>
+                <a href="group.html" className="d-flex gap-4">
+                  <i className="material-symbols-outlined mat-icon">
+                    {" "}
+                    workspaces{" "}
+                  </i>
+                  <span>Group</span>
+                </a>
+              </li>
+              <li>
                     <a href="/group/new" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon">
                         {" "}
@@ -144,11 +144,11 @@ export default function MainContentGroup(){
           </div>
           <div className="popular-area mb-5 d-center flex-wrap gap-3 justify-content-between">
             <ul className="nav flex-wrap gap-2 tab-area" role="tablist">
-            <li className="nav-item" role="presentation">  
-               <Link href ="/group/suggested"className="nav-link d-center active">
-                 Suggested Group
-               </Link>
-             </li>
+            <li className="nav-item" role="presentation">
+                <Link href ="/group/"className="nav-link d-center active">
+                  Suggested Group
+                </Link>
+              </li>
               <li className="nav-item" role="presentation">
                 <Link href ="/group/invitation"className="nav-link d-center">
                   Invited Group
@@ -159,6 +159,7 @@ export default function MainContentGroup(){
                   accepted Group
                 </Link>
               </li>
+             
             </ul>
             <div className="btn-item">
               <a href="/group/new" className="cmn-btn gap-1">
