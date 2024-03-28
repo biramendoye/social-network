@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"social-network/internal/validator"
 	"time"
 )
@@ -182,7 +183,7 @@ func (p PostModel) Delete(id int) error {
 
 func ValidatePost(v *validator.Validator, post *Post) {
 	v.Check(post.Content != "" || post.ImageURL != "", "content or post image", "must be provided")
-	v.Check(validator.In(post.Status, "public", "private", "followers"), "status", "invalid post status")
+	v.Check(validator.In(post.Status, "public", "private", "followers", "group"), "status", "invalid post status")
 }
 
 // GetFeedPosts is a combination of all public posts, posts that are not public created by the specified user
@@ -276,4 +277,88 @@ func (p PostModel) GetFeedPosts(userID int64) ([]*Post, error) {
 	// metadata := calculateMetadata(totalPosts, filters.Page, filters.PageSize)
 
 	return posts, nil
+}
+
+// to get all post for one goup
+func (p PostModel) GetPostsByGroup(groupID int64) ([]*Post, error) {
+	query := `
+		SELECT 
+		posts.id,
+		posts.content,
+		posts.status,
+		posts.image_url,
+		posts.created_at,
+		posts.user_id,
+		users.firstname || ' ' || users.lastname AS full_name,
+		users.avatar,
+		COUNT(likes.post_id) AS num_likes 
+		FROM posts 
+		JOIN users ON posts.user_id = users.id 
+		INNER JOIN postsgroup ON posts.id = postsgroup.post_id
+		INNER JOIN groups ON postsgroup.group_id = groups.id 
+		LEFT JOIN likes ON posts.id = likes.post_id 
+		WHERE groups.id = ?  
+		GROUP BY posts.id 
+		ORDER BY posts.created_at DESC
+		`
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	args := []interface{}{groupID}
+
+	rows, err := p.DB.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	posts := []*Post{}
+	totalPosts := 0
+
+	for rows.Next() {
+		var post Post
+		err := rows.Scan(
+			&post.ID,
+			&post.Content,
+			&post.Status,
+			&post.ImageURL,
+			&post.CreatedAt,
+			&post.AuthorID,
+			&post.AuthorName,
+			&post.AuthorImage,
+			&post.NumLikes,
+		)
+		if err != nil {
+			return nil, err
+		}
+
+		totalPosts++
+		posts = append(posts, &post)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+
+	// metadata := calculateMetadata(totalPosts, filters.Page, filters.PageSize)
+
+	return posts, nil
+}
+
+func (p PostModel) InsertPostGroup(postID, groupID int) error {
+	query := `
+		INSERT INTO postsgroup (group_id,post_id) 
+		VALUES (?,?) RETURNING id`
+
+	args := []interface{}{groupID, postID}
+
+	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
+	defer cancel()
+
+	err := p.DB.QueryRowContext(ctx, query, args...).Scan(&postID)
+	if err != nil {
+		fmt.Println("erreur---------------:", err, "post", postID, "id", groupID)
+	}
+	return err
 }
