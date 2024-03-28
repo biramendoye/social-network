@@ -2,10 +2,13 @@ package main
 
 import (
 	"errors"
+	"log/slog"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
 	"strings"
+
+	"github.com/gorilla/websocket"
 )
 
 func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.Request) {
@@ -44,6 +47,14 @@ func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.
 	err = app.writeJSON(w, http.StatusCreated, envelope{"success": true}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
+		return
+	}
+
+	// SEND NOTIFICATION
+	if conn, ok := app.notificationClients[int(input.FollowerID)]; ok {
+		if err := conn.WriteMessage(websocket.TextMessage, []byte(data.NotificationTypeFriendRequest)); err != nil {
+			app.logger.Error("error sending message to ", slog.Group("user", "id", input.FollowerID))
+		}
 	}
 }
 

@@ -137,27 +137,25 @@ func (app *application) saveMessage(body string, receiver int, senderID int, mes
 	return app.models.Messages.Insert(msg, messageType)
 }
 
-// func (app *application) toJSON(msg *models.Message, userID int, isTyping bool) []byte {
-// 	jsonData, _ := json.Marshal(map[string]interface{}{
-// 		"success": true,
-// 		"data": map[string]interface{}{
-// 			"newUser":  userID,
-// 			"message":  msg,
-// 			"istyping": isTyping,
-// 		},
-// 	})
-// 	return jsonData
-// }
+func (app *application) toJSON(userID, groupID int, body, entity string) []byte {
+	jsonData, _ := json.Marshal(map[string]interface{}{
+		"user_id":  userID,
+		"group_id": groupID,
+		"body":     body,
+		"entity":   entity,
+	})
+	return jsonData
+}
 
 func (app *application) cleanIDs(str string) ([]int, error) {
 	followerIDs := strings.Split(str[1:len(str)-1], ",")
 
-	var output []int 
+	var output []int
 
-	for _, id := range followerIDs{
+	for _, id := range followerIDs {
 		n, err := strconv.Atoi(id)
-		if err != nil{
-			return nil, err 
+		if err != nil {
+			return nil, err
 		}
 
 		output = append(output, n)

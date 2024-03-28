@@ -13,8 +13,18 @@ export default function GoLivePopup2() {
   const [imagePreviewUrl, setImagePreviewUrl] = useState("");
   const [isPostButtonDisabled, setIsPostButtonDisabled] = useState(false);
   const [imageError, setImageError] = useState("");
+  const [disconect, setDisconect] = useState(false);
 
   let tokend = "";
+
+//   useEffect(() => {
+
+// if (disconect){
+//   localStorage.removeItem("token");
+//   router.push("/signin");
+// }
+
+//   },[disconect])
 
   useEffect(() => {
     tokend = localStorage.getItem("token");
@@ -126,21 +136,30 @@ export default function GoLivePopup2() {
           // Process the data from both requests
 
           setFollowers(data1.followers);
-
-          console.log("DONNEEE: ", data1);
+          if (data1.error === "invalid or missing authentication token"){
+            setDisconect(true)
+           localStorage.removeItem("token");
+           window.location.href = "/";
+          }
+         
         })
         .catch((error) => {
           // Handle any errors
-          console.error(error);
+        console.error( "error333! ", error);
+         
         });
     };
     fetchData();
   }, []);
 
   useEffect(() => {
-    setFollowerCheckboxes(
-      followers.map((follower) => ({ id: follower.id, checked: false }))
-    );
+    if (followers){
+
+      setFollowerCheckboxes(
+        followers.map((follower) => ({ id: follower.id, checked: false }))
+      );
+    }
+
     console.log("followerCheckboxes:", followerCheckboxes);
   }, [followers]);
 
@@ -257,7 +276,7 @@ export default function GoLivePopup2() {
                       {imageError && <div className="error">{imageError}</div>}
                       {status === "followers" && (
                         <div>
-                          {followers.map((follower, index) => (
+                          {followers && followers.map((follower, index) => (
                             <div key={follower.id} style={{ display: "flex" }}>
                               <input
                                 type="checkbox"

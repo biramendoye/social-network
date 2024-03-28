@@ -92,9 +92,16 @@ func (group GroupModel) UpdateStatus(group_id, user_id int64, status string) err
 	if strings.ToLower(status) != "accepted" && strings.ToLower(status) != "rejected" {
 		return fmt.Errorf("status not valid you must use accepted or rejected")
 	}
-	query := `
-		UPDATE members SET status = ? 
-		WHERE group_id = ? AND user_id = ?`
+
+	var query string
+
+	if status == "accepted" {
+		query = `
+			UPDATE members SET status = 'accepted' 
+			WHERE group_id = ? AND user_id = ?`
+	} else {
+		query = `DELETE FROM members WHERE group_id = ? AND user_id = ? AND status != 'accepted'`
+	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
