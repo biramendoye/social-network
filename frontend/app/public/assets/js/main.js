@@ -49,10 +49,11 @@ $(function ($) {
     $('input[type=text]').attr('autocomplete','off');
 
     // Header Active
-    $('.single-item .cmn-head').on('click', function () {
-      $(this).parents('.single-item').toggleClass('active');
-      $(this).parents('.single-item').siblings().removeClass('active');
+    // Header Active
+    $(document).on('click', '.single-item .cmn-head', function () {
+      $(this).parents('.single-item').toggleClass('active').siblings().removeClass('active');
     });
+  
 
     // sidebar Active
     $('.sidebar-toggler .toggler-btn').on('click', function () {
@@ -89,11 +90,9 @@ $(function ($) {
       $('.header-section .search-form').toggleClass('active');
     });
     
-    // Dropdown Active Remove
     $("main").click(function () {
       $('.single-item').removeClass('active');
     });
-
     // color switch btn
     const cmnThm = document.getElementsByClassName("switch-wrapper");
     if (cmnThm) {
