@@ -47,6 +47,29 @@ export default function MainContentGroupDetail({ id }) {
   };
 
 
+  const handleLike = async (postId) => {
+    try {
+      const response = await fetch(
+        `http://localhost:11111/likes?post-id=${postId}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      if (response.ok) {
+        // console.log("ali");
+      } else {
+        console.error("Failed to like the post");
+      }
+    } catch (error) {
+      console.error("An error occurred while liking the post:", error);
+    }
+  };
+
+
 
   var tokens;
 
