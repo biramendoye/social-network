@@ -2,82 +2,6 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import styled from "styled-components";
-
-// Styled components
-const PostContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem; // equivalent to 20px if base font size is 16px
-  margin-bottom: 1.25rem;
-`;
-
-const PostBox = styled.div`
-  padding: 1rem 1.25rem;
-  background: #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-`;
-
-const ProfileArea = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.25rem;
-`;
-
-const Avatar = styled.img`
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  object-fit: cover;
-`;
-
-const InfoArea = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-const AuthorName = styled.h6`
-  margin: 0;
-  color: #333;
-`;
-
-const DropdownMenu = styled.div`
-  position: relative;
-`;
-
-const PostContent = styled.div`
-  padding-bottom: 1.25rem;
-`;
-
-const PostImage = styled.img`
-  width: 100%;
-  max-height: 500px;
-  object-fit: cover;
-`;
-
-const InteractionArea = styled.div`
-  display: flex;
-  justify-content: space-between;
-  padding: 1.25rem 0;
-`;
-
-const Button = styled.button`
-  background-color: #007bff;
-  color: #fff;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-`;
-
-const CommentSection = styled.div`
-  margin-top: 1.25rem;
-`;
 
 export default function MainContentGroupDetail({ id }) {
   const router = useRouter();
@@ -546,7 +470,7 @@ export default function MainContentGroupDetail({ id }) {
 
                 <ul className="profile-link mt-7 mb-7 pb-7">
                   <li>
-                    <a href="index.html" className="d-flex gap-4">
+                    <a href="/" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon">
                         {" "}
                         home{" "}
@@ -555,7 +479,7 @@ export default function MainContentGroupDetail({ id }) {
                     </a>
                   </li>
                   <li>
-                    <a href="friend-request.html" className="d-flex gap-4">
+                    <a href="/allfriend" className="d-flex gap-4">
                       <i className="material-symbols-outlined mat-icon">
                         {" "}
                         person{" "}
@@ -598,7 +522,8 @@ export default function MainContentGroupDetail({ id }) {
                   <div className="banner-area pages-create single-box mb-5">
                     <div className="couverture-groupe">
                       <div className="group-name">
-                        <h5 className="m-0 mb-1">{groupDetail.title}</h5>
+                        <h3>{groupDetail.title}</h3>
+                        <p className="m-0 mb-1">{groupDetail.description}</p>
                         <p className="mdtxt">{members.length} Member (s)</p>
                         {status === "new" && (
                           <button
