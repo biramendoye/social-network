@@ -1,44 +1,50 @@
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import styles from './Signup.module.css'; // Adjust the import path as necessary
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import styles from "./Signup.module.css"; // Adjust the import path as necessary
 
-const steps = ['Basic Info', 'Profil Info', 'Login Details'];
+const steps = ["Basic Info", "Profil Info", "Login Details"];
 
 export default function Signup() {
- const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    firstname: '',
-    lastname: '',
-    dob: '',
-    avatar: '',
-    nickname: '',
-    bio: '',
- });
+  const token = Cookies.get("token");
+  console.log(token);
+  if (token) {
+    window.location.href = "/";
+  }
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+    firstname: "",
+    lastname: "",
+    dob: "",
+    avatar: "",
+    nickname: "",
+    bio: "",
+  });
 
- const [currentStep, setCurrentStep] = useState(0);
- const [error, setError] = useState('');
- const [successMessage, setSuccessMessage] = useState('');
+  const [currentStep, setCurrentStep] = useState(0);
+  const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
- useEffect(() => {
-  document.body.style.display = 'flex';
-  document.body.style.alignItems = 'center';
-  document.body.style.justifyContent = 'center';
-  document.body.style.minHeight = '100vh';
-  document.body.style.overflow = 'hidden';
-  document.body.style.background = '-webkit-linear-gradient(bottom, #0250c5, #d43f8d)';
+  useEffect(() => {
+    document.body.style.display = "flex";
+    document.body.style.alignItems = "center";
+    document.body.style.justifyContent = "center";
+    document.body.style.minHeight = "100vh";
+    document.body.style.overflow = "hidden";
+    document.body.style.background =
+      "-webkit-linear-gradient(bottom, #0250c5, #d43f8d)";
 
     return () => {
       return () => {
-        document.body.style.display = '';
-        document.body.style.alignItems = '';
-        document.body.style.justifyContent = '';
-        document.body.style.minHeight = '';
-        document.body.style.overflow = '';
-        document.body.style.background = '';
-     };
+        document.body.style.display = "";
+        document.body.style.alignItems = "";
+        document.body.style.justifyContent = "";
+        document.body.style.minHeight = "";
+        document.body.style.overflow = "";
+        document.body.style.background = "";
+      };
     };
- }, []);
+  }, []);
 
   const nextStep = () => {
     setCurrentStep(currentStep + 1);
@@ -60,13 +66,13 @@ export default function Signup() {
     // async function registerSubmit(event) {
     event.preventDefault();
     if (
-      formData.email.trim() === '' ||
-      formData.password.trim() === '' ||
-      formData.firstname.trim() === '' ||
-      formData.lastname.trim() === '' ||
-      formData.dob.trim() === ''
+      formData.email.trim() === "" ||
+      formData.password.trim() === "" ||
+      formData.firstname.trim() === "" ||
+      formData.lastname.trim() === "" ||
+      formData.dob.trim() === ""
     ) {
-      setError('Please fill in all required fields');
+      setError("Please fill in all required fields");
       return;
     }
     const data = new FormData();
@@ -77,49 +83,62 @@ export default function Signup() {
     }
 
     try {
-      const response = await fetch('http://localhost:11111/users/register', {
-        method: 'POST',
+      const response = await fetch("http://localhost:11111/users/register", {
+        method: "POST",
         body: data,
       });
       if (response.ok) {
         const data = await response.json();
-        console.log('Registered:', data.user);
-        setSuccessMessage('Registration successful!');
+        console.log("Registered:", data.user);
+        setSuccessMessage("Registration successful!");
 
         setTimeout(() => {
-          window.location.href = '/signin';
+          window.location.href = "/signin";
         }, 2000);
       } else {
         const errorResponse = await response.json();
-        console.error('Registration failed:', errorResponse);
-        let errorMessage = 'Registration failed: ';
+        console.error("Registration failed:", errorResponse);
+        let errorMessage = "Registration failed: ";
         if (errorResponse.error) {
-          Object.keys(errorResponse.error).forEach(key => {
+          Object.keys(errorResponse.error).forEach((key) => {
             errorMessage += `${errorResponse.error[key]} `;
           });
         } else {
-          errorMessage += 'An error occurred during registration.';
+          errorMessage += "An error occurred during registration.";
         }
         setError(errorMessage);
       }
     } catch (error) {
-      console.error('Error during registration:', error);
-      setError('Error during registration');
+      console.error("Error during registration:", error);
+      setError("Error during registration");
     }
-  }
+  };
 
   return (
-    
     <div className={styles.signupContainer}>
-
-      <h2>            <header>Social Network  Signup Form</header>
-</h2>
-      {error && <div className={`${styles.error} ${styles.message}`}>{error}</div>}
-      {successMessage && <div className={`${styles.success} ${styles.message}`}>{successMessage}</div>}
+      <h2>
+        {" "}
+        <header>Social Network Signup Form</header>
+      </h2>
+      {error && (
+        <div className={`${styles.error} ${styles.message}`}>{error}</div>
+      )}
+      {successMessage && (
+        <div className={`${styles.success} ${styles.message}`}>
+          {successMessage}
+        </div>
+      )}
 
       <div className={styles.progressIndicator}>
         {steps.map((step, index) => (
-          <div key={index} className={index === currentStep ? `${styles.active} ${styles.step}` : styles.step}>
+          <div
+            key={index}
+            className={
+              index === currentStep
+                ? `${styles.active} ${styles.step}`
+                : styles.step
+            }
+          >
             {step}
           </div>
         ))}
@@ -152,7 +171,9 @@ export default function Signup() {
               onChange={handleChange}
               required
             />
-            <button type="button" onClick={nextStep}>Next</button>
+            <button type="button" onClick={nextStep}>
+              Next
+            </button>
           </>
         )}
         {currentStep === 1 && (
@@ -176,8 +197,12 @@ export default function Signup() {
               value={formData.bio}
               onChange={handleChange}
             />
-            <button type="button" onClick={prevStep}>Back</button>
-            <button type="button" onClick={nextStep}>Next</button>
+            <button type="button" onClick={prevStep}>
+              Back
+            </button>
+            <button type="button" onClick={nextStep}>
+              Next
+            </button>
           </>
         )}
         {currentStep === 2 && (
@@ -198,12 +223,20 @@ export default function Signup() {
               onChange={handleChange}
               required
             />
-            <button type="button" onClick={prevStep}>Back</button>
+            <button type="button" onClick={prevStep}>
+              Back
+            </button>
             <button type="submit">Sign Up</button>
           </>
         )}
       </form>
-      <p >Already have an account? <Link className={styles.signupLink} href="/signin">Sign in here</Link>.</p>
+      <p>
+        Already have an account?{" "}
+        <Link className={styles.signupLink} href="/signin">
+          Sign in here
+        </Link>
+        .
+      </p>
     </div>
- );
+  );
 }

@@ -1,6 +1,7 @@
 import emojiData from "emojilib";
 import "@/styles/Home.module.css";
 import { useState, useRef, useEffect } from "react";
+import Cookies from "js-cookie";
 
 function handleScroll() {
   const ulElement = document.querySelector(".main-chat-box");
@@ -31,11 +32,10 @@ export default function MainContentPorfilChat() {
   const [showForm, setShowForm] = useState(false);
   const [user, setUser] = useState("");
   const [receiverImage, setReceiverImage] = useState("");
-  const [interlocutor, setInterlocutor] = useState({name: "", image:""});
+  const [interlocutor, setInterlocutor] = useState({ name: "", image: "" });
   const [isupdateData, setIsupdateData] = useState(false);
-  const mainChatBoxRef = useRef(null); 
-  const [type, setType] = useState("") 
-
+  const mainChatBoxRef = useRef(null);
+  const [type, setType] = useState("");
 
   useEffect(() => {
     if (mainChatBoxRef.current) {
@@ -43,10 +43,8 @@ export default function MainContentPorfilChat() {
     }
   }, [messages]);
 
-
-
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get("token");
     const ws = new WebSocket(`ws://localhost:11111/chat/ws?token=${token}`);
 
     ws.onopen = () => {
@@ -74,8 +72,7 @@ export default function MainContentPorfilChat() {
 
     ws.onmessage = (event) => {
       console.log("RESPONSE $: " + event.data);
-    setIsupdateData(true)
-      
+      setIsupdateData(true);
     };
 
     ws.onerror = (error) => {
@@ -109,7 +106,6 @@ export default function MainContentPorfilChat() {
   const handleSubmit = (event) => {
     event.preventDefault();
     if (websocket && websocket.readyState === WebSocket.OPEN) {
-
       if (type === "USER") {
         websocket.send(
           JSON.stringify({
@@ -131,7 +127,7 @@ export default function MainContentPorfilChat() {
       }
 
       // console.log("TYPE: ", type);
- 
+
       // console.log("id sub:", receiverID);
       // console.log("Message envoyé :", inputText);
       // console.log(messages);
@@ -163,7 +159,7 @@ export default function MainContentPorfilChat() {
   };
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get("token");
 
     // if (!setIsAuthenticated) {
     //   router.push("/signin");
@@ -181,7 +177,6 @@ export default function MainContentPorfilChat() {
         const data = await response.json();
         if (response.ok) {
           setUser(data.user);
-   
         } else {
         }
       } catch (err) {
@@ -192,7 +187,7 @@ export default function MainContentPorfilChat() {
   }, []);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get("token");
 
     // if (!setIsAuthenticated) {
     //   router.push("/signin");
@@ -210,7 +205,7 @@ export default function MainContentPorfilChat() {
         const data = await response.json();
         if (response.ok) {
           setChats(data.chats);
-          console.log("CHATS: ",data.chats);
+          console.log("CHATS: ", data.chats);
         } else {
         }
       } catch (err) {
@@ -220,7 +215,7 @@ export default function MainContentPorfilChat() {
     fetchData();
     if (isupdateData) {
       fetchData();
-      setIsupdateData(false); 
+      setIsupdateData(false);
     }
   }, [isupdateData]);
 
@@ -229,43 +224,42 @@ export default function MainContentPorfilChat() {
     setReceiverID(chatEntity);
     // console.log("ID: ", chatEntity);
     setShowForm(true);
-    setType(event.currentTarget.dataset.type)
+    setType(event.currentTarget.dataset.type);
 
- console.log("typ3: ", event.currentTarget.dataset.type);
+    console.log("typ3: ", event.currentTarget.dataset.type);
     for (let i = 0; i < chats.length; i++) {
-      if (+chats[i].entity === +event.currentTarget.dataset.entity && chats[i].type === event.currentTarget.dataset.type) {
+      if (
+        +chats[i].entity === +event.currentTarget.dataset.entity &&
+        chats[i].type === event.currentTarget.dataset.type
+      ) {
         // setInterlocutor(chats[i].name)
-        interlocutor.name = chats[i].name
-        interlocutor.image = chats[i].avatar
-        break; 
+        interlocutor.name = chats[i].name;
+        interlocutor.image = chats[i].avatar;
+        break;
       }
     }
-   
-
   };
   // console.log("interloguctor: ",interlocutor);
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get("token");
 
     // if (!setIsAuthenticated) {
     //   router.push("/signin");
     // }
-      let msg =`http://localhost:11111/chat/private/${receiverID}`
-      
-      if (type==="GROUP"){
-        msg =`http://localhost:11111/chat/group/${receiverID}`
-      }
+    let msg = `http://localhost:11111/chat/private/${receiverID}`;
+
+    if (type === "GROUP") {
+      msg = `http://localhost:11111/chat/group/${receiverID}`;
+    }
 
     const fetchData = async () => {
       try {
-        const response = await fetch(msg,
-          {
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ` + token,
-            },
-          }
-        );
+        const response = await fetch(msg, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ` + token,
+          },
+        });
 
         const data = await response.json();
         if (response.ok) {
@@ -279,11 +273,11 @@ export default function MainContentPorfilChat() {
     fetchData();
     if (isupdateData) {
       fetchData();
-      setIsupdateData(false); 
+      setIsupdateData(false);
     }
     // const interval = setInterval(fetchData, 500);
     // return () => clearInterval(interval);
-  }, [receiverID,isupdateData]);
+  }, [receiverID, isupdateData]);
 
   /*
   const websocket = new WebSocket("ws://localhost:11111/chat/ws?token=AIT2DI6U2DWRTKUTLQM2Y7LSHQ");
@@ -324,7 +318,7 @@ websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"e
                               alt="avatar"
                               width={50}
                               height={50}
-                              style={{borderRadius: "50px"}}
+                              style={{ borderRadius: "50px" }}
                             />
                           </div>
                           <div className="info-area">
@@ -335,177 +329,197 @@ websocket.send(JSON.stringify({"message":"Hello","receiver_id":6,"group_id":0,"e
                     </div>
                     <div className="header-menu cus-scrollbar">
                       <div className="single-item messages-area pb-5">
-                      
-                        {chats && chats.map((chat, index) => (
-                          <div
-                            className="text-start d-flex justify-content-between chat-single p-4 mb-2"
-                            data-type={chat.type}
-                            data-entity={chat.entity}
-                            onClick={handleGetID} 
-                            key={index}
-                          >
-                            <div className="d-flex gap-2 align-items-center">
-                              <div className="avatar">
-                                <img
-                                  className="avatar-img max-un"
-                                  src={chat.avatar}
-                                  alt="avatar"
-                                  width={50}
-                                  height={50}
-                                  style={{borderRadius: "50px"}}
-                                />
-                              </div>
-                              <div className="text-area">
-                                <h6 className="m-0 mb-1">{chat.name} </h6>
-                                <p className="mdtxt">
-                                  {chat.last_message.length > 18
-                                    ? chat.last_message.substring(0, 18) + "..."
-                                    : chat.last_message}
-                                </p>
+                        {chats &&
+                          chats.map((chat, index) => (
+                            <div
+                              className="text-start d-flex justify-content-between chat-single p-4 mb-2"
+                              data-type={chat.type}
+                              data-entity={chat.entity}
+                              onClick={handleGetID}
+                              key={index}
+                            >
+                              <div className="d-flex gap-2 align-items-center">
+                                <div className="avatar">
+                                  <img
+                                    className="avatar-img max-un"
+                                    src={chat.avatar}
+                                    alt="avatar"
+                                    width={50}
+                                    height={50}
+                                    style={{ borderRadius: "50px" }}
+                                  />
+                                </div>
+                                <div className="text-area">
+                                  <h6 className="m-0 mb-1">{chat.name} </h6>
+                                  <p className="mdtxt">
+                                    {chat.last_message.length > 18
+                                      ? chat.last_message.substring(0, 18) +
+                                        "..."
+                                      : chat.last_message}
+                                  </p>
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        ))}
+                          ))}
                       </div>
                     </div>
                   </aside>
                 </div>
               </div>
             </div>
-            {showForm  && (
-            <div className="col-xxl-9 col-xl-8 col-lg-8 ps-4 ps-lg-0 d-flex flex-column gap-7 ">
-              <div className="chat-area" >
-                <div className="main">
-                  <div className="chat-head py-4 px-5 d-center justify-content-between">
-                    <div className="d-flex gap-4 align-items-center">
-                      <img src= {interlocutor.image} alt="image" width={50} height={50}  style={{borderRadius: "50px"}}/>
-                      <div className="profile-status">
-                        <h5 className="m-0">
-                          <a href="/profilpost" className="m-0">
-                           {interlocutor.name}
-                          </a>
-                        </h5>
-                        {/* <span className="mdtxt">online</span> */}
+            {showForm && (
+              <div className="col-xxl-9 col-xl-8 col-lg-8 ps-4 ps-lg-0 d-flex flex-column gap-7 ">
+                <div className="chat-area">
+                  <div className="main">
+                    <div className="chat-head py-4 px-5 d-center justify-content-between">
+                      <div className="d-flex gap-4 align-items-center">
+                        <img
+                          src={interlocutor.image}
+                          alt="image"
+                          width={50}
+                          height={50}
+                          style={{ borderRadius: "50px" }}
+                        />
+                        <div className="profile-status">
+                          <h5 className="m-0">
+                            <a href="/profilpost" className="m-0">
+                              {interlocutor.name}
+                            </a>
+                          </h5>
+                          {/* <span className="mdtxt">online</span> */}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <ul
-                  ref={mainChatBoxRef}
-                    className="py-4 px-5 cus-scrollbar bottom-0 main-chat-box"
-                    style={{ position: "relative", height : "80vh"}}
-                  >
-                    {showEmoji && (
-                      <div
-                        className="emoji-list gb wi"
-                        style={{
-                          position: "fixed",
-                          marginLeft: "600px",
-                          width: "35vh",
-                          height: "20vh",
-                          bottom: "20vh",
-                          overflow: "auto",
-                          zIndex: 999,
-                        }}
-                      >
-                        {Object.keys(emojiData).map((emoji) => (
-                          <span
-                            key={emoji}
-                            onClick={() => handleEmojiClick(emoji)}
-                            className="emoji-item"
-                          >
-                            {emoji}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                    <ul
+                      ref={mainChatBoxRef}
+                      className="py-4 px-5 cus-scrollbar bottom-0 main-chat-box"
+                      style={{ position: "relative", height: "80vh" }}
+                    >
+                      {showEmoji && (
+                        <div
+                          className="emoji-list gb wi"
+                          style={{
+                            position: "fixed",
+                            marginLeft: "600px",
+                            width: "35vh",
+                            height: "20vh",
+                            bottom: "20vh",
+                            overflow: "auto",
+                            zIndex: 999,
+                          }}
+                        >
+                          {Object.keys(emojiData).map((emoji) => (
+                            <span
+                              key={emoji}
+                              onClick={() => handleEmojiClick(emoji)}
+                              className="emoji-item"
+                            >
+                              {emoji}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
-                    {messages.map((message, index) =>
-                      user.id === message.sender ? (
-                        <li className="me" key={index}>
-                          <div className="message">
-                            <p>{message.body}</p>{" "}
-                            <span className="mdtxt">{message.createdat.substring(0, 10)}. {message.createdat.substring(11,16)} </span>{" "}
-                          </div>
-                          <div className="entete">                            
-                            <img src={message.sender_image} alt="image"  style={{borderRadius: "50px"}}/>
-                          </div>
-                        </li>
-                      ) : (
-                        <li className="you" key={index}>
-                          <div className="entete">
-                            <img src={message.sender_image} alt="image"  style={{borderRadius: "50px"}} />
-                          </div>
-                          <div className="message">
-                            <p>{message.body}</p>{" "}
-                            <span className="mdtxt">{message.createdat.substring(0, 10)}. {message.createdat.substring(11,16)} </span>{" "}     
-                          </div>
-                        </li>
-                      )
-                    )}
-                    
-                  </ul>
-                </div>
-                <div className="m-4 text-end chat-footer">
-                  <form onSubmit={handleSubmit} className="py-2 pt-1 px-5">
-                    <div className="d-flex align-items-sm-center align-items-end flex-column flex-sm-row mt-2 gap-3">
-                      <div className="form-content p-0 d-flex gap-2 align-items-center w-100 justify-content-center">
-                        <div className="file-input d-flex gap-1 gap-md-2">
-                          <div className="file-upload">
-                            <label className="file">
-                              <input
-                                type="file"
-                                onChange={(e) => {
-                                  setFile(e.target.files[0]);
-                                  handleFileChange(e); // Appel de la fonction handleFileChange avec l'événement e en argument
-                                }}
+                      {messages.map((message, index) =>
+                        user.id === message.sender ? (
+                          <li className="me" key={index}>
+                            <div className="message">
+                              <p>{message.body}</p>{" "}
+                              <span className="mdtxt">
+                                {message.createdat.substring(0, 10)}.{" "}
+                                {message.createdat.substring(11, 16)}{" "}
+                              </span>{" "}
+                            </div>
+                            <div className="entete">
+                              <img
+                                src={message.sender_image}
+                                alt="image"
+                                style={{ borderRadius: "50px" }}
                               />
-                              {thumbnail ? (
-                                <img
-                                  src={thumbnail}
-                                  alt="Selected"
-                                  style={{ width: "40px", height: "40px" }}
+                            </div>
+                          </li>
+                        ) : (
+                          <li className="you" key={index}>
+                            <div className="entete">
+                              <img
+                                src={message.sender_image}
+                                alt="image"
+                                style={{ borderRadius: "50px" }}
+                              />
+                            </div>
+                            <div className="message">
+                              <p>{message.body}</p>{" "}
+                              <span className="mdtxt">
+                                {message.createdat.substring(0, 10)}.{" "}
+                                {message.createdat.substring(11, 16)}{" "}
+                              </span>{" "}
+                            </div>
+                          </li>
+                        )
+                      )}
+                    </ul>
+                  </div>
+                  <div className="m-4 text-end chat-footer">
+                    <form onSubmit={handleSubmit} className="py-2 pt-1 px-5">
+                      <div className="d-flex align-items-sm-center align-items-end flex-column flex-sm-row mt-2 gap-3">
+                        <div className="form-content p-0 d-flex gap-2 align-items-center w-100 justify-content-center">
+                          <div className="file-input d-flex gap-1 gap-md-2">
+                            <div className="file-upload">
+                              <label className="file">
+                                <input
+                                  type="file"
+                                  onChange={(e) => {
+                                    setFile(e.target.files[0]);
+                                    handleFileChange(e); // Appel de la fonction handleFileChange avec l'événement e en argument
+                                  }}
                                 />
-                              ) : (
-                                <span className="file-custom border-0 d-grid text-center">
-                                  <span className="material-symbols-outlined rotateInDownLeft mat-icon fs-xxl">
-                                    perm_media
+                                {thumbnail ? (
+                                  <img
+                                    src={thumbnail}
+                                    alt="Selected"
+                                    style={{ width: "40px", height: "40px" }}
+                                  />
+                                ) : (
+                                  <span className="file-custom border-0 d-grid text-center">
+                                    <span className="material-symbols-outlined rotateInDownLeft mat-icon fs-xxl">
+                                      perm_media
+                                    </span>
                                   </span>
+                                )}
+                              </label>
+                            </div>
+                          </div>
+
+                          <input
+                            type="text"
+                            value={inputText}
+                            onChange={handleInputChange}
+                            className="py-2 flex-grow-1"
+                            placeholder="Type your message here.."
+                          />
+                          <div className="file-upload gif-upload">
+                            <label className="file">
+                              <span className="file-custom border-0 d-grid text-center">
+                                <span
+                                  className="material-symbols-outlined mat-icon fs-xxl"
+                                  onClick={() => toggleEmojiPanel()}
+                                >
+                                  Add_Reaction
                                 </span>
-                              )}
+                              </span>
                             </label>
                           </div>
                         </div>
-
-                        <input
-                          type="text"
-                          value={inputText}
-                          onChange={handleInputChange}
-                          className="py-2 flex-grow-1"
-                          placeholder="Type your message here.."
-                        />
-                        <div className="file-upload gif-upload">
-                          <label className="file">
-                            <span className="file-custom border-0 d-grid text-center">
-                              <span
-                                className="material-symbols-outlined mat-icon fs-xxl"
-                                onClick={() => toggleEmojiPanel()}
-                              >
-                                Add_Reaction
-                              </span>
-                            </span>
-                          </label>
+                        <div className="btn-area">
+                          <button className="cmn-btn px-2 px-sm-5 px-lg-6">
+                            Send
+                          </button>
                         </div>
                       </div>
-                      <div className="btn-area">
-                        <button className="cmn-btn px-2 px-sm-5 px-lg-6">
-                          Send
-                        </button>
-                      </div>
-                    </div>
-                  </form>
+                    </form>
+                  </div>
                 </div>
               </div>
-            </div>
             )}
           </div>
         </div>

@@ -1,5 +1,7 @@
 import { useRouter } from "next/router";
 import React, { useState, useEffect } from "react";
+import Cookies from "js-cookie";
+
 export default function GoLivePopup3({ id }) {
   const [content, setContent] = useState(null);
   const [image, setImage] = useState(null);
@@ -11,7 +13,7 @@ export default function GoLivePopup3({ id }) {
   const [idgroup, setDatagroupId] = useState();
   let tokend = "";
   useEffect(() => {
-    tokend = localStorage.getItem("token");
+    tokend = Cookies.get('token');
   }, [image, content]);
   const handleContentChange = (e) => {
     setContent(e.target.value);
@@ -24,7 +26,11 @@ export default function GoLivePopup3({ id }) {
       setImage(file);
       setImagePreviewUrl(reader.result);
       // Vérifiez le type de fichier et mettez à jour l'état
-      if (file.type === "image/jpeg" || file.type === "image/png" || file.type === "image/gif") {
+      if (
+        file.type === "image/jpeg" ||
+        file.type === "image/png" ||
+        file.type === "image/gif"
+      ) {
         setIsPostButtonDisabled(false);
         setImageError("");
       } else {
@@ -44,16 +50,19 @@ export default function GoLivePopup3({ id }) {
     if (image) {
       formData.append("image", image);
     }
-  
-    console.log('formdata:', formData);
+
+    console.log("formdata:", formData);
     try {
-      const response = await fetch(`http://localhost:11111/posts/create?group-id=${idgroup}`, {
-        method: "POST",
-        body: formData,
-        headers: {
-          Authorization: `Bearer ` + tokend,
-        },
-      });
+      const response = await fetch(
+        `http://localhost:11111/posts/create?group-id=${idgroup}`,
+        {
+          method: "POST",
+          body: formData,
+          headers: {
+            Authorization: `Bearer ` + tokend,
+          },
+        }
+      );
       if (response.ok) {
         // Handle successful post creation
         console.log("Post created successfully");
@@ -72,37 +81,39 @@ export default function GoLivePopup3({ id }) {
     setIsLoading(false);
   };
   async function fetchGroups(idgroupe) {
-    const token = localStorage.getItem("token");
-    console.log("token:", token)
-    let url = window.location.href
+    const token = Cookies.get("token");
+    console.log("token:", token);
+    let url = window.location.href;
     try {
       var id = url.match(/\d+$/)[0];
-      const response = await fetch(`http://localhost:11111/groups/list/members?group-id=${id}`, {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
-        },
-      });
+      const response = await fetch(
+        `http://localhost:11111/groups/list/members?group-id=${id}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+        }
+      );
       if (response.ok) {
-        let datagroup = await response.json()
-   
+        let datagroup = await response.json();
+
         if (Array.isArray(datagroup.group_member)) {
           console.log("Dataaa", datagroup);
           setDatagroupId(datagroup.group_infos.id); // Update this line
-         }
-         
+        }
       } else {
         if (response.status === 401) {
           router.push("/signin");
         } else {
-          const error = await response.json()
-          setError(error)
+          const error = await response.json();
+          setError(error);
         }
       }
     } catch (error) {
-      console.log(error)
-      setError("error when loading data")
+      console.log(error);
+      setError("error when loading data");
     }
   }
   useEffect(() => {
@@ -165,13 +176,18 @@ export default function GoLivePopup3({ id }) {
                             </span>
                           </label>
                           {imagePreviewUrl && (
-                            <img src={imagePreviewUrl} alt="Preview" className="mt-2" width={500} height={200} style={{ maxHeight: '300px' }}
+                            <img
+                              src={imagePreviewUrl}
+                              alt="Preview"
+                              className="mt-2"
+                              width={500}
+                              height={200}
+                              style={{ maxHeight: "300px" }}
                             />
                           )}
                         </div>
                       </div>
                       <div className="footer-area d-flex justify-content-between pt-5">
-                     
                         <div className="btn-area d-flex justify-content-end gap-2">
                           <button
                             type="button"
@@ -181,16 +197,12 @@ export default function GoLivePopup3({ id }) {
                           >
                             Cancel
                           </button>
-                          <button
-                            type="submit"
-                            className="cmn-btn"
-                          >
+                          <button type="submit" className="cmn-btn">
                             {isLoading ? "Posting..." : "Post"}
                           </button>
                         </div>
                       </div>
                       {imageError && <div className="error">{imageError}</div>}
-                  
                     </form>
                     {error && <div className="error">{error}</div>}
                   </div>
@@ -204,4 +216,3 @@ export default function GoLivePopup3({ id }) {
     </>
   );
 }
-

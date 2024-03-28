@@ -4,6 +4,7 @@ import logo from "../assets/images/social.jpg";
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 import { data } from "jquery";
+import Cookies from "js-cookie";
 
 export default function Header() {
   const router = useRouter();
@@ -12,7 +13,7 @@ export default function Header() {
   const [isNitiView, setIsNitiView] = useState(false);
 
   const handleSignout = () => {
-    localStorage.removeItem("token");
+    Cookies.remove("token");
     router.push("/signin");
   };
   const handlNotifView = () => {
@@ -22,7 +23,7 @@ export default function Header() {
   const [websocket, setWebsocket] = useState(null);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get("token");
     const ws = new WebSocket(
       `ws://localhost:11111/notifications/ws?token=${token}`
     );
@@ -50,7 +51,7 @@ export default function Header() {
   let ero = "";
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get("token");
 
     if (!setIsAuthenticated) {
       router.push("/signin");
@@ -75,7 +76,7 @@ export default function Header() {
           console.log("Data.error:", data.error);
         }
       } catch (err) {
-        localStorage.removeItem("token");
+        Cookies.remove("token");
         router.push("/signin");
         console.log("errrddd");
       }

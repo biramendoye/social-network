@@ -364,6 +364,9 @@ func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Re
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
 	}
+
+	var privacy bool
+
 	status := "new"
 	if user.ID == group.AdminID {
 		status = "admin"
@@ -371,10 +374,28 @@ func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Re
 		for _, member := range members {
 			if member.ID == user.ID {
 				status = member.StatusGroup
+				privacy = true
 				break
 			}
 		}
 	}
+
+	if !privacy {
+		err = app.writeJSON(w, http.StatusCreated, envelope{
+			"privacy":           privacy,
+			"group_infos":       group,
+			"status":            status,
+			"group_member":      []data.User{},
+			"invited_members":   []data.User{},
+			"suggested_members": []data.User{},
+			"events":            []data.Event{},
+		}, nil)
+		if err != nil {
+			app.serverErrorResponse(w, r, err)
+			return
+		}
+	}
+
 	var acceptedMembers []data.User
 	var invitedMembers []data.User
 	var suggestedMembers []data.User
@@ -429,7 +450,9 @@ func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Re
 		return
 	}
 	//fmt.Println(members, group, status)
-	err = app.writeJSON(w, http.StatusCreated, envelope{"group_infos": group,
+	err = app.writeJSON(w, http.StatusCreated, envelope{
+		"privacy":           privacy,
+		"group_infos":       group,
 		"status":            status,
 		"group_member":      acceptedMembers,
 		"invited_members":   invitedMembers,

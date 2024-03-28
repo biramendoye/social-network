@@ -13,7 +13,7 @@ export default function MainContentProfilPost({
   const [showFormComment, setShowFormComment] = useState(false);
   const [comments, setComments] = useState([]);
   const [comment, setComment] = useState("");
-  const [token, setToken] = useState(localStorage.getItem("token"));
+  const [token, setToken] = useState(Cookies.get('token'));
   const [selectedPostId, setSelectedPostId] = useState(null); // État pour suivre la publication sélectionnée
   const [file, setFile] = useState(null);
   const [profile_status, setProfile_status] = useState(null);

@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
-import BottomMenu from '@/components/BottomMenu';
-import Header from '@/components/Header';
-import MainContent from '@/components/MainContent';
-import GoLivePopup from '@/components/GoLivePopup';
-import VideoPopup from '@/components/VideoPopup';
-import ScrollToTop from '@/components/ScrollToTop';
-import GoLivePopup2 from '@/components/GoLivePopup2';
-import AllScript from '@/components/AllScript';
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/router";
+import BottomMenu from "@/components/BottomMenu";
+import Header from "@/components/Header";
+import MainContent from "@/components/MainContent";
+import GoLivePopup from "@/components/GoLivePopup";
+import VideoPopup from "@/components/VideoPopup";
+import ScrollToTop from "@/components/ScrollToTop";
+import GoLivePopup2 from "@/components/GoLivePopup2";
+import AllScript from "@/components/AllScript";
+import Cookies from "js-cookie";
 
 export default function Home() {
   const router = useRouter();
@@ -16,9 +17,9 @@ export default function Home() {
   const [posts, setPosts] = useState([]);
   const [user, setUser] = useState({});
   const [comments, setComments] = useState([]);
- 
+
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get("token");
     if (token) {
       setIsAuthenticated(true);
     } else {
@@ -32,16 +33,18 @@ export default function Home() {
         Authorization: "Bearer " + token,
       },
     });
-      
-    const postcomments = fetch(`http://localhost:11111/comments/list?id-post=${id}`, {
-      method: "GET", // or 'POST'
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
-      },
-    });
 
-  
+    const postcomments = fetch(
+      `http://localhost:11111/comments/list?id-post=${id}`,
+      {
+        method: "GET", // or 'POST'
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+      }
+    );
+
     const fetchData = async () => {
       Promise.all([userposts, postcomments])
         .then((responses) =>
@@ -49,12 +52,12 @@ export default function Home() {
         )
         .then(([data1, data2]) => {
           // Process the data from both requests
-          setPosts(data1.posts)
-          setUser(data1.user)
+          setPosts(data1.posts);
+          setUser(data1.user);
 
-           if (Array.isArray(data2.comments)) {
-                setComments(data2.comments);
-            }
+          if (Array.isArray(data2.comments)) {
+            setComments(data2.comments);
+          }
 
           console.log("Donnée1: ", data1.posts);
           console.log("Donnée2: ", data2.comments);
@@ -76,7 +79,7 @@ export default function Home() {
       <ScrollToTop />
       <Header />
       <BottomMenu />
-      <MainContent posts={posts} user={user} comments={comments}/>
+      <MainContent posts={posts} user={user} comments={comments} />
       <GoLivePopup />
       <GoLivePopup2 />
       <VideoPopup />

@@ -1,5 +1,6 @@
 import { useRouter } from "next/router";
 import React, { useState, useEffect } from "react";
+import Cookies from "js-cookie";
 
 export default function GoLivePopup2() {
   const [content, setContent] = useState(null);
@@ -17,17 +18,17 @@ export default function GoLivePopup2() {
 
   let tokend = "";
 
-//   useEffect(() => {
+  //   useEffect(() => {
 
-// if (disconect){
-//   localStorage.removeItem("token");
-//   router.push("/signin");
-// }
+  // if (disconect){
+  //   Cookies.remove('token');
+  //   router.push("/signin");
+  // }
 
-//   },[disconect])
+  //   },[disconect])
 
   useEffect(() => {
-    tokend = localStorage.getItem("token");
+    tokend = Cookies.get("token");
     setIsPostButtonDisabled(
       (!image && !content) ||
         (status === "followers" && selectedFollowers.length === 0)
@@ -114,7 +115,7 @@ export default function GoLivePopup2() {
   };
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get("token");
 
     const userfollowers = fetch(
       "http://localhost:11111/followers/list/followees",
@@ -136,25 +137,22 @@ export default function GoLivePopup2() {
           // Process the data from both requests
 
           setFollowers(data1.followers);
-          if (data1.error === "invalid or missing authentication token"){
-            setDisconect(true)
-           localStorage.removeItem("token");
-           window.location.href = "/";
+          if (data1.error === "invalid or missing authentication token") {
+            setDisconect(true);
+            Cookies.remove("token");
+            window.location.href = "/";
           }
-         
         })
         .catch((error) => {
           // Handle any errors
-        console.error( "error333! ", error);
-         
+          console.error("error333! ", error);
         });
     };
     fetchData();
   }, []);
 
   useEffect(() => {
-    if (followers){
-
+    if (followers) {
       setFollowerCheckboxes(
         followers.map((follower) => ({ id: follower.id, checked: false }))
       );
@@ -276,23 +274,27 @@ export default function GoLivePopup2() {
                       {imageError && <div className="error">{imageError}</div>}
                       {status === "followers" && (
                         <div>
-                          {followers && followers.map((follower, index) => (
-                            <div key={follower.id} style={{ display: "flex" }}>
-                              <input
-                                type="checkbox"
-                                id={`follower-${follower.id}`}
-                                checked={
-                                  followerCheckboxes[index]?.checked || false
-                                }
-                                onChange={() =>
-                                  handleCheckboxChange(follower.id)
-                                }
-                              />
-                              <label htmlFor={`follower-${follower.id}`}>
-                                {follower.name}
-                              </label>
-                            </div>
-                          ))}
+                          {followers &&
+                            followers.map((follower, index) => (
+                              <div
+                                key={follower.id}
+                                style={{ display: "flex" }}
+                              >
+                                <input
+                                  type="checkbox"
+                                  id={`follower-${follower.id}`}
+                                  checked={
+                                    followerCheckboxes[index]?.checked || false
+                                  }
+                                  onChange={() =>
+                                    handleCheckboxChange(follower.id)
+                                  }
+                                />
+                                <label htmlFor={`follower-${follower.id}`}>
+                                  {follower.name}
+                                </label>
+                              </div>
+                            ))}
                         </div>
                       )}
                     </form>

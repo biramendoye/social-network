@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import MainContentProfilPost from "@/components/MainContentProfilPost";
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
+import Cookies from "js-cookie";
 
 export default function profilpost() {
   const router = useRouter();
@@ -12,9 +13,8 @@ export default function profilpost() {
   const [followees, setFollowees] = useState([]);
   const [followers, setFollowers] = useState([]);
 
-
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = Cookies.get("token");
     if (token) {
       setIsAuthenticated(true);
     } else {
@@ -54,10 +54,10 @@ export default function profilpost() {
         )
         .then(([data1, data2, data3]) => {
           // Process the data from both requests
-          setPosts(data1.posts)
-          setUser(data1.user)
-          setFollowees(data2.followees)
-          setFollowers(data3.followers)
+          setPosts(data1.posts);
+          setUser(data1.user);
+          setFollowees(data2.followees);
+          setFollowers(data3.followers);
 
           console.log("Donnée1: ", data1);
           console.log("Donnée2: ", data2);
@@ -80,7 +80,12 @@ export default function profilpost() {
       <AllScript />
       <Header user={user} />
       <AllScript />
-      <MainContentProfilPost user={user} posts={posts} followers={followers} followees={followees}/>
+      <MainContentProfilPost
+        user={user}
+        posts={posts}
+        followers={followers}
+        followees={followees}
+      />
     </>
   );
 }
