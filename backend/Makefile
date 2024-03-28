@@ -6,7 +6,6 @@ MIGRATION_FILES_PATH := ./migrations
 # ==================================================================================== #
 # HELPERS
 # ==================================================================================== #
-
 ## help: print this help message
 .PHONY: help
 help:
@@ -15,42 +14,16 @@ help:
 
 
 # ==================================================================================== #
-# QUALITY CONTROL
-# ==================================================================================== #
-
-## tidy: format code and tidy modfile
-.PHONY: tidy
-tidy:
-	go fmt ./...
-	go mod tidy -v
-
-## audit: run quality control checks
-.PHONY: audit
-audit:
-	go mod verify
-	go vet ./...
-	go run honnef.co/go/tools/cmd/staticcheck@latest -checks=all,-ST1000,-U1000 ./...
-	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-	go test -race -buildvcs -vet=off ./...
-
-
-# ==================================================================================== #
 # DEVELOPMENT
 # ==================================================================================== #
-
 ## test: run all tests
 .PHONY: test
 test:
 	go test -v -race -buildvcs ./...
 
-## build: build the cmd/api application
-.PHONY: build
-build:
-	GOOS=linux GOARCH=amd64 go build  -ldflags='-s' -o=/tmp/bin/${BINARY_NAME} ${MAIN_PACKAGE_PATH}
-	
 ## run: migrate and run the cmd/api application
-.PHONY: migrations/up
-run:
+.PHONY: run
+run: migrations/up
 	go run ${MAIN_PACKAGE_PATH}
 
 ## populate: populate the database with dummy data
@@ -58,16 +31,25 @@ run:
 populate: migrations/up
 	go run ./cmd/cli
 
-## authenticate email=$1 pwd=$2: login with credential
-.PHONY:authenticate
-authenticate:
-	go run ./cmd/cli ${email} ${pwd}
+
+# ==================================================================================== #
+# DEPLOYMENT
+# ==================================================================================== #
+## build: build the application to production
+.PHONY: build
+build: migrations/up
+	@echo 'Building backend image...'
+	docker build --tag soc-net-image .
+	@echo 'Building frontend image...'
+	docker build -t nextjs-app .
+	@echo 'Running container:'
+	docker run -d -p 11111:11111 --name container soc-net-image
+	docker run -d -p 3000:3000 nextjs-app
 
 
 # ==================================================================================== #
 # SQL MIGRATIONS
 # ==================================================================================== #
-
 ## migrations/new name=$1: create a new database migration
 .PHONY: migrations/new
 migrations/new:

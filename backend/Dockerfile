@@ -11,10 +11,10 @@ LABEL author="bindoye,sdakodo,mouhameddiouf,mongom,ialimoud" \
 WORKDIR /app
 COPY . ./
 
-RUN CGO_ENABLED=1 GOOS=linux go build -o backend ./cmd/api
+RUN CGO_ENABLED=1 GOOS=linux go build -o=soc-net-backend ./cmd/api
 
 EXPOSE 11111
 
 # Run
 
-CMD ["/backend"]
+CMD ["/soc-net-backend"]
