@@ -174,7 +174,7 @@ export default function MainContentEvent({id}) {
                                     <div className="top-area p-4 d-center flex-wrap gap-3 justify-content-between">
                                         <div className="d-flex gap-3 align-items-center">
                                             <div className="abs-avatar-item m-0">
-                                            <a href={"/profilabout/"+event.author_id} className="navbar-brand">
+                                            <a href={"/publicprofileabout/"+event.author_id} className="navbar-brand">
                 <Image
                   src={
                     event.avatar
@@ -213,7 +213,7 @@ export default function MainContentEvent({id}) {
       <div className="profile-area d-center justify-content-between">
         <div className="avatar-item d-flex gap-3 align-items-center">
           <div className="avatar-item">
-          <a href={"/profilabout/"+member.id} className="navbar-brand">
+          <a href={"/publicprofileabout/"+member.id} className="navbar-brand">
                 <Image
                   src={
                     member.avatar
@@ -251,7 +251,7 @@ export default function MainContentEvent({id}) {
             <div className="profile-area d-center justify-content-between">
               <div className="avatar-item d-flex gap-3 align-items-center">
                 <div className="avatar-item">
-                <a href={"/profilabout/"+member.id} className="navbar-brand">
+                <a href={"/publicprofileabout/"+member.id} className="navbar-brand">
                       <Image
                         src={
                           member.avatar

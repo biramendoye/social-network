@@ -342,7 +342,7 @@ export default function MainContentGroupDetail({id}) {
       <div className="profile-area d-center justify-content-between">
         <div className="avatar-item d-flex gap-3 align-items-center">
           <div className="avatar-item">
-          <a href={"/profilabout/"+member.id} className="navbar-brand">
+          <a href={"/publicprofileabout/"+member.id} className="navbar-brand">
                 <Image
                   src={
                     member.avatar
@@ -380,7 +380,7 @@ export default function MainContentGroupDetail({id}) {
             <div className="profile-area d-center justify-content-between">
               <div className="avatar-item d-flex gap-3 align-items-center">
                 <div className="avatar-item">
-                <a href={"/profilabout/"+member.id} className="navbar-brand">
+                <a href={"/publicprofileabout/"+member.id} className="navbar-brand">
                       <Image
                         src={
                           member.avatar
@@ -430,7 +430,7 @@ export default function MainContentGroupDetail({id}) {
       <div className="profile-area d-center justify-content-between">
         <div className="avatar-item d-flex gap-3 align-items-center">
           <div className="avatar-item">
-          <a href={"/profilabout/"+member.id} className="navbar-brand">
+          <a href={"/publicprofileabout/"+member.id} className="navbar-brand">
                 <Image
                   src={
                     member.avatar

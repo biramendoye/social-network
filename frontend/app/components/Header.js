@@ -233,7 +233,7 @@ export default function Header() {
                           </div>
                           <div className="text-area">
                             <h6 className="m-0 mb-1">{user.firstname}</h6>
-                            <p className="mdtxt">Web Developer</p>
+                            {/* <p className="mdtxt">Web Developer</p> */}
                           </div>
                         </div>
                       </div>
@@ -246,7 +246,7 @@ export default function Header() {
                         </a>
                       </div>
                       <ul>
-                        <li>
+                        {/* <li>
                           <a href="./profiledit" className="mdtxt">
                             <i className="material-symbols-outlined mat-icon">
                               {" "}
@@ -254,7 +254,7 @@ export default function Header() {
                             </i>
                             Settings &amp; Privacy
                           </a>
-                        </li>
+                        </li> */}
                         <li>
                           <button>
                             <a className="mdtxt" onClick={handleSignout}>
