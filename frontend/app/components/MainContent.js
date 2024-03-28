@@ -1,8 +1,6 @@
 import Image from "next/image";
 import image1 from "../assets/images/avatar-1.png";
 import AddIcon from "../assets/images/add.png";
-import NextLink from "next/link";
-import { MdPhotoLibrary } from "react-icons/md";
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 
