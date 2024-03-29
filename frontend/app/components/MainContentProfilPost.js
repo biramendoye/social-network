@@ -684,7 +684,7 @@ export default function MainContentProfilPost({
                               <div className="info-area">
                                 <h6 className="m-0">
                                   <a
-                                    href="public-profile-post.html"
+                                    href={"/publicprofileabout/"+follower.id}
                                     className="mdtxt"
                                   >
                                     {follower.name}
@@ -718,7 +718,7 @@ export default function MainContentProfilPost({
                               <div className="info-area">
                                 <h6 className="m-0">
                                   <a
-                                    href="public-profile-post.html"
+                                    href={"/publicprofileabout/"+followee.id}
                                     className="mdtxt"
                                   >
                                     {followee.name}

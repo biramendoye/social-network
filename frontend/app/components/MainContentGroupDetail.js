@@ -367,7 +367,6 @@ export default function MainContentGroupDetail({ id }) {
       );
       if (response.ok) {
         let datagroup = await response.json();
-        console.log("data group privacy------:", datagroup.privacy);
 
         setPrivacy(datagroup.privacy);
         setStatus(datagroup.status);
@@ -405,7 +404,7 @@ export default function MainContentGroupDetail({ id }) {
         }
       }
     } catch (error) {
-      console.log(error);
+      console.log(error, "erro$$$$");
       setError("error when loading data : are you a group member ?");
     }
   }
@@ -580,7 +579,7 @@ export default function MainContentGroupDetail({ id }) {
                       <div className="d-flex gap-3 align-items-center">
                         <div className="abs-avatar-item m-0">
                           <a
-                            href={"/profilabout/" + groupDetail.admin_id}
+                            href={"/publicprofileabout/" + groupDetail.admin_id}
                             className="navbar-brand"
                           >
                             <Image
@@ -653,7 +652,7 @@ export default function MainContentGroupDetail({ id }) {
                                   <div className="avatar-item d-flex gap-3 align-items-center">
                                     <div className="avatar-item">
                                       <a
-                                        href={"/profilabout/" + member.id}
+                                        href={"/publicprofileabout/" + member.id}
                                         className="navbar-brand"
                                       >
                                         <Image
@@ -698,7 +697,7 @@ export default function MainContentGroupDetail({ id }) {
                                   <div className="avatar-item d-flex gap-3 align-items-center">
                                     <div className="avatar-item">
                                       <a
-                                        href={"/profilabout/" + member.id}
+                                        href={"/publicprofileabout/" + member.id}
                                         className="navbar-brand"
                                       >
                                         <Image
@@ -779,7 +778,7 @@ export default function MainContentGroupDetail({ id }) {
                                   <div className="avatar-item d-flex gap-3 align-items-center">
                                     <div className="avatar-item">
                                       <a
-                                        href={"/profilabout/" + member.id}
+                                        href={"/publicprofileabout/" + member.id}
                                         className="navbar-brand"
                                       >
                                         <Image

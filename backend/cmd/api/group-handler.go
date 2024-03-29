@@ -363,6 +363,7 @@ func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Re
 	members, err := app.models.Groups.GetMembersInfo(int(group.ID))
 	if err != nil {
 		app.serverErrorResponse(w, r, err)
+		return
 	}
 
 	var privacy bool
@@ -380,21 +381,21 @@ func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Re
 		}
 	}
 
-	if !privacy {
-		err = app.writeJSON(w, http.StatusCreated, envelope{
-			"privacy":           privacy,
-			"group_infos":       group,
-			"status":            status,
-			"group_member":      []data.User{},
-			"invited_members":   []data.User{},
-			"suggested_members": []data.User{},
-			"events":            []data.Event{},
-		}, nil)
-		if err != nil {
-			app.serverErrorResponse(w, r, err)
-			return
-		}
-	}
+	// if !privacy {
+	// 	err = app.writeJSON(w, http.StatusCreated, envelope{
+	// 		"privacy":           privacy,
+	// 		"group_infos":       group,
+	// 		"status":            status,
+	// 		"group_member":      []data.User{},
+	// 		"invited_members":   []data.User{},
+	// 		"suggested_members": []data.User{},
+	// 		"events":            []data.Event{},
+	// 	}, nil)
+	// 	if err != nil {
+	// 		app.serverErrorResponse(w, r, err)
+	// 		return
+	// 	}
+	// }
 
 	var acceptedMembers []data.User
 	var invitedMembers []data.User

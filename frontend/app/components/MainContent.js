@@ -655,7 +655,7 @@ export default function MainContent() {
                                   <div className="info-area">
                                     <h6 className="m-0">
                                       <a
-                                        href="public-profile-post.html"
+                                        href={"/publicprofileabout/"+follower.id}
                                         className="mdtxt"
                                       >
                                         {follower.name}
