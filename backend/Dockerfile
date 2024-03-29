@@ -11,10 +11,9 @@ LABEL author="bindoye,sdakodo,mouhameddiouf,mongom,ialimoud" \
 WORKDIR /app
 COPY . ./
 
-RUN CGO_ENABLED=1 GOOS=linux go build -o=soc-net-backend ./cmd/api
+RUN go run -tags 'sqlite3' github.com/golang-migrate/migrate/v4/cmd/migrate@latest -path=./migrations -database="sqlite3://socialnetwork.db" up
+RUN CGO_ENABLED=1 GOOS=linux go build -o=bin ./cmd/api
 
 EXPOSE 11111
 
-# Run
-
-CMD ["/soc-net-backend"]
+CMD ["./bin"]

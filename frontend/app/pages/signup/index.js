@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import styles from "./Signup.module.css"; // Adjust the import path as necessary
+import styles from "./Signup.module.css"; 
+import Cookies from "js-cookie";
 
 const steps = ["Basic Info", "Profil Info", "Login Details"];
 

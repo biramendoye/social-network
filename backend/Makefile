@@ -33,21 +33,6 @@ populate: migrations/up
 
 
 # ==================================================================================== #
-# DEPLOYMENT
-# ==================================================================================== #
-## build: build the application to production
-.PHONY: build
-build: migrations/up
-	@echo 'Building backend image...'
-	docker build --tag soc-net-image .
-	@echo 'Building frontend image...'
-	docker build -t nextjs-app .
-	@echo 'Running container:'
-	docker run -d -p 11111:11111 --name container soc-net-image
-	docker run -d -p 3000:3000 nextjs-app
-
-
-# ==================================================================================== #
 # SQL MIGRATIONS
 # ==================================================================================== #
 ## migrations/new name=$1: create a new database migration
