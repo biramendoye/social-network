@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import defaultImage from "../assets/images/profile.png"
+import Cookies from "js-cookie";
 
 
 export default function MainContentProfilPost({
