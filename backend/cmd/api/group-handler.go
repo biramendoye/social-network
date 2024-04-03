@@ -371,6 +371,7 @@ func (app *application) ListMemberGroupHandler(w http.ResponseWriter, r *http.Re
 	status := "new"
 	if user.ID == group.AdminID {
 		status = "admin"
+		privacy = true
 	} else {
 		for _, member := range members {
 			if member.ID == user.ID {
