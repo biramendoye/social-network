@@ -45,6 +45,8 @@ func (app *application) userRegisterHandler(w http.ResponseWriter, r *http.Reque
 	user.DateOfBirth, _ = time.Parse("2006-01-02", r.PostFormValue("dob"))
 	if filename != "" {
 		user.Avatar = fmt.Sprintf("http://%s:%v/static/%s", app.config.hostname, app.config.port, filename)
+	} else {
+		user.Avatar = fmt.Sprintf("http://%s:%v/static/default.png", app.config.hostname, app.config.port)
 	}
 
 	if data.ValidateUser(v, user); !v.Valid() {

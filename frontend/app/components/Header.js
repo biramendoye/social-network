@@ -1,9 +1,7 @@
 import Image from "next/image";
-import image1 from "../assets/images/avatar-1.png";
 import logo from "../assets/images/social.jpg";
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
-import { data } from "jquery";
 import Cookies from "js-cookie";
 
 export default function Header() {
@@ -203,7 +201,7 @@ export default function Header() {
                   <div className="single-item d-none d-lg-block profile-area position-relative">
                     <div className="profile-pic d-flex align-items-center">
                       <span className="avatar cmn-head active-status">
-                        <Image
+                        <img
                           className="avatar-img max-un"
                           src={
                             user.avatar
@@ -220,7 +218,7 @@ export default function Header() {
                       <div className="head-area">
                         <div className="d-flex gap-3 align-items-center">
                           <div className="avatar-item">
-                            <Image
+                            <img
                               className="avatar-img max-un"
                               src={
                                 user.avatar

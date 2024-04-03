@@ -21,8 +21,15 @@ export default function MainContentFriendRequest() {
             },
           }
         );
+
+        const data = await response.json();
+
+        if (data.error === "invalid or missing authentication token") {
+          Cookies.remove("token");
+          window.location.href = "/signin";
+        }
+
         if (response.ok) {
-          const data = await response.json();
           setRequests(data.requests);
         } else {
           setError("Failed to fetch pending requests");

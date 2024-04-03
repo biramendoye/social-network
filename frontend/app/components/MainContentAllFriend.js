@@ -38,6 +38,10 @@ export default function MainContentAllFriend() {
         )
         .then(([data1]) => {
           setUsers(data1.users);
+          if (data1.error === "invalid or missing authentication token") {
+            Cookies.remove("token");
+            window.location.href = "/signin";
+          }
           console.log(data1.users);
         })
         .catch((error) => {

@@ -582,7 +582,7 @@ export default function MainContentGroupDetail({ id }) {
                             href={"/publicprofileabout/" + groupDetail.admin_id}
                             className="navbar-brand"
                           >
-                            <Image
+                            <img
                               src={
                                 groupDetail.avatar
                                   ? groupDetail.avatar
@@ -652,10 +652,12 @@ export default function MainContentGroupDetail({ id }) {
                                   <div className="avatar-item d-flex gap-3 align-items-center">
                                     <div className="avatar-item">
                                       <a
-                                        href={"/publicprofileabout/" + member.id}
+                                        href={
+                                          "/publicprofileabout/" + member.id
+                                        }
                                         className="navbar-brand"
                                       >
-                                        <Image
+                                        <img
                                           src={
                                             member.avatar
                                               ? member.avatar
@@ -697,10 +699,12 @@ export default function MainContentGroupDetail({ id }) {
                                   <div className="avatar-item d-flex gap-3 align-items-center">
                                     <div className="avatar-item">
                                       <a
-                                        href={"/publicprofileabout/" + member.id}
+                                        href={
+                                          "/publicprofileabout/" + member.id
+                                        }
                                         className="navbar-brand"
                                       >
-                                        <Image
+                                        <img
                                           src={
                                             member.avatar
                                               ? member.avatar
@@ -778,10 +782,12 @@ export default function MainContentGroupDetail({ id }) {
                                   <div className="avatar-item d-flex gap-3 align-items-center">
                                     <div className="avatar-item">
                                       <a
-                                        href={"/publicprofileabout/" + member.id}
+                                        href={
+                                          "/publicprofileabout/" + member.id
+                                        }
                                         className="navbar-brand"
                                       >
-                                        <Image
+                                        <img
                                           src={
                                             member.avatar
                                               ? member.avatar
@@ -882,7 +888,7 @@ export default function MainContentGroupDetail({ id }) {
                           <div className="profile-area d-center justify-content-between">
                             <div className="avatar-item d-flex gap-3 align-items-center">
                               <div className="avatar position-relative">
-                                <Image
+                                <img
                                   className="avatar-img max-un"
                                   src={
                                     post.author_image
@@ -992,7 +998,7 @@ export default function MainContentGroupDetail({ id }) {
                           </div>
                           {post.image && (
                             <div className="post-img">
-                              <Image
+                              <img
                                 src={`${post.image}`}
                                 width={700}
                                 height={500}
@@ -1036,7 +1042,7 @@ export default function MainContentGroupDetail({ id }) {
                             <div className="d-flex mt-5 gap-3">
                               <div className="profile-box d-none d-xxl-block">
                                 <a href="#">
-                                  <Image
+                                  <img
                                     src={user.avatar}
                                     className="max-un"
                                     alt="icon"

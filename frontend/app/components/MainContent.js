@@ -1,11 +1,8 @@
-import Image from "next/image";
-import image1 from "../assets/images/avatar-1.png";
-import AddIcon from "../assets/images/add.png";
-import NextLink from "next/link";
-import { MdPhotoLibrary } from "react-icons/md";
-import { useRouter } from "next/router";
-import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
+import Image from "next/image";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import AddIcon from "../assets/images/add.png";
 
 export default function MainContent() {
   const [selectedPostId, setSelectedPostId] = useState(null); // État pour suivre la publication sélectionnée
@@ -16,7 +13,7 @@ export default function MainContent() {
   const [posts, setPosts] = useState([]);
   const [user, setUser] = useState({});
   const [comments, setComments] = useState([]);
-  const [token, setToken] = useState(Cookies.get('token'));
+  const [token, setToken] = useState(Cookies.get("token"));
   const [comment, setComment] = useState("");
   const [file, setFile] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -226,7 +223,7 @@ export default function MainContent() {
                   </div>
                   <div className="profile-pic d-flex gap-2 align-items-center">
                     <div className="avatar position-relative">
-                      <Image
+                      <img
                         className="avatar-img max-un"
                         src={
                           user.avatar
@@ -328,7 +325,7 @@ export default function MainContent() {
                         <div className="profile-area d-center justify-content-between">
                           <div className="avatar-item d-flex gap-3 align-items-center">
                             <div className="avatar position-relative">
-                              <Image
+                              <img
                                 className="avatar-img max-un"
                                 src={
                                   post.author_image
@@ -438,7 +435,7 @@ export default function MainContent() {
                         </div>
                         {post.image && (
                           <div className="post-img">
-                            <Image
+                            <img
                               src={`${post.image}`}
                               width={700}
                               height={500}
@@ -479,7 +476,7 @@ export default function MainContent() {
                           <div className="d-flex mt-5 gap-3">
                             <div className="profile-box d-none d-xxl-block">
                               <a href="#">
-                                <Image
+                                <img
                                   src={user.avatar}
                                   className="max-un"
                                   alt="icon"
@@ -655,7 +652,9 @@ export default function MainContent() {
                                   <div className="info-area">
                                     <h6 className="m-0">
                                       <a
-                                        href={"/publicprofileabout/"+follower.id}
+                                        href={
+                                          "/publicprofileabout/" + follower.id
+                                        }
                                         className="mdtxt"
                                       >
                                         {follower.name}

@@ -217,7 +217,7 @@ export default function MainContentEvent({ id }) {
                             href={"/publicprofileabout/" + event.author_id}
                             className="navbar-brand"
                           >
-                            <Image
+                            <img
                               src={
                                 event.avatar
                                   ? event.image_author
@@ -270,7 +270,7 @@ export default function MainContentEvent({ id }) {
                                         }
                                         className="navbar-brand"
                                       >
-                                        <Image
+                                        <img
                                           src={
                                             member.avatar
                                               ? member.avatar
@@ -320,7 +320,7 @@ export default function MainContentEvent({ id }) {
                                         }
                                         className="navbar-brand"
                                       >
-                                        <Image
+                                        <img
                                           src={
                                             member.avatar
                                               ? member.avatar
