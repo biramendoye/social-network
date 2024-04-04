@@ -3,6 +3,12 @@ backend/socialnetwork.db
 backend/images/*.jpg
 backend/images/*.jpeg
 backend/images/*.png
+!backend/images/default.png
+!backend/images/amadou.jpg
+!backend/images/birame.jpg
+!backend/images/mongom.jpg
+!backend/images/sdakodo.jpg
+!backend/images/mouhamed.jpg
 backend/images/*.gif
 backend/cmd/cli/img/*
 # frontend

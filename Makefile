@@ -12,3 +12,9 @@ build:
 	@echo 'Building frontend image 🍀'
 	docker build --tag sn_image_frontend ./frontend/app
 	docker run --rm --network=my-net -d -p 3000:3000 --name frontend sn_image_frontend
+
+.PHONY: clean
+clean:
+	docker stop backend frontend
+	docker rmi sn_image_backend sn_image_frontend
+	docker network rm my-net

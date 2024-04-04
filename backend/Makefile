@@ -26,12 +26,6 @@ test:
 run: migrations/up
 	go run ${MAIN_PACKAGE_PATH}
 
-## populate: populate the database with dummy data
-.PHONY:populate
-populate: migrations/up
-	go run ./cmd/cli
-
-
 # ==================================================================================== #
 # SQL MIGRATIONS
 # ==================================================================================== #
