@@ -23,7 +23,7 @@ export default function MainContentGroupDetail({ id }) {
   const [file, setFile] = useState(null);
   const [privacy, setPrivacy] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-
+ const [isInviteButtonDisabled, setIsInviteButtonDisabled]=useState(false)
   const [comments, setComments] = useState([]);
 
   const styles = {
@@ -112,6 +112,7 @@ export default function MainContentGroupDetail({ id }) {
   var tokens;
 
   const toJoinAdminHandler = (idUser, idGroup) => {
+    setIsInviteButtonDisabled(true)
     async function joinGroup() {
       const token = Cookies.get("token");
       try {
@@ -814,6 +815,7 @@ export default function MainContentGroupDetail({ id }) {
                                           Demand sended
                                         </span>
                                       ) : (
+                                        
                                         <button
                                           onClick={() => {
                                             toJoinAdminHandler(
@@ -822,6 +824,8 @@ export default function MainContentGroupDetail({ id }) {
                                             );
                                           }}
                                           className="cmn-btn fourth"
+                                        disabled={isInviteButtonDisabled }
+                                     
                                         >
                                           Invite
                                         </button>

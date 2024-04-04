@@ -3,6 +3,8 @@ import logo from "../assets/images/social.jpg";
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
+import Link from 'next/link'
+
 
 export default function Header() {
   const router = useRouter();
@@ -237,12 +239,12 @@ export default function Header() {
                         </div>
                       </div>
                       <div className="view-profile my-2">
-                        <a
+                        <Link
                           href="/profilpost"
                           className="mdtxt w-100 text-center py-2"
                         >
                           View profile
-                        </a>
+                        </Link>
                       </div>
                       <ul>
                         {/* <li>

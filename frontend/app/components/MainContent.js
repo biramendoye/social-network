@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import AddIcon from "../assets/images/add.png";
+import Link from 'next/link'
 
 export default function MainContent() {
   const [selectedPostId, setSelectedPostId] = useState(null); // État pour suivre la publication sélectionnée
@@ -237,9 +238,9 @@ export default function MainContent() {
                     </div>
                     <div className="text-area">
                       <h6 className="m-0 mb-1">
-                        <a href="/profilpost">
+                        <Link href="/profilpost">
                           {user.firstname} {user.lastname}
-                        </a>
+                        </Link>
                       </h6>
                       {user.nickname && (
                         <p className="mdtxt">@{user.nickname}</p>
@@ -248,40 +249,40 @@ export default function MainContent() {
                   </div>
                   <ul className="profile-link mt-7 mb-7 pb-7">
                     <li>
-                      <a href="/" className="d-flex gap-4">
+                      <Link href="/" className="d-flex gap-4">
                         <i className="material-symbols-outlined mat-icon">
                           {" "}
                           home{" "}
                         </i>
                         <span>Home</span>
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="/allfriend" className="d-flex gap-4">
+                      <Link href="/allfriend" className="d-flex gap-4">
                         <i className="material-symbols-outlined mat-icon">
                           {" "}
                           person{" "}
                         </i>
                         <span>People</span>
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="/group" className="d-flex gap-4">
+                      <Link href="/group" className="d-flex gap-4">
                         <i className="material-symbols-outlined mat-icon">
                           {" "}
                           workspaces{" "}
                         </i>
                         <span>Group</span>
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="/profilchat" className="d-flex gap-4">
+                      <Link href="/profilchat" className="d-flex gap-4">
                         <i className="material-symbols-outlined mat-icon">
                           {" "}
                           chat{" "}
                         </i>
                         <span>Chat</span>
-                      </a>
+                      </Link>
                     </li>
                   </ul>
                   <button>
@@ -651,14 +652,14 @@ export default function MainContent() {
                                   </div>
                                   <div className="info-area">
                                     <h6 className="m-0">
-                                      <a
+                                      <Link
                                         href={
                                           "/publicprofileabout/" + follower.id
                                         }
                                         className="mdtxt"
                                       >
                                         {follower.name}
-                                      </a>
+                                      </Link>
                                     </h6>
                                   </div>
                                 </div>

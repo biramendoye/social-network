@@ -82,9 +82,14 @@ export default function GoLivePopup2() {
     if (image) {
       formData.append("image", image);
     }
+    
     if (status === "followers") {
       formData.append("followers", JSON.stringify(selectedFollowers));
     }
+   
+
+    tokend = Cookies.get("token");
+
     console.log("formdata:", formData);
 
     try {
