@@ -194,8 +194,6 @@ func (app *application) getChatList(w http.ResponseWriter, r *http.Request) {
 
 	chatList, err := app.models.Messages.GetChatList(user.ID)
 	if err != nil {
-		fmt.Println("here")
-
 		app.serverErrorResponse(w, r, err)
 		return
 	}

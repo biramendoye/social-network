@@ -72,30 +72,22 @@ Please feal free to create your branch with your username
 
 ## Development
 
-To start working with the backend, run the following commands after cloning the repository
+To start working with the application, run the following commands after cloning the repository
 
 ```bash
-# run the application
+# run the backend application
+$ cd backend
 $ make run
 ```
 
 ```bash
-# create a folder inside cmd/cli/img
-$ mkdir cmd/cli/img/{posts,users}
-# add images with these names to posts folder `africa.jpg, aqsa.jpg, chatgpt.jpg, gopher.jpg, malcolm.jpg, senegal.jpg`
-# add images with these names to users folder `birame.jpg, mouhamed.jpg, birame.jpg`
-# populate the database with some test data
-$ make populate
+# in the other terminal, run the frontend application
+$ cd frontend
+$ npm install
+$ npm run dev
 ```
 
 ```bash
-# get a token for test
-$ make authenticate email=bindoye@test.com pwd=testinG321
+# If you prefer docker, this command will build the two images and run the containers
+$ make build
 ```
-
-> You can use these users for tests
-> | EMAIL | PASSWORD |
-> | ------------------------- | ------------ |
-> | `bindoye@test.com` | `testinG321` |
-> | `amadoutidiallo@test.com` | `testinG321` |
-> | `mouhameddiouf@testcom` | `testinG321` |

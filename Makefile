@@ -15,6 +15,7 @@ build:
 
 .PHONY: clean
 clean:
+	@echo '🧹Removing all images and attached containers🧹'
 	docker stop backend frontend
 	docker rmi sn_image_backend sn_image_frontend
 	docker network rm my-net

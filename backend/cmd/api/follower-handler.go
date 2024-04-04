@@ -44,19 +44,6 @@ func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.
 		return
 	}
 
-	err = app.models.Followers.SendRequest(input.FollowerID, user.ID, input.FollowerStatus)
-	if err != nil {
-		switch {
-		case errors.Is(err, data.ErrRecordNotFound):
-			app.notFoundResponse(w, r)
-		case errors.Is(err, data.ErrDuplicateRelationship):
-			app.badRequestResponse(w, r, err)
-		default:
-			app.serverErrorResponse(w, r, err)
-		}
-		return
-	}
-
 	err = app.writeJSON(w, http.StatusCreated, envelope{"success": true}, nil)
 	if err != nil {
 		app.serverErrorResponse(w, r, err)

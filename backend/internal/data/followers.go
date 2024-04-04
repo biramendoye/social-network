@@ -251,17 +251,18 @@ func (f FollowerModel) IsFollower(initiator, target int64) (bool, error) {
 			FROM followers 
 			WHERE 
 				followers.status = 'accepted' 
-				AND 
-				followers.initiator_id = ? 
-				AND 
-				followers.target_id = ?
+				AND (
+					(followers.initiator_id = ? AND followers.target_id = ?) 
+					OR 
+					(followers.initiator_id = ? AND followers.target_id = ?)
+				)
 		)`
 
 	ctx, cancel := context.WithTimeout(context.Background(), defaultTimeout)
 	defer cancel()
 
 	var exists bool
-	args := []interface{}{initiator, target}
+	args := []interface{}{initiator, target, target, initiator}
 
 	err := f.DB.QueryRowContext(ctx, query, args...).Scan(&exists)
 	if err != nil {

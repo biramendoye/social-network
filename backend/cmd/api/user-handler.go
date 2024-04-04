@@ -237,7 +237,7 @@ func (app *application) getUserProfileHandler(w http.ResponseWriter, r *http.Req
 	}
 
 	if userProfile.ProfileStatus == "private" && !exists {
-		err = app.writeJSON(w, http.StatusCreated, envelope{"message": "this is an private account, you have to follow first!"}, nil)
+		err = app.writeJSON(w, http.StatusUnauthorized, envelope{"message": "this is an private account, you have to follow first!"}, nil)
 		if err != nil {
 			app.serverErrorResponse(w, r, err)
 		}

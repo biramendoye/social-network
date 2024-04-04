@@ -3,7 +3,6 @@ package data
 import (
 	"context"
 	"database/sql"
-	"fmt"
 	"time"
 )
 
@@ -231,18 +230,4 @@ func (m MessageModel) GetChatList(userID int64) ([]*Chat, error) {
 	}
 
 	return chatList, nil
-}
-
-func (m MessageModel) MostActiveGroups() {
-	query := `
-		SELECT 
-			u.id,
-			u.nickname,
-			COUNT(m.id) AS num_messages 
-		FROM groups g 
-		JOIN group_messages gm ON g.id = gm.group_id 
-		GROUP BY g.id, g.name 
-		ORDER BY num_messages DESC`
-
-	fmt.Println(query)
 }
