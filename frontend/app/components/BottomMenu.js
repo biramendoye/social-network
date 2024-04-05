@@ -6,7 +6,7 @@ export default function BottomMenu() {
     <>
       {/* Bottom Menu start */}
       <div className="header-menu py-3 header-menu d-block d-lg-none position-fixed bottom-0 w-100 cus-z">
-        <div className="right-area position-relative d-flex justify-content-around gap-3 gap-xxl-6 align-items-center">
+        {/* <div className="right-area position-relative d-flex justify-content-around gap-3 gap-xxl-6 align-items-center">
           <div className="single-item messages-area">
             <div className="messages-btn cmn-head">
               <div className="icon-area d-center position-relative">
@@ -355,7 +355,7 @@ export default function BottomMenu() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
       {/* Bottom Menu end */}
     </>

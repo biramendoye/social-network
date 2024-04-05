@@ -605,6 +605,7 @@ export default function MainContentGroupDetail({ id }) {
                           <p className="mdtxt">{groupDetail.admin_name}</p>
                         </div>
                         <div className="btn-item">
+                           {privacy &&(
                           <a
                             className="btn-item cmn-btn  align-items-center gap-2"
                             data-bs-toggle="modal"
@@ -616,8 +617,10 @@ export default function MainContentGroupDetail({ id }) {
                             </i>
                             Create Post
                           </a>
+                          )}
                         </div>
                         <div className="btn-item">
+                          {privacy &&(
                           <a
                             href={`/event/new/${groupDetail.id}`}
                             className="cmn-btn gap-1"
@@ -628,6 +631,7 @@ export default function MainContentGroupDetail({ id }) {
                             </i>
                             Create event
                           </a>
+                          )}
                         </div>
                       </div>
                     </div>

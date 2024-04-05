@@ -485,7 +485,7 @@ export default function MainContent() {
                                 value={comment}
                                 onChange={(e) => setComment(e.target.value)}
                               />
-                              <div className="file-upload">
+                              <div className="file-upload" >
                                 <label className="file">
                                   <input
                                     type="file"
@@ -493,6 +493,7 @@ export default function MainContent() {
                                       setFile(e.target.files[0]);
                                       handleFileChange(e); // Appel de la fonction handleFileChange avec l'événement e en argument
                                     }}
+                                    
                                   />
                                   <span className="file-custom border-0 d-grid text-center">
                                     {thumbnail && (
