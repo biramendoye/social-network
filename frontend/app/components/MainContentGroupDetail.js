@@ -24,7 +24,7 @@ export default function MainContentGroupDetail({ id }) {
   const [privacy, setPrivacy] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [comments, setComments] = useState([]);
-  const [idjoined, setIdjoined] = useState();
+  const [idjoined, setIdjoined] = useState([]);
 
 
   const styles = {
@@ -113,7 +113,9 @@ export default function MainContentGroupDetail({ id }) {
   var tokens;
 
   const toJoinAdminHandler = (idUser, idGroup) => {
-    setIdjoined(idUser)
+    if (!idjoined.includes(idUser)) {
+      setIdjoined(idjoined.concat(idUser));
+    }
     async function joinGroup() {
       const token = Cookies.get("token");
       try {
@@ -825,7 +827,7 @@ export default function MainContentGroupDetail({ id }) {
                                             );
                                           }}
                                           className="cmn-btn fourth"
-                                        disabled={idjoined===member.id}
+                                          disabled={idjoined.includes(member.id)}
                                      
                                         >
                                           Invite
