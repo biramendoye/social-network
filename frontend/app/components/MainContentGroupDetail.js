@@ -128,6 +128,7 @@ export default function MainContentGroupDetail({ id }) {
           }
         );
         if (response.ok) {
+          window.location.reload();
           let dataMember = await response.json();
           console.log(dataMember);
           let NewJoinedMembers = invitedMembers.map((member) => {
@@ -333,6 +334,7 @@ export default function MainContentGroupDetail({ id }) {
           }
         );
         if (response.ok) {
+          window.location.reload();
           setStatus("join-sended");
         } else {
           if (response.status === 401) {
