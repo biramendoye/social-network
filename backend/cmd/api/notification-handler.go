@@ -2,11 +2,17 @@ package main
 
 import (
 	"errors"
+	"log/slog"
 	"net/http"
 	"social-network/internal/data"
 
 	"github.com/gorilla/websocket"
 )
+
+type notificationMessage struct {
+	userID int
+	msg    string
+}
 
 func (app *application) getNotificationHandler(w http.ResponseWriter, r *http.Request) {}
 
@@ -42,16 +48,15 @@ func (app *application) socketNotificationHandler(w http.ResponseWriter, r *http
 	}()
 
 	for {
-		_, _, err = conn.ReadMessage()
-		if err != nil {
-			// TODO update user online status
-			if websocket.IsCloseError(err, websocket.CloseNormalClosure, websocket.CloseGoingAway) {
-				app.logger.Info("connection closed")
-				conn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, ""))
-			} else {
-				app.logger.Error("error reading message", "error", err.Error())
+		// if data in channel
+		data := <-app.notifyChan
+
+		app.mutex.RLock()
+		if conn, ok := app.notificationClients[data.userID]; ok {
+			if err := conn.WriteMessage(websocket.TextMessage, []byte(data.msg)); err != nil {
+				app.logger.Error("error sending notification to ", slog.Group("user", "id", data.userID))
 			}
-			break
 		}
+		app.mutex.RUnlock()
 	}
 }

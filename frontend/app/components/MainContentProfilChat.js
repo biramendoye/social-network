@@ -71,7 +71,7 @@ export default function MainContentPorfilChat() {
     };
 
     ws.onmessage = (event) => {
-      console.log("RESPONSE $: " + event.data);
+      console.log("NEW MESSAGE $: " + event.data);
       setIsupdateData(true);
     };
 

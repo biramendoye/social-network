@@ -36,6 +36,8 @@ func (app *application) serve() error {
 		defer cancel()
 
 		shutdownError <- srv.Shutdown(ctx)
+
+		close(app.notifyChan)
 	}()
 
 	app.logger.Info("starting server", slog.Group("server", "addr", srv.Addr))

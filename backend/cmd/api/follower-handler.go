@@ -2,13 +2,11 @@ package main
 
 import (
 	"errors"
-	"log/slog"
+	"fmt"
 	"net/http"
 	"social-network/internal/data"
 	"social-network/internal/validator"
 	"strings"
-
-	"github.com/gorilla/websocket"
 )
 
 func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.Request) {
@@ -51,11 +49,8 @@ func (app *application) requestFriendshipHandler(w http.ResponseWriter, r *http.
 	}
 
 	// SEND NOTIFICATION
-	if conn, ok := app.notificationClients[int(input.FollowerID)]; ok {
-		if err := conn.WriteMessage(websocket.TextMessage, []byte(data.NotificationTypeFriendRequest)); err != nil {
-			app.logger.Error("error sending message to ", slog.Group("user", "id", input.FollowerID))
-		}
-	}
+	app.notifyChan <- notificationMessage{int(input.FollowerID), data.NotificationTypeFriendRequest}
+	fmt.Printf("sending notification to [%d] => %s", input.FollowerID, data.NotificationTypeFriendRequest)
 }
 
 func (app *application) updateFollowingStatusHandler(w http.ResponseWriter, r *http.Request) {

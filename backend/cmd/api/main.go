@@ -28,6 +28,7 @@ type application struct {
 	mutex               sync.RWMutex
 	clients             map[int]*websocket.Conn
 	notificationClients map[int]*websocket.Conn
+	notifyChan          chan notificationMessage
 }
 
 func main() {
@@ -54,6 +55,7 @@ func main() {
 		mutex:               sync.RWMutex{},
 		clients:             make(map[int]*websocket.Conn),
 		notificationClients: make(map[int]*websocket.Conn),
+		notifyChan:          make(chan notificationMessage),
 	}
 
 	db, err := data.OpenDB(cfg.dbName)
